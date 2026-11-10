@@ -370,7 +370,7 @@
       }
     }
 
-    /* Cardul de Simeză 9:16 */
+    /* Cardul de Galerie 9:16 */
     .museum-card {
       background: var(--h-passepartout);
       border: 1px solid var(--h-border-frame);
@@ -832,7 +832,7 @@
 
 
     /* =========================================================================
-       PROJECT WHEEL (ROATA CIRCULARĂ DE PROIECTE 360°)
+       PROJECT WHEEL (PANORAMĂ CIRCULARĂ 360°)
        ========================================================================= */
     .wheel-stage-section {
       max-width: 1540px;
@@ -1123,7 +1123,7 @@
       opacity: 0.85;
     }
 
-    /* Grilă Portrete Perechi (Dual) în Galeria Simeză */
+    /* Grilă Portrete Perechi (Dual) în Galeria Foto */
     .card-pair-frames {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1373,7 +1373,7 @@
       border-color: var(--h-border-accent);
     }
 
-    /* Switcher Vizualizare Header: Roată Proiecte vs Simeză */
+    /* Switcher Vizualizare Header: Roată 360° vs Galerie */
     .view-mode-toggle {
       display: inline-flex;
       gap: 4px;
@@ -1866,17 +1866,17 @@
     </a>
     <div class="header-actions">
       <div class="view-mode-toggle" id="viewModeToggle">
-        <button class="view-btn active" data-view="wheel" id="btnViewWheel">🎡 Roată Proiecte</button>
-        <button class="view-btn" data-view="grid" id="btnViewGrid">⊞ Simeză Muzeală</button>
+        <button class="view-btn active" data-view="wheel" id="btnViewWheel">🎡 Roată 360°</button>
+        <button class="view-btn" data-view="grid" id="btnViewGrid">⊞ Galerie Foto</button>
       </div>
 
       <select id="themeSelector" class="theme-select" aria-label="Selectează tema minerală">
         <option value="obsidian-void">Obsidian Vulcanic</option>
-        <option value="red-ochre">Ocru Roșu Blombos</option>
+        <option value="red-ochre">Ocru Roșu de Blombos</option>
         <option value="terracotta-sun">Teracotă Mediteraneană</option>
         <option value="nephrite-jade">Nefrit Imperial</option>
         <option value="andean-copper">Cupru Andin</option>
-        <option value="lapis-lazuli">Lapis de Badahșan</option>
+        <option value="lapis-lazuli">Lapis Lazuli de Badahșan</option>
         <option value="pacific-clay">Argilă Polineziană</option>
         <option value="arctic-slate">Ardezie & Gheață Polară</option>
       </select>
@@ -1885,10 +1885,10 @@
 
   <!-- Erou Curatorial -->
   <section class="museum-hero">
-    <div class="hero-badge">GALERIA UNIVERSALĂ A UMANITĂȚII • TEZAUR ANCESRAL</div>
+    <div class="hero-badge">GALERIA UNIVERSALĂ A UMANITĂȚII • TEZAUR ANCESTRAL</div>
     <h1 class="hero-title">Chipul Omului de pe Planeta Pământ</h1>
     <p class="hero-subtitle">
-      O singură specie, 44 de macro-populații majore și o tapiserie milenară de adaptări biologice, geografice și spirituale. Portretistică de studio 9:16 documentată conform celor mai riguroase standarde ale antropologiei fizice și geneticii populațiilor.
+      O singură specie, 44 de mari ramuri ale familiei umane și o mărturie vie a adaptării biologice, geografice și spirituale de-a lungul mileniilor. Portretistică documentară 9:16, realizată în acord cu reperele antropologiei fizice și ale geneticii populațiilor.
     </p>
   </section>
 
@@ -1900,7 +1900,7 @@
       <div class="console-main-row">
         <div class="console-search-box">
           <span class="search-lens-icon">🔍</span>
-          <input type="text" id="searchInput" class="console-search-input search-input" placeholder="Caută populație, regiune, genotip (ex: Quechua, Dinaric, EPAS1, Maasai, Ainu)..." autocomplete="off" spellcheck="false">
+          <input type="text" id="searchInput" class="console-search-input search-input" placeholder="Caută după denumire, arie geografică sau trăsătură genetică (ex. Quechua, Dinaric, EPAS1, Maasai, Ainu)..." autocomplete="off" spellcheck="false">
           <button class="search-clear-btn" id="searchClearBtn" aria-label="Șterge căutarea">✕</button>
           <span class="search-kbd-hint">/</span>
         </div>
@@ -1908,18 +1908,18 @@
         <div class="gender-segmented-control gender-filter-bar" id="genderFilterBar">
           <button class="segmented-tab gender-tab active" data-gender="all">
             <span class="tab-icon">👥</span>
-            <span class="tab-text">Dual (Perechi)</span>
-            <span class="tab-badge" id="countAll">44 Perechi • 66 Portrete</span>
+            <span class="tab-text">Perechi (Dual)</span>
+            <span class="tab-badge" id="countAll">44 de Perechi</span>
           </button>
           <button class="segmented-tab gender-tab" data-gender="male">
             <span class="tab-icon">♂</span>
             <span class="tab-text">Bărbați</span>
-            <span class="tab-badge" id="countMale">35 Active</span>
+            <span class="tab-badge" id="countMale">35 de Portrete</span>
           </button>
           <button class="segmented-tab gender-tab" data-gender="female">
             <span class="tab-icon">♀</span>
             <span class="tab-text">Femei</span>
-            <span class="tab-badge" id="countFemale">31 Active</span>
+            <span class="tab-badge" id="countFemale">31 de Portrete</span>
           </button>
         </div>
       </div>
@@ -1929,7 +1929,7 @@
         <button class="ribbon-nav-btn ribbon-btn-left" id="ribbonScrollLeft" type="button" aria-label="Derulează stânga">‹</button>
         <div class="biome-ribbon region-stepper" id="regionStepper">
           <button class="biome-chip region-tab active" data-region="all">
-            <span class="chip-name">Toate Liniile</span>
+            <span class="chip-name">Toate Populațiile</span>
             <span class="chip-count">44</span>
           </button>
           <span class="ribbon-divider"></span>
@@ -1942,11 +1942,11 @@
             <span class="chip-count">8</span>
           </button>
           <button class="biome-chip region-tab" data-region="ME">
-            <span class="chip-name">Orient & Nord Africa</span>
+            <span class="chip-name">Orientul Mijlociu & Nordul Africii</span>
             <span class="chip-count">4</span>
           </button>
           <button class="biome-chip region-tab" data-region="SA">
-            <span class="chip-name">Asia de Sud</span>
+            <span class="chip-name">Asia de Sud & Subcontinent</span>
             <span class="chip-count">4</span>
           </button>
           <button class="biome-chip region-tab" data-region="EA">
@@ -1954,7 +1954,7 @@
             <span class="chip-count">4</span>
           </button>
           <button class="biome-chip region-tab" data-region="CA">
-            <span class="chip-name">Stepă & Asia Centrală</span>
+            <span class="chip-name">Asia Centrală & Stepă</span>
             <span class="chip-count">3</span>
           </button>
           <button class="biome-chip region-tab" data-region="SE">
@@ -1966,7 +1966,7 @@
             <span class="chip-count">5</span>
           </button>
           <button class="biome-chip region-tab" data-region="AM">
-            <span class="chip-name">Americile Indigene</span>
+            <span class="chip-name">Popoarele Indigene din Americi</span>
             <span class="chip-count">5</span>
           </button>
         </div>
@@ -1981,8 +1981,8 @@
       <!-- Stânga: Roata Circulară Trigonometrică -->
       <div class="wheel-column" id="wheelColumn">
         <div class="wheel-header-hint">
-          <span class="wheel-live-tag">ROATĂ CIRCULARĂ 360°</span>
-          <span class="wheel-hint-text">Derulează sau trage pentru a roti</span>
+          <span class="wheel-live-tag">PANORAMĂ CIRCULARĂ 360°</span>
+          <span class="wheel-hint-text">Derulați sau trageți pentru a roti galeria</span>
         </div>
         
         <div class="wheel-viewport" id="wheelViewport">
@@ -1995,9 +1995,9 @@
         </div>
 
         <div class="wheel-nav-controls">
-          <button class="wheel-nav-btn" id="wheelBtnPrev" aria-label="Populația anterioară">↑ Anterior</button>
+          <button class="wheel-nav-btn" id="wheelBtnPrev" aria-label="Populația anterioară">↑ Populația Anterioară</button>
           <div class="wheel-counter-pill" id="wheelCounterPill">01 / 44</div>
-          <button class="wheel-nav-btn" id="wheelBtnNext" aria-label="Populația următoare">↓ Următor</button>
+          <button class="wheel-nav-btn" id="wheelBtnNext" aria-label="Populația următoare">↓ Populația Următoare</button>
         </div>
       </div>
 
@@ -2008,25 +2008,25 @@
           <div class="showcase-photo-stage mode-dual" id="showcasePhotoStage">
             <!-- Portret Masculin -->
             <div class="showcase-subframe" id="showcaseSubframeMale">
-              <div class="showcase-photo-wrap" id="showcasePhotoWrapMale" title="Portret Masculin • Apasă pentru dosar complet / lupă pe portret">
+              <div class="showcase-photo-wrap" id="showcasePhotoWrapMale" title="Portret Masculin • Consultă fișa antropologică detaliată">
                 <img class="showcase-img" id="showcaseImgMale" src="" alt="Portret Masculin">
                 <div class="showcase-loupe" id="showcaseLoupeMale"></div>
               </div>
               <div class="showcase-subframe-caption">
                 <span class="subframe-gender-badge">♂ BĂRBAT</span>
-                <span class="subframe-status-badge live" id="showcaseStatusMale">ACTIV 100MP</span>
+                <span class="subframe-status-badge live" id="showcaseStatusMale">PORTRET DISPONIBIL</span>
               </div>
             </div>
 
             <!-- Portret Feminin -->
             <div class="showcase-subframe" id="showcaseSubframeFemale">
-              <div class="showcase-photo-wrap" id="showcasePhotoWrapFemale" title="Portret Feminin • Apasă pentru dosar complet / lupă pe portret">
+              <div class="showcase-photo-wrap" id="showcasePhotoWrapFemale" title="Portret Feminin • Consultă fișa antropologică detaliată">
                 <img class="showcase-img" id="showcaseImgFemale" src="" alt="Portret Feminin">
                 <div class="showcase-loupe" id="showcaseLoupeFemale"></div>
               </div>
               <div class="showcase-subframe-caption">
                 <span class="subframe-gender-badge">♀ FEMEIE</span>
-                <span class="subframe-status-badge live" id="showcaseStatusFemale">ACTIV 100MP</span>
+                <span class="subframe-status-badge live" id="showcaseStatusFemale">PORTRET DISPONIBIL</span>
               </div>
             </div>
           </div>
@@ -2048,7 +2048,7 @@
                 </div>
               </div>
             </div>
-            <div class="showcase-biotope" id="showcaseBiotope">📍 Biotop</div>
+            <div class="showcase-biotope" id="showcaseBiotope">📍 Biotop & Arie Geografică</div>
             <p class="showcase-features" id="showcaseFeatures">Morfologie și trăsături...</p>
             <div class="showcase-spec-grid">
               <div class="showcase-spec-box">
@@ -2056,16 +2056,16 @@
                 <span class="spec-val" id="showcaseCephalic">-</span>
               </div>
               <div class="showcase-spec-box">
-                <span class="spec-label">Pigment Ten</span>
+                <span class="spec-label">Pigmentația Pielii</span>
                 <span class="spec-val" id="showcasePigment">-</span>
               </div>
             </div>
             <div class="showcase-genetics">
-              <span class="spec-label">Adaptare Genetică Unică</span>
+              <span class="spec-label">Adaptare Biologică Distinctivă</span>
               <div class="spec-desc" id="showcaseGenetics">-</div>
             </div>
             <button class="showcase-btn-dossier" id="showcaseOpenDossierBtn" type="button">
-              <span>Deschide Dosar Antropologic Complet</span>
+              <span>Consultă Studiul Antropologic</span>
               <span>→</span>
             </button>
           </div>
@@ -2084,14 +2084,14 @@
   <!-- Modal Inspecție Detaliată -->
   <div class="modal-overlay" id="detailModal">
     <div class="modal-chamber">
-      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Închide dosarul">✕</button>
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Închide fișa antropologică">✕</button>
       <div class="modal-stage">
         <div class="modal-stage-header">
           <div class="modal-gender-switcher">
             <button class="modal-gender-btn active" id="modalBtnMale" data-gender="male">♂ Portret Masculin</button>
             <button class="modal-gender-btn" id="modalBtnFemale" data-gender="female">♀ Portret Feminin</button>
           </div>
-          <div class="modal-lens-hint" id="modalLensHint">🔍 Lupă 2.5x pe imagine</div>
+          <div class="modal-lens-hint" id="modalLensHint">🔍 Lupă de detaliu activă pe portret</div>
         </div>
         <div class="modal-img-container" id="modalImgContainer">
           <img id="modalImg" src="" alt="Portret Uman">
@@ -2115,15 +2115,15 @@
             <div class="metric-val" id="modalCephalic">-</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">Pigmentație Ten</div>
+            <div class="metric-label">Pigmentația Pielii</div>
             <div class="metric-val" id="modalPigment">-</div>
           </div>
         </div>
 
-        <div class="detail-section-title">Adaptare Genetică Unică</div>
+        <div class="detail-section-title">Adaptare Biologică Distinctivă</div>
         <div class="detail-text" id="modalGenetics">-</div>
 
-        <div class="detail-section-title">Istorie & Demnitate Ancestrală</div>
+        <div class="detail-section-title">Istorie & Moștenire Culturală</div>
         <div class="detail-text" id="modalHistory">-</div>
       </div>
     </div>
@@ -2132,7 +2132,7 @@
   <!-- Subsol Muzeal -->
   <footer class="museum-footer">
     <p>OAMENI.PRINPREAJMA.RO — TEZAURUL ANTROPOLOGIC AL SPECIEI UMANE</p>
-    <p>Proiect arhitectural semnat <span class="footer-sig">zero.</span> Signature • Standard 9:16 Uncropped • Toate cele 44 de Populații Documentate</p>
+    <p>Proiect arhitectural semnat <span class="footer-sig">zero.</span> Signature • Format 9:16 Nativ • Toate cele 44 de Populații Documentate</p>
   </footer>
 
   <!-- Baza de Date Canonică Umană (Cele 44 de Populații) -->
@@ -2216,7 +2216,7 @@
         code: "AF-05",
         region_code: "AF",
         region_name: "Africa Subsahariană",
-        name_ro: "Pygmy / Silvicol Ecuatorial",
+        name_ro: "Pigmeu / Silvicol Ecuatorial",
         name_intl: "Congo Rainforest Pygmy (Mbuti, Baka)",
         biotope: "Pădurea tropicală primară din Bazinul Ituri și Congo",
         cephalic: "Mezo-brahicefalic",
@@ -2272,7 +2272,7 @@
         code: "EU-01",
         region_code: "EU",
         region_name: "Europa & Caucaz",
-        name_ro: "Nordic Clasic / Feno-Scandinav",
+        name_ro: "Nordic Clasic / Fenoscandinav",
         name_intl: "Nordic / Fenno-Scandinavian",
         biotope: "Scandinavia, Marea Baltică, Islanda",
         cephalic: "Dolicocefalic",
@@ -2398,7 +2398,7 @@
         code: "EU-08",
         region_code: "EU",
         region_name: "Europa & Caucaz",
-        name_ro: "Caucazian Montan Propriu-Zis",
+        name_ro: "Caucazian Montan Indigen",
         name_intl: "Indigenous Caucasian (Georgian, Circassian, Chechen)",
         biotope: "Munții Caucaz (Georgia, Armenia, Cecenia, Daghestan)",
         cephalic: "Brahicefalic spre mezocefalic",
@@ -2528,7 +2528,7 @@
         code: "SA-03",
         region_code: "SA",
         region_name: "Asia de Sud & Subcontinent",
-        name_ro: "Veddoid & Adivasi Replicat",
+        name_ro: "Veddoid & Adivasi Indigen",
         name_intl: "Veddoid & Indigenous Adivasi (Vedda, Toda)",
         biotope: "Insula Sri Lanka și munții Nilgiri",
         cephalic: "Dolicocefalic arhaic",
@@ -2842,7 +2842,7 @@
         code: "OC-05",
         region_code: "OC",
         region_name: "Oceania & Australia",
-        name_ro: "Andamanez / Insular Negrito",
+        name_ro: "Andamanez & Negrito Insular",
         name_intl: "Andamanese Indigenous (Sentinelese, Jarawa)",
         biotope: "Insulele Andaman din Golful Bengal",
         cephalic: "Mezocefalic",
@@ -2862,7 +2862,7 @@
         code: "AM-01",
         region_code: "AM",
         region_name: "Americile Indigene",
-        name_ro: "Nord-American al Câmpiilor & Pădurilor",
+        name_ro: "Indigen Nord-American al Câmpiilor",
         name_intl: "Indigenous North American (Lakota, Navajo, Cherokee)",
         biotope: "Marile Câmpii și canioanele din America de Nord",
         cephalic: "Mezocefalic",
@@ -2885,7 +2885,7 @@
         biotope: "Munții și junglele din Yucatan, Oaxaca, Guatemala",
         cephalic: "Brahicefalic",
         pigment: "Ten arămiu-auriu",
-        features: "Profil convex sculptural mayaș cu nas curbat pronunțat, frunte ușor teşită nobil, ochi migdalați cu privire intensă, statură compactă.",
+        features: "Profil convex sculptural mayaș cu nas curbat pronunțat, frunte ușor teșită nobil, ochi migdalați cu privire intensă, statură compactă.",
         genetics: "Densitate vasculară optimizată; adaptare seculară la culturile intensive de porumb pe terase montane.",
         history: "Astronomii desăvârșiți ai Americii precolumbiene, inventatorii calendarului de o precizie uluitoare și a piramidelor sacre.",
         photo_male: "poze_reale/AM-02_male.jpg",
@@ -3061,8 +3061,8 @@
         <text x="384" y="575" fill="#d4af37" font-family="'Cinzel', serif" font-size="90" text-anchor="middle" font-weight="700">${gSymbol}</text>
         <text x="384" y="780" fill="#f0ede6" font-family="'Cinzel', serif" font-size="28" text-anchor="middle" letter-spacing="3">${escapeXml(item.code)} • ${escapeXml(gName)}</text>
         <text x="384" y="825" fill="#9ca3af" font-family="'Space Mono', monospace" font-size="16" text-anchor="middle">${escapeXml(item.name_ro)}</text>
-        <text x="384" y="890" fill="#656d80" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="4">SLOT REZERVAT 9:16 • HASSELBLAD 100MP</text>
-        <text x="384" y="920" fill="#d4af37" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="1">REZOLVARE COTĂ API LA ORA 17:32</text>
+        <text x="384" y="890" fill="#656d80" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="4">PORTRET ÎN CURS DE REVELARE • FORMAT 9:16</text>
+        <text x="384" y="920" fill="#d4af37" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="1">ARHIVA UNIVERSALĂ A UMANITĂȚII</text>
       </svg>`;
       try {
         return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
@@ -3253,14 +3253,14 @@
       const maleUrl = resolvePhoto(item, 'male');
       showcaseImgMale.style.opacity = '0.3';
       showcaseLoupeMale.style.display = 'none';
-      showcaseStatusMale.textContent = item.has_male ? 'ACTIV 100MP' : 'REZERVAT 17:32';
+      showcaseStatusMale.textContent = item.has_male ? 'PORTRET DISPONIBIL' : 'PORTRET ÎN REVELARE';
       showcaseStatusMale.className = 'subframe-status-badge ' + (item.has_male ? 'live' : 'pending');
 
       // Portret Feminin
       const femaleUrl = resolvePhoto(item, 'female');
       showcaseImgFemale.style.opacity = '0.3';
       showcaseLoupeFemale.style.display = 'none';
-      showcaseStatusFemale.textContent = item.has_female ? 'ACTIV 100MP' : 'REZERVAT 17:32';
+      showcaseStatusFemale.textContent = item.has_female ? 'PORTRET DISPONIBIL' : 'PORTRET ÎN REVELARE';
       showcaseStatusFemale.className = 'subframe-status-badge ' + (item.has_female ? 'live' : 'pending');
 
       setTimeout(() => {
@@ -3455,7 +3455,7 @@
     });
 
     // =========================================================================
-    // VIEW SWITCHER (Roată vs Simeză)
+    // VIEW SWITCHER (Roată 360° vs Galerie)
     // =========================================================================
     function setViewMode(mode) {
       currentView = mode;
@@ -3477,7 +3477,7 @@
     btnViewGrid.addEventListener('click', () => setViewMode('grid'));
 
     // =========================================================================
-    // SIMEZĂ MUZEALĂ (Grid Clasic 44 Carduri)
+    // GALERIE FOTO (Grid Clasic 44 Carduri)
     // =========================================================================
     function renderGallery() {
       galleryGrid.innerHTML = '';
@@ -3504,22 +3504,22 @@
           const femaleSrc = resolvePhoto(item, 'female');
           photoSection = `
             <div class="card-pair-frames">
-              <div class="card-subframe" data-gender="male" title="Portret Masculin • Apasă pentru dosar complet">
+              <div class="card-subframe" data-gender="male" title="Portret Masculin • Consultă fișa antropologică">
                 <div class="card-subframe-photo">
                   <img class="card-img" src="${maleSrc}" alt="${item.name_ro} - Bărbat" loading="lazy">
                 </div>
                 <div class="card-subframe-bar">
                   <span class="card-subframe-gender">♂ BĂRBAT</span>
-                  <span class="card-subframe-dot ${item.has_male ? 'live' : 'pending'}">${item.has_male ? 'ACTIV' : 'REZERVAT'}</span>
+                  <span class="card-subframe-dot ${item.has_male ? 'live' : 'pending'}">${item.has_male ? 'DISPONIBIL' : 'ÎN REVELARE'}</span>
                 </div>
               </div>
-              <div class="card-subframe" data-gender="female" title="Portret Feminin • Apasă pentru dosar complet">
+              <div class="card-subframe" data-gender="female" title="Portret Feminin • Consultă fișa antropologică">
                 <div class="card-subframe-photo">
                   <img class="card-img" src="${femaleSrc}" alt="${item.name_ro} - Femeie" loading="lazy">
                 </div>
                 <div class="card-subframe-bar">
                   <span class="card-subframe-gender">♀ FEMEIE</span>
-                  <span class="card-subframe-dot ${item.has_female ? 'live' : 'pending'}">${item.has_female ? 'ACTIV' : 'REZERVAT'}</span>
+                  <span class="card-subframe-dot ${item.has_female ? 'live' : 'pending'}">${item.has_female ? 'DISPONIBIL' : 'ÎN REVELARE'}</span>
                 </div>
               </div>
             </div>
@@ -3551,7 +3551,7 @@
                 <span>🎡 Pe Roată</span>
               </button>
               <button class="card-btn-action btn-view-dossier" style="flex: 1;" data-id="${item.id}">
-                <span>Dosar →</span>
+                <span>Studiu →</span>
               </button>
             </div>
           </div>
