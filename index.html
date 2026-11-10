@@ -304,10 +304,32 @@
       border-color: var(--h-border-accent);
     }
 
-    .region-stepper {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .region-stepper,
+    .biome-ribbon {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 8px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      white-space: nowrap !important;
+      scroll-behavior: smooth !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      padding: 4px 2px !important;
+      flex: 1;
+    }
+    .region-stepper::-webkit-scrollbar,
+    .biome-ribbon::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    .region-tab,
+    .biome-chip {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
     }
 
     .region-tab {
@@ -1452,6 +1474,9 @@
     .console-biome-ribbon-wrap {
       position: relative;
       width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       overflow: hidden;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
       padding-top: 10px;
@@ -1626,6 +1651,114 @@
       pointer-events: none !important;
     }
 
+
+    /* Vitrina Foto 100% Curată (Fără Suprapuneri de Text sau Butoane) */
+    .showcase-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #06070a;
+      overflow: hidden;
+      cursor: crosshair;
+      border: 1px solid var(--h-border-frame);
+    }
+
+    .showcase-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      color: transparent;
+      font-size: 0;
+    }
+
+    .showcase-loupe {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 2px solid var(--h-border-accent);
+      box-shadow: 0 0 0 4px rgba(0,0,0,0.6), 0 16px 36px rgba(0,0,0,0.9);
+      pointer-events: none;
+      display: none;
+      background-repeat: no-repeat;
+      z-index: 20;
+    }
+
+    /* Controale Meta în Panoul din Dreapta */
+    .showcase-meta-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .showcase-region-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--h-text-accent);
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    .showcase-pills {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      padding: 3px;
+      border-radius: 3px;
+    }
+
+    .showcase-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--h-text-muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-radius: 2px;
+    }
+    .showcase-pill:hover {
+      color: var(--h-text-primary);
+    }
+    .showcase-pill.active {
+      background: var(--h-bg-elevated);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+    .showcase-pill.pending {
+      opacity: 0.65;
+    }
+
+    /* Butoane Navigare Panglică Orizontală */
+    .ribbon-nav-btn {
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-secondary);
+      width: 28px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .ribbon-nav-btn:hover {
+      background: var(--h-bg-elevated);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+
 </style>
 </head>
 <body>
@@ -1698,6 +1831,7 @@
 
       <!-- Rândul 2: Panglica Orizontală a Biomurilor Biogeografice -->
       <div class="console-biome-ribbon-wrap">
+        <button class="ribbon-nav-btn ribbon-btn-left" id="ribbonScrollLeft" type="button" aria-label="Derulează stânga">‹</button>
         <div class="biome-ribbon region-stepper" id="regionStepper">
           <button class="biome-chip region-tab active" data-region="all">
             <span class="chip-name">Toate Liniile</span>
@@ -1741,6 +1875,7 @@
             <span class="chip-count">5</span>
           </button>
         </div>
+        <button class="ribbon-nav-btn ribbon-btn-right" id="ribbonScrollRight" type="button" aria-label="Derulează dreapta">›</button>
       </div>
     </div>
   </section>
@@ -1774,36 +1909,27 @@
       <!-- Dreapta: Vitrina Foto / Swapped Showcase Beside the Wheel -->
       <div class="wheel-showcase-column" id="wheelShowcaseColumn">
         <div class="showcase-card">
-          <div class="showcase-photo-column">
-            <!-- Bara superioară cu controale (separată de foto, fără suprapuneri) -->
-            <div class="showcase-controls-bar">
-              <span class="showcase-tag" id="showcaseTag">AF-01 • Africa Subsahariană</span>
-              <div class="showcase-actions-group">
-                <button class="showcase-loupe-toggle-btn" id="showcaseLoupeToggle" type="button" title="Activează / Dezactivează lupa 2.5x pe portret">
-                  <span class="loupe-icon">🔍</span>
-                  <span class="loupe-label" id="showcaseLoupeLabel">Lupă 2.5x</span>
-                </button>
-                <div class="showcase-gender-pills">
-                  <button class="showcase-pill active" id="showcasePillMale" data-gender="male" type="button" title="Portret Masculin">♂ B</button>
-                  <button class="showcase-pill" id="showcasePillFemale" data-gender="female" type="button" title="Portret Feminin">♀ F</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Rama foto 9:16 curată -->
-            <div class="showcase-photo-wrap" id="showcasePhotoWrap">
-              <img class="showcase-img" id="showcaseImg" src="" alt="Portret Uman">
-              <div class="showcase-loupe" id="showcaseLoupe"></div>
-            </div>
+          <!-- Rama Foto 9:16 100% Curată (Fără suprapuneri) -->
+          <div class="showcase-photo-wrap" id="showcasePhotoWrap" title="Apasă pentru dosar complet / lupă pe portret">
+            <img class="showcase-img" id="showcaseImg" src="" alt="Portret Uman">
+            <div class="showcase-loupe" id="showcaseLoupe"></div>
           </div>
 
+          <!-- Panoul de Metadate din Dreapta -->
           <div class="showcase-meta-content">
             <div class="showcase-title-row">
               <div>
                 <h2 class="showcase-title" id="showcaseTitle">Bantu Occidental & Central</h2>
                 <div class="showcase-intl" id="showcaseIntl">Western & Central Bantu</div>
+                <div class="showcase-region-tag" id="showcaseTag">AF-01 • Africa Subsahariană</div>
               </div>
-              <span class="showcase-code-badge" id="showcaseCodeBadge">AF-01</span>
+              <div class="showcase-meta-badges">
+                <span class="showcase-code-badge" id="showcaseCodeBadge">AF-01</span>
+                <div class="showcase-pills">
+                  <button class="showcase-pill active" id="showcasePillMale" data-gender="male" type="button" title="Portret Masculin">♂ B</button>
+                  <button class="showcase-pill" id="showcasePillFemale" data-gender="female" type="button" title="Portret Feminin">♀ F</button>
+                </div>
+              </div>
             </div>
             <div class="showcase-biotope" id="showcaseBiotope">📍 Biotop</div>
             <p class="showcase-features" id="showcaseFeatures">Morfologie și trăsături...</p>
@@ -1821,7 +1947,7 @@
               <span class="spec-label">Adaptare Genetică Unică</span>
               <div class="spec-desc" id="showcaseGenetics">-</div>
             </div>
-            <button class="showcase-btn-dossier" id="showcaseOpenDossierBtn">
+            <button class="showcase-btn-dossier" id="showcaseOpenDossierBtn" type="button">
               <span>Deschide Dosar Antropologic Complet</span>
               <span>→</span>
             </button>
@@ -3273,31 +3399,6 @@
         card.querySelector('.btn-view-on-wheel').addEventListener('click', (e) => {
           e.stopPropagation();
           setViewMode('wheel');
-
-    // Suport Buton Ștergere Căutare & Comandă Rapidă /
-    const searchClearBtn = document.getElementById('searchClearBtn');
-    if (searchClearBtn) {
-      searchInput.addEventListener('input', () => {
-        searchClearBtn.style.display = searchInput.value ? 'inline-block' : 'none';
-      });
-      searchClearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        currentSearch = '';
-        searchClearBtn.style.display = 'none';
-        searchInput.focus();
-        if (currentView === 'wheel') buildProjectWheel();
-        else renderGallery();
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-        e.preventDefault();
-        searchInput.focus();
-        searchInput.select();
-      }
-    });
-
           const idx = currentWheelList.findIndex(x => x.id === item.id);
           if (idx !== -1) {
             targetWheelProgress = idx;
@@ -3465,6 +3566,25 @@
     });
 
     // Randare inițială: Deschide direct în modul Project Wheel!
+    
+    // Navigare Panglică Orizontală de Biomuri (Butoane ‹ › + Scroll Wheel Orizontal)
+    const ribbonScrollLeft = document.getElementById('ribbonScrollLeft');
+    const ribbonScrollRight = document.getElementById('ribbonScrollRight');
+    if (ribbonScrollLeft && ribbonScrollRight && regionStepper) {
+      ribbonScrollLeft.addEventListener('click', () => {
+        regionStepper.scrollBy({ left: -220, behavior: 'smooth' });
+      });
+      ribbonScrollRight.addEventListener('click', () => {
+        regionStepper.scrollBy({ left: 220, behavior: 'smooth' });
+      });
+      regionStepper.addEventListener('wheel', (e) => {
+        if (e.deltaY !== 0) {
+          regionStepper.scrollLeft += e.deltaY;
+          e.preventDefault();
+        }
+      }, { passive: false });
+    }
+
     setViewMode('wheel');
 
     // Suport Buton Ștergere Căutare & Comandă Rapidă /
