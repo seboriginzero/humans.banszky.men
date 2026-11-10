@@ -1522,6 +1522,110 @@
       flex-shrink: 0;
     }
 
+
+    /* Controale Vitrină Foto fără suprapunere */
+    .showcase-photo-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .showcase-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 5;
+    }
+
+    .showcase-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--h-text-accent);
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      padding: 4px 8px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .showcase-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buton dedicat activare Lupă (Dezactivată Default) */
+    .showcase-loupe-toggle-btn {
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-secondary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      user-select: none;
+    }
+    .showcase-loupe-toggle-btn:hover {
+      color: var(--h-text-primary);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .showcase-loupe-toggle-btn.active {
+      background: var(--h-bg-elevated);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+      font-weight: 700;
+    }
+
+    .showcase-gender-pills {
+      display: inline-flex;
+      gap: 2px;
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      padding: 2px;
+      border-radius: 3px;
+    }
+
+    .showcase-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--h-text-muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .showcase-pill:hover {
+      color: var(--h-text-primary);
+    }
+    .showcase-pill.active {
+      background: var(--h-bg-elevated);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .showcase-pill.pending {
+      opacity: 0.65;
+      color: var(--h-text-muted);
+    }
+
+    /* Asigură pointer-events: none pe lupă */
+    .showcase-loupe,
+    .modal-loupe {
+      pointer-events: none !important;
+    }
+
 </style>
 </head>
 <body>
@@ -1670,15 +1774,27 @@
       <!-- Dreapta: Vitrina Foto / Swapped Showcase Beside the Wheel -->
       <div class="wheel-showcase-column" id="wheelShowcaseColumn">
         <div class="showcase-card">
-          <div class="showcase-photo-wrap" id="showcasePhotoWrap">
-            <span class="showcase-tag" id="showcaseTag">AF-01 • Africa Subsahariană</span>
-            <div class="showcase-pills">
-              <button class="showcase-pill active" id="showcasePillMale" data-gender="male" title="Portret Masculin">♂ B</button>
-              <button class="showcase-pill" id="showcasePillFemale" data-gender="female" title="Portret Feminin">♀ F</button>
+          <div class="showcase-photo-column">
+            <!-- Bara superioară cu controale (separată de foto, fără suprapuneri) -->
+            <div class="showcase-controls-bar">
+              <span class="showcase-tag" id="showcaseTag">AF-01 • Africa Subsahariană</span>
+              <div class="showcase-actions-group">
+                <button class="showcase-loupe-toggle-btn" id="showcaseLoupeToggle" type="button" title="Activează / Dezactivează lupa 2.5x pe portret">
+                  <span class="loupe-icon">🔍</span>
+                  <span class="loupe-label" id="showcaseLoupeLabel">Lupă 2.5x</span>
+                </button>
+                <div class="showcase-gender-pills">
+                  <button class="showcase-pill active" id="showcasePillMale" data-gender="male" type="button" title="Portret Masculin">♂ B</button>
+                  <button class="showcase-pill" id="showcasePillFemale" data-gender="female" type="button" title="Portret Feminin">♀ F</button>
+                </div>
+              </div>
             </div>
-            <img class="showcase-img" id="showcaseImg" src="" alt="Portret Uman">
-            <div class="showcase-loupe" id="showcaseLoupe"></div>
-            <div class="showcase-zoom-hint">🔍 Lupă 2.5x pe portret</div>
+
+            <!-- Rama foto 9:16 curată -->
+            <div class="showcase-photo-wrap" id="showcasePhotoWrap">
+              <img class="showcase-img" id="showcaseImg" src="" alt="Portret Uman">
+              <div class="showcase-loupe" id="showcaseLoupe"></div>
+            </div>
           </div>
 
           <div class="showcase-meta-content">
@@ -2853,16 +2969,28 @@
       }
     }
 
-    function updateShowcase(item) {
+    function updateShowcase(item, forcedGender = null) {
       if (!item) return;
 
-      // Selectare gen implicit
-      if (currentGender === 'male') showcaseGender = 'male';
-      else if (currentGender === 'female') showcaseGender = 'female';
-      else {
-        if (item.has_male) showcaseGender = 'male';
-        else if (item.has_female) showcaseGender = 'female';
-        else showcaseGender = 'male';
+      if (forcedGender) {
+        showcaseGender = forcedGender;
+      } else if (currentGender === 'male') {
+        showcaseGender = 'male';
+      } else if (currentGender === 'female') {
+        showcaseGender = 'female';
+      } else {
+        // Dacă utilizatorul a ales explicit un gen, păstrează-l dacă populația are acel gen!
+        if (showcaseGender === 'female' && (item.has_female || !item.has_male)) {
+          showcaseGender = 'female';
+        } else if (showcaseGender === 'male' && item.has_male) {
+          showcaseGender = 'male';
+        } else if (item.has_male) {
+          showcaseGender = 'male';
+        } else if (item.has_female) {
+          showcaseGender = 'female';
+        } else {
+          showcaseGender = 'male';
+        }
       }
 
       showcaseTag.textContent = `${item.code} • ${item.region_name}`;
@@ -2876,7 +3004,7 @@
       showcaseGenetics.textContent = item.genetics;
       wheelCounterPill.textContent = `${String(currentWheelIndex + 1).padStart(2, '0')} / ${String(currentWheelList.length).padStart(2, '0')}`;
 
-      // Butoane gen în vitrină
+      // Actualizare butoane gen în vitrină
       showcasePillMale.classList.toggle('active', showcaseGender === 'male');
       showcasePillMale.classList.toggle('pending', !item.has_male);
       showcasePillMale.textContent = item.has_male ? '♂ B' : '⏳ ♂';
@@ -2885,7 +3013,7 @@
       showcasePillFemale.classList.toggle('pending', !item.has_female);
       showcasePillFemale.textContent = item.has_female ? '♀ F' : '⏳ ♀';
 
-      // Tranzitie foto
+      // Tranzitie foto lină
       const photoUrl = resolvePhoto(item, showcaseGender);
       showcaseImg.style.opacity = '0.25';
       showcaseImg.style.transform = 'scale(0.98)';
@@ -2905,17 +3033,33 @@
       }, 100);
     }
 
-    // Showcase Gender Pill Switchers
+    // Showcase Gender Pill Switchers (Permite selectarea fermă a genului)
     showcasePillMale.addEventListener('click', (e) => {
       e.stopPropagation();
-      showcaseGender = 'male';
-      updateShowcase(currentWheelList[currentWheelIndex]);
+      updateShowcase(currentWheelList[currentWheelIndex], 'male');
     });
+
     showcasePillFemale.addEventListener('click', (e) => {
       e.stopPropagation();
-      showcaseGender = 'female';
-      updateShowcase(currentWheelList[currentWheelIndex]);
+      updateShowcase(currentWheelList[currentWheelIndex], 'female');
     });
+
+    // Control dedicat Lupă 2.5x (DEZACTIVATĂ DEFAULT)
+    let isShowcaseLoupeActive = false;
+    const showcaseLoupeToggle = document.getElementById('showcaseLoupeToggle');
+    const showcaseLoupeLabel = document.getElementById('showcaseLoupeLabel');
+
+    if (showcaseLoupeToggle) {
+      showcaseLoupeToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isShowcaseLoupeActive = !isShowcaseLoupeActive;
+        showcaseLoupeToggle.classList.toggle('active', isShowcaseLoupeActive);
+        showcaseLoupeLabel.textContent = isShowcaseLoupeActive ? 'Lupă Activă' : 'Lupă 2.5x';
+        if (!isShowcaseLoupeActive) {
+          showcaseLoupe.style.display = 'none';
+        }
+      });
+    }
 
     // Butoane pas-cu-pas roată
     wheelBtnPrev.addEventListener('click', () => {
@@ -2934,15 +3078,19 @@
       }
     });
     showcasePhotoWrap.addEventListener('click', (e) => {
-      if (!e.target.closest('.showcase-pills')) {
+      if (!e.target.closest('.showcase-actions-group')) {
         if (currentWheelList[currentWheelIndex]) {
           openModal(currentWheelList[currentWheelIndex], showcaseGender);
         }
       }
     });
 
-    // Lupa 2.5x pe Vitrină
+    // Lupa 2.5x pe Vitrină (Doar dacă este activată explicit de utilizator!)
     showcasePhotoWrap.addEventListener('mousemove', (e) => {
+      if (!isShowcaseLoupeActive) {
+        showcaseLoupe.style.display = 'none';
+        return;
+      }
       if (!currentWheelList[currentWheelIndex]) return;
       const item = currentWheelList[currentWheelIndex];
       const hasReal = (showcaseGender === 'male' && item.has_male) || (showcaseGender === 'female' && item.has_female);
