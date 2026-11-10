@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ro" data-human-theme="obsidian-void">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Oameni Prin Preajmă — Galeria Universală a Umanității | zero.</title>
+  <meta name="description" content="Muzeul digital al diversității umane de pe planeta Pământ. 44 de macro-populații și linii fenotipice globale documentate riguros prin antropologie fizică și genetică a populațiilor.">
+  
+  <!-- Zero-FOUC Script -->
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('pp_human_theme') || 'obsidian-void';
+        document.documentElement.setAttribute('data-human-theme', t);
+      } catch(e){}
+    })();
+  </script>
+
+  <!-- Typography: Cinzel for display, Plus Jakarta Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       zero. SIGNATURE DESIGN SYSTEM — OAMENI.PRINPREAJMA.RO
+       Colțuri Drepte (0px) · Geometrie Minerală · Contrast WCAG AAA · CLS = 0.00
+       ========================================================================== */
+
+    :root,
+    :root[data-human-theme="obsidian-void"] {
+      --h-bg-page: #08090d;
+      --h-bg-surface: #10121a;
+      --h-bg-elevated: #161924;
+      --h-bg-header: rgba(8, 9, 13, 0.94);
+      --h-passepartout: #0c0e14;
+      --h-border-frame: #242938;
+      --h-border-accent: #d4af37;
+      --h-text-primary: #f2f4f8;
+      --h-text-secondary: #9ea5b6;
+      --h-text-muted: #656d80;
+      --h-text-accent: #d4af37;
+      --h-badge-bg: rgba(212, 175, 55, 0.12);
+      --h-badge-border: rgba(212, 175, 55, 0.35);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    :root[data-human-theme="red-ochre"] {
+      --h-bg-page: #120907;
+      --h-bg-surface: #1c0e0b;
+      --h-bg-elevated: #261410;
+      --h-bg-header: rgba(18, 9, 7, 0.94);
+      --h-passepartout: #160b09;
+      --h-border-frame: #3d1c16;
+      --h-border-accent: #e06d53;
+      --h-text-primary: #fdf5f2;
+      --h-text-secondary: #c29d94;
+      --h-text-muted: #7d5e56;
+      --h-text-accent: #e06d53;
+      --h-badge-bg: rgba(224, 109, 83, 0.14);
+      --h-badge-border: rgba(224, 109, 83, 0.4);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
+    :root[data-human-theme="terracotta-sun"] {
+      --h-bg-page: #140f0c;
+      --h-bg-surface: #1e1612;
+      --h-bg-elevated: #291e19;
+      --h-bg-header: rgba(20, 15, 12, 0.94);
+      --h-passepartout: #18120e;
+      --h-border-frame: #402d24;
+      --h-border-accent: #d97d55;
+      --h-text-primary: #fbf6f2;
+      --h-text-secondary: #baa499;
+      --h-text-muted: #756258;
+      --h-text-accent: #d97d55;
+      --h-badge-bg: rgba(217, 125, 85, 0.14);
+      --h-badge-border: rgba(217, 125, 85, 0.4);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
+    :root[data-human-theme="nephrite-jade"] {
+      --h-bg-page: #08120e;
+      --h-bg-surface: #0f1f18;
+      --h-bg-elevated: #162c23;
+      --h-bg-header: rgba(8, 18, 14, 0.94);
+      --h-passepartout: #0b1712;
+      --h-border-frame: #1f4234;
+      --h-border-accent: #48b88f;
+      --h-text-primary: #f0fbf6;
+      --h-text-secondary: #9abfb0;
+      --h-text-muted: #57786b;
+      --h-text-accent: #48b88f;
+      --h-badge-bg: rgba(72, 184, 143, 0.14);
+      --h-badge-border: rgba(72, 184, 143, 0.4);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
+    :root[data-human-theme="andean-copper"] {
+      --h-bg-page: #140c06;
+      --h-bg-surface: #1f130a;
+      --h-bg-elevated: #2b1b0e;
+      --h-bg-header: rgba(20, 12, 6, 0.94);
+      --h-passepartout: #180f08;
+      --h-border-frame: #472b15;
+      --h-border-accent: #d48243;
+      --h-text-primary: #faf4ed;
+      --h-text-secondary: #bda38e;
+      --h-text-muted: #7a6352;
+      --h-text-accent: #d48243;
+      --h-badge-bg: rgba(212, 130, 67, 0.14);
+      --h-badge-border: rgba(212, 130, 67, 0.4);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
+    :root[data-human-theme="lapis-lazuli"] {
+      --h-bg-page: #060b17;
+      --h-bg-surface: #0c1426;
+      --h-bg-elevated: #121d36;
+      --h-bg-header: rgba(6, 11, 23, 0.94);
+      --h-passepartout: #090f1e;
+      --h-border-frame: #1b2e54;
+      --h-border-accent: #4a88e8;
+      --h-text-primary: #eff5ff;
+      --h-text-secondary: #9cb1d9;
+      --h-text-muted: #566c94;
+      --h-text-accent: #4a88e8;
+      --h-badge-bg: rgba(74, 136, 232, 0.14);
+      --h-badge-border: rgba(74, 136, 232, 0.4);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
+    :root[data-human-theme="pacific-clay"] {
+      --h-bg-page: #120e0b;
+      --h-bg-surface: #1c1611;
+      --h-bg-elevated: #261f18;
+      --h-bg-header: rgba(18, 14, 11, 0.94);
+      --h-passepartout: #16110d;
+      --h-border-frame: #3d3025;
+      --h-border-accent: #c99355;
+      --h-text-primary: #f9f5f0;
+      --h-text-secondary: #b5a494;
+      --h-text-muted: #736456;
+      --h-text-accent: #c99355;
+      --h-badge-bg: rgba(201, 147, 85, 0.14);
+      --h-badge-border: rgba(201, 147, 85, 0.4);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
+    :root[data-human-theme="arctic-slate"] {
+      --h-bg-page: #0a0e14;
+      --h-bg-surface: #101620;
+      --h-bg-elevated: #161f2c;
+      --h-bg-header: rgba(10, 14, 20, 0.94);
+      --h-passepartout: #0d121a;
+      --h-border-frame: #233145;
+      --h-border-accent: #8bbdd9;
+      --h-text-primary: #f2f7fc;
+      --h-text-secondary: #9cb1c7;
+      --h-text-muted: #566c82;
+      --h-text-accent: #8bbdd9;
+      --h-badge-bg: rgba(139, 189, 217, 0.14);
+      --h-badge-border: rgba(139, 189, 217, 0.4);
+      --h-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important; /* Canonul zero. Signature: muchii tăiate mecanic la 90° */
+    }
+
+    body {
+      background-color: var(--h-bg-page);
+      color: var(--h-text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Antet Muzeal de Lux */
+    .museum-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--h-bg-header);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--h-border-frame);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--h-text-primary);
+      text-transform: uppercase;
+    }
+
+    .brand-sig {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--h-text-accent);
+      letter-spacing: 0.15em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-select {
+      background: var(--h-bg-surface);
+      color: var(--h-text-primary);
+      border: 1px solid var(--h-border-frame);
+      padding: 6px 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .theme-select:focus {
+      border-color: var(--h-border-accent);
+    }
+
+    /* Erou & Declarație Curatorială */
+    .museum-hero {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 24px 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background: var(--h-badge-bg);
+      border: 1px solid var(--h-badge-border);
+      color: var(--h-text-accent);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--h-text-primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      max-width: 820px;
+      margin: 0 auto 32px;
+      font-size: 1.05rem;
+      color: var(--h-text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Bara de Filtrare & Căutare */
+    .filter-bar-wrap {
+      max-width: 1400px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+
+    .search-input-wrap {
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--h-bg-surface);
+      color: var(--h-text-primary);
+      border: 1px solid var(--h-border-frame);
+      padding: 14px 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--h-border-accent);
+    }
+
+    .region-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .region-tab {
+      background: var(--h-bg-surface);
+      color: var(--h-text-secondary);
+      border: 1px solid var(--h-border-frame);
+      padding: 8px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .region-tab:hover,
+    .region-tab.active {
+      background: var(--h-bg-elevated);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+
+    /* Grila Muzeală 9:16 */
+    .gallery-container {
+      max-width: 1400px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cardul de Simeză 9:16 */
+    .museum-card {
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      box-shadow: var(--h-card-shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .museum-card:hover {
+      border-color: var(--h-border-accent);
+      transform: translateY(-4px);
+    }
+
+    .frame-916-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #06070a;
+      overflow: hidden;
+    }
+
+    .frame-916-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .museum-card:hover .frame-916-wrap img {
+      transform: scale(1.02);
+    }
+
+    /* Badge Cod & Regiune pe Foto */
+    .card-top-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(10, 12, 18, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      letter-spacing: 0.1em;
+    }
+
+    /* Cartellino Elvețian */
+    .cartellino {
+      padding: 20px;
+      background: var(--h-bg-surface);
+      border-top: 1px solid var(--h-border-frame);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cartellino-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .pop-name-ro {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--h-text-primary);
+      letter-spacing: 0.03em;
+    }
+
+    .pop-name-intl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--h-text-muted);
+    }
+
+    .biotope-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--h-text-secondary);
+      line-height: 1.4;
+    }
+
+    .morpho-summary {
+      font-size: 0.85rem;
+      color: var(--h-text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-btn-action {
+      margin-top: 6px;
+      background: transparent;
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-accent);
+      padding: 10px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-btn-action:hover {
+      background: var(--h-bg-elevated);
+      border-color: var(--h-border-accent);
+    }
+
+    /* Modalul de Inspecție Detaliată */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 5, 8, 0.92);
+      backdrop-filter: blur(24px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-chamber {
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.95);
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: minmax(360px, 480px) 1fr;
+      position: relative;
+    }
+
+    @media (max-width: 900px) {
+      .modal-chamber {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(10, 12, 18, 0.85);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-primary);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      z-index: 10;
+    }
+
+    .modal-stage {
+      background: #050608;
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .modal-details {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-code-badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--h-text-accent);
+      border: 1px solid var(--h-badge-border);
+      padding: 4px 10px;
+      width: fit-content;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--h-text-primary);
+    }
+
+    .modal-intl {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--h-text-muted);
+      margin-top: -12px;
+    }
+
+    .detail-section-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--h-text-accent);
+      border-bottom: 1px solid var(--h-border-frame);
+      padding-bottom: 6px;
+    }
+
+    .detail-text {
+      font-size: 0.95rem;
+      color: var(--h-text-secondary);
+      line-height: 1.7;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--h-bg-elevated);
+      border: 1px solid var(--h-border-frame);
+      padding: 10px 14px;
+    }
+
+    .metric-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--h-text-muted);
+      text-transform: uppercase;
+    }
+
+    .metric-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--h-text-primary);
+      margin-top: 4px;
+    }
+
+    /* Subsol Muzeal */
+    .museum-footer {
+      border-top: 1px solid var(--h-border-frame);
+      background: var(--h-passepartout);
+      padding: 40px 24px;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--h-text-muted);
+      line-height: 1.8;
+    }
+
+    .footer-sig {
+      color: var(--h-text-accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Antet Muzeal -->
+  <header class="museum-header">
+    <a href="#" class="brand-mark">
+      <span class="brand-title">Oameni Prin Preajmă</span>
+      <span class="brand-sig">zero.</span>
+    </a>
+    <div class="header-actions">
+      <select id="themeSelector" class="theme-select" aria-label="Selectează tema minerală">
+        <option value="obsidian-void">Obsidian Vulcanic</option>
+        <option value="red-ochre">Ocru Roșu Blombos</option>
+        <option value="terracotta-sun">Teracotă Mediteraneană</option>
+        <option value="nephrite-jade">Nefrit Imperial</option>
+        <option value="andean-copper">Cupru Andin</option>
+        <option value="lapis-lazuli">Lapis de Badahșan</option>
+        <option value="pacific-clay">Argilă Polineziană</option>
+        <option value="arctic-slate">Ardezie & Gheață Polară</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Erou Curatorial -->
+  <section class="museum-hero">
+    <div class="hero-badge">GALERIA UNIVERSALĂ A UMANITĂȚII • TEZAUR ANCESRAL</div>
+    <h1 class="hero-title">Chipul Omului de pe Planeta Pământ</h1>
+    <p class="hero-subtitle">
+      O singură specie, 44 de macro-populații majore și o tapiserie milenară de adaptări biologice, geografice și spirituale. Portretistică de studio 9:16 documentată conform celor mai riguroase standarde ale antropologiei fizice și geneticii populațiilor.
+    </p>
+  </section>
+
+  <!-- Modul Filtrare & Căutare -->
+  <section class="filter-bar-wrap">
+    <div class="search-input-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Caută după denumire, regiune, adaptare genetică (ex: Quechua, Dinaric, EPAS1, Maasai, Ainu)...">
+    </div>
+    <div class="region-stepper" id="regionStepper">
+      <button class="region-tab active" data-region="all">Toate Liniile (44)</button>
+      <button class="region-tab" data-region="AF">Africa Subsahariană (7)</button>
+      <button class="region-tab" data-region="EU">Europa & Caucaz (8)</button>
+      <button class="region-tab" data-region="ME">Orientul Mijlociu & Nordul Africii (4)</button>
+      <button class="region-tab" data-region="SA">Asia de Sud & Subcontinent (4)</button>
+      <button class="region-tab" data-region="EA">Asia de Est (4)</button>
+      <button class="region-tab" data-region="CA">Asia Centrală & Stepă (3)</button>
+      <button class="region-tab" data-region="SE">Asia de Sud-Est (4)</button>
+      <button class="region-tab" data-region="OC">Oceania & Australia (5)</button>
+      <button class="region-tab" data-region="AM">Americile Indigene (5)</button>
+    </div>
+  </section>
+
+  <!-- Galeria 9:16 -->
+  <main class="gallery-container">
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Exponatele se randează dinamic din HUMANS_DATABASE -->
+    </div>
+  </main>
+
+  <!-- Modal Inspecție Detaliată -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-chamber">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Închide dosarul">✕</button>
+      <div class="modal-stage">
+        <img id="modalImg" src="" alt="Portret Uman">
+      </div>
+      <div class="modal-details">
+        <span class="modal-code-badge" id="modalCode">AF-01</span>
+        <div>
+          <h2 class="modal-title" id="modalTitle">Populație</h2>
+          <div class="modal-intl" id="modalIntl">Denumire Internațională</div>
+        </div>
+        
+        <div class="detail-section-title">Biotop & Arie Biogeografică</div>
+        <div class="detail-text" id="modalBiotope">-</div>
+
+        <div class="detail-section-title">Date Antropometrice & Morfologie</div>
+        <div class="metric-grid">
+          <div class="metric-box">
+            <div class="metric-label">Indice Cefalic</div>
+            <div class="metric-val" id="modalCephalic">-</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Pigmentație Ten</div>
+            <div class="metric-val" id="modalPigment">-</div>
+          </div>
+        </div>
+
+        <div class="detail-section-title">Adaptare Genetică Unică</div>
+        <div class="detail-text" id="modalGenetics">-</div>
+
+        <div class="detail-section-title">Istorie & Demnitate Ancestrală</div>
+        <div class="detail-text" id="modalHistory">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subsol Muzeal -->
+  <footer class="museum-footer">
+    <p>OAMENI.PRINPREAJMA.RO — TEZAURUL ANTROPOLOGIC AL SPECIEI UMANE</p>
+    <p>Proiect arhitectural semnat <span class="footer-sig">zero.</span> Signature • Standard 9:16 Uncropped • Toate cele 44 de Populații Documentate</p>
+  </footer>
+
+  <!-- Baza de Date Canonică Umană (Cele 44 de Populații) -->
+  <script>
+    const HUMANS_DATABASE = [
+      // I. AFRICA SUBSAHARIANĂ
+      {
+        id: 1,
+        code: "AF-01",
+        region_code: "AF",
+        region_name: "Africa Subsahariană",
+        name_ro: "Bantu Occidental & Central",
+        name_intl: "Western & Central Bantu",
+        biotope: "Bazinele fluviilor Niger și Congo (Nigeria, Camerun, Gabon, Angola)",
+        cephalic: "Mezo-dolicocefalic",
+        pigment: "Cafeniu închis spre abanos (Fitzpatrick VI)",
+        features: "Mandibulă puternică, structură osoasă robustă, nas lat cu narine cărnoase, buze pline, păr 4C dens.",
+        genetics: "Protecție maximală împotriva radiației ultraviolete prin concentrație superioară de eumelanină.",
+        history: "Leagănul marilor migrații agricole Bantu care au reconfigurat continentul african pe parcursul a 3.000 de ani. Oameni ai pământului fertil și ai forjei milenare a fierului.",
+        photo: "poze_reale/AF-01_bantu_west.jpg"
+      },
+      {
+        id: 2,
+        code: "AF-02",
+        region_code: "AF",
+        region_name: "Africa Subsahariană",
+        name_ro: "Bantu Oriental & Sudic",
+        name_intl: "Eastern & Southern Bantu (Zulu, Xhosa, Swahili)",
+        biotope: "Podișurile Africii de Est și de Sud (Kenya, Tanzania, Africa de Sud)",
+        cephalic: "Dolicocefalic spre mezocefalic",
+        pigment: "Brun-auriu profund spre brun-închis",
+        features: "Statură înaltă atletică, pomeți reliefați, ochi mari migdalați, alură marțială nobilă.",
+        genetics: "Eficiență metabolică pe distanțe lungi și rezistență musculară la efort susținut.",
+        history: "Constructorii marilor regate din sudul continentului (Monomotapa, Regatul Zulu). Oameni cu o tradiție orală și filosofică excepțională centrată pe principiul Ubuntu.",
+        photo: "poze_reale/AF-02_bantu_south.jpg"
+      },
+      {
+        id: 3,
+        code: "AF-03",
+        region_code: "AF",
+        region_name: "Africa Subsahariană",
+        name_ro: "Nilotic Superior",
+        name_intl: "Upper Nilotic (Dinka, Nuer, Maasai)",
+        biotope: "Bazinul Nilului Superior, Sudanul de Sud, Kenya, Uganda",
+        cephalic: "Dolicocefalie accentuată",
+        pigment: "Negru cărbune profund (cel mai pigmentat de pe Terra)",
+        features: "Statură extrem de înaltă (1.85m–2.05m), siluetă longilină, membre alungite, trăsături faciale înguste.",
+        genetics: "Regula lui Allen la extrem: raport arie corporală/masă maximizat pentru dispersia instantanee a căldurii în savana aridă.",
+        history: "Păstorii războinici legendari ai văii Nilului. În pofida căldurii nemiloase, au dezvoltat una dintre cele mai rezistente și elegante constituții fizice ale speciei umane.",
+        photo: "poze_reale/AF-03_nilotic.jpg"
+      },
+      {
+        id: 4,
+        code: "AF-04",
+        region_code: "AF",
+        region_name: "Africa Subsahariană",
+        name_ro: "Khoisan / Capoid",
+        name_intl: "Khoisan / San Bushmen",
+        biotope: "Deșertul Kalahari (Namibia, Botswana, Africa de Sud)",
+        cephalic: "Mezocefalic",
+        pigment: "Galben-arămiu cald (Fitzpatrick IV-V)",
+        features: "Pomeți extrem de proeminenți, ochi înguști cu pliu pseudo-epicantic, păr spiralat în smocuri distincte, bărbie mică.",
+        genetics: "Cea mai veche divergență genetică a umanității (Haplogrup L0); adaptare fiziologică la deshidratare și nopți glaciare de deșert.",
+        history: "Păstrătorii memoriei primordiale a speciei noastre de peste 100.000 de ani. Vorbesc limbi cu pocnituri (clicuri) și dețin o cunoaștere botanică și zoologică fără egal.",
+        photo: "poze_reale/AF-04_khoisan.jpg"
+      },
+      {
+        id: 5,
+        code: "AF-05",
+        region_code: "AF",
+        region_name: "Africa Subsahariană",
+        name_ro: "Pygmy / Silvicol Ecuatorial",
+        name_intl: "Congo Rainforest Pygmy (Mbuti, Baka)",
+        biotope: "Pădurea tropicală primară din Bazinul Ituri și Congo",
+        cephalic: "Mezo-brahicefalic",
+        pigment: "Cafeniu-roșcat spre arămiu",
+        features: "Statură mică adaptativă (1.40m–1.52m), trunchi robust, ochi mari expresivi, nas scurt și lat.",
+        genetics: "Nanism ecologic adaptativ: deplasare rapidă prin pădurea densă, consum caloric redus, pubertate timpurie.",
+        history: "Cei mai vechi locuitori ai codrilor tropicali africani. Trăiesc în armonie simbiotică sacră cu pădurea, pe care o consideră mamă și protector divin.",
+        photo: "poze_reale/AF-05_pygmy.jpg"
+      },
+      {
+        id: 6,
+        code: "AF-06",
+        region_code: "AF",
+        region_name: "Africa Subsahariană",
+        name_ro: "Etiopoid / Cornul Africii",
+        name_intl: "Horn of Africa Ethiopic (Oromo, Amhara, Somali)",
+        biotope: "Podișul Etiopian și Cornul Africii (Etiopia, Somalia, Eritreea)",
+        cephalic: "Dolicocefalie nobilă",
+        pigment: "Cafeniu-ciocolatiu strălucitor",
+        features: "Față ovală alungită, nas îngust drept sau ușor acvilin, buze fine, păr ondulat lejer, ochi mari migdalați.",
+        genetics: "Convergență afro-asiatică antică; adaptare respiratorie la hipoxia moderată a podișului înalt (2.500m).",
+        history: "Popor cu o istorie scrisă de mii de ani, leagăn al regatului Aksum și al unora dintre cele mai vechi tradiții creștine și islamice din lume.",
+        photo: "poze_reale/AF-06_ethiopoid.jpg"
+      },
+      {
+        id: 7,
+        code: "AF-07",
+        region_code: "AF",
+        region_name: "Africa Subsahariană",
+        name_ro: "Sudanic Sahelian",
+        name_intl: "Sahelian Sudanic (Fulani, Wolof, Mandinka)",
+        biotope: "Centura Sahelului (de la Oceanul Atlantic la Lacul Ciad)",
+        cephalic: "Dolicocefalic",
+        pigment: "Brun-auriu cald până la negru catifelat",
+        features: "Statură înaltă zveltă, profil aristocrat, pomeți sculptați, trăsături fine.",
+        genetics: "Toleranță fiziologică excepțională la stresul termic uscat al marginii Saharei.",
+        history: "Păstorii nomazi și fondatorii imperiilor Ghana, Mali și Songhai. Maeștri ai navigației prin savana semi-aridă.",
+        photo: "poze_reale/AF-07_sahelian.jpg"
+      },
+
+      // II. EUROPA & CAUCAZ
+      {
+        id: 8,
+        code: "EU-01",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Nordic Clasic / Feno-Scandinav",
+        name_intl: "Nordic / Fenno-Scandinavian",
+        biotope: "Scandinavia, Marea Baltică, Islanda",
+        cephalic: "Dolicocefalic",
+        pigment: "Piele alb-rozalie translucidă (Fitzpatrick I)",
+        features: "Nas îngust și drept, bărbie fermă, statură înaltă, păr blond deschis sau roșcat, ochi albaștri sau gri.",
+        genetics: "Sinteză maximală de Vitamina D sub unghiuri solare joase (mutații SLC24A5 și SLC45A2).",
+        history: "Navigatorii curajoși ai Mărilor Nordului și creatorii unor societăți profund conectate cu forțele naturii boreale.",
+        photo: "poze_reale/EU-01_nordic.jpg"
+      },
+      {
+        id: 9,
+        code: "EU-02",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Balto-Slavic / Est-European",
+        name_intl: "Balto-Slavic / East European",
+        biotope: "Câmpia Europei de Est (Polonia, Ucraina, Belarus, Rusia Europeană)",
+        cephalic: "Mezo-brahicefalic",
+        pigment: "Ten deschis ivoriu",
+        features: "Maxilare bine definite, pomeți reliefați, ochi gri-deschis, verzi sau albaștri, păr șaten-cenușiu sau blond platinat.",
+        genetics: "Rezistență crescută la oscilații climatice continentale extreme (-30°C la +35°C).",
+        history: "Păstrătorii pădurilor de mesteceni și ai câmpiilor nesfârșite. Popor cu un lirism adânc și o tenacitate istorică de fier.",
+        photo: "poze_reale/EU-02_balto_slavic.jpg"
+      },
+      {
+        id: 10,
+        code: "EU-03",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Dinaric / Carpato-Balcanic",
+        name_intl: "Dinaric / Carpatho-Balkan",
+        biotope: "Arcul Carpaților (România) și Alpii Dinarici (Muntenegru, Serbia, Croația)",
+        cephalic: "Brahicefalie planoccipitală (occiput plat)",
+        pigment: "Ten măsliniu deschis (Fitzpatrick III)",
+        features: "Statură foarte înaltă, nas acvilin coroiat pronunțat („profil vulturin”), umeri masivi, păr brunet/castaniu bogat, privire solemnă.",
+        genetics: "Morfologie montană robustă, capacitate toracică mărită pentru altitudini medii și relief stâncos.",
+        history: "Muntenii Carpaților și Balcanilor, oameni ai transhumanței milenare, dârji, cumpătați și adânc înrădăcinați în pământul strămoșesc.",
+        photo: "poze_reale/EU-03_dinaric.jpg"
+      },
+      {
+        id: 11,
+        code: "EU-04",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Alpin / Central-European",
+        name_intl: "Alpine / Central European",
+        biotope: "Munții Alpi, Jura, Franța Centrală, Austria, Bavaria, Elveția",
+        cephalic: "Brahicefalie pronunțată (craniu rotund)",
+        pigment: "Ten deschis spre mediu",
+        features: "Statură medie robustă îndesată, trăsături rotunjite armonioase, păr castaniu, ochi căprui sau verzi.",
+        genetics: "Retenție termică eficientă în văile montane umbroase; rezistență la efort fizic continuu.",
+        history: "Artizanii preciziei, ceasornicarii și făuritorii așezărilor montane de piatră din inima Europei.",
+        photo: "poze_reale/EU-04_alpine.jpg"
+      },
+      {
+        id: 12,
+        code: "EU-05",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Mediteranean Vestic & Italo-Iberic",
+        name_intl: "Western Mediterranean (Iberian & Italian)",
+        biotope: "Spania, Portugalia, Sudul Italiei, Sicilia, Sardinia",
+        cephalic: "Dolicocefalie grațioasă",
+        pigment: "Ten măsliniu cald (bronzare rapidă)",
+        features: "Față ovală zveltă, păr negru/castaniu ondulat, ochi căprui-închis strălucitori, expresivitate caldă.",
+        genetics: "Protecție solară optimă fără compromiterea asimilării de calciu.",
+        history: "Moștenitorii civilizațiilor romane și andaluze, creatori de artă, arhitectură și agricultură a măslinilor și viței de vie.",
+        photo: "poze_reale/EU-05_med_west.jpg"
+      },
+      {
+        id: 13,
+        code: "EU-06",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Mediteranean Egeean & Elenic",
+        name_intl: "Aegean & Hellenic Mediterranean",
+        biotope: "Grecia continentală și insulele Mării Egee, Creta, Cipru",
+        cephalic: "Mezocefalic",
+        pigment: "Ten măsliniu auriu",
+        features: "Profil rectiliniu clasic cu nas continuu de la frunte, pomeți sculptați, ochi căprui sau chihlimbarii, păr negru des.",
+        genetics: "Adaptare oculară la reflexia puternică a soarelui pe calcar și apă marină.",
+        history: "Leagănul filosofiei, democrației și artei clasice universale. Navigatorii care au unit lumea antică mediteraneană.",
+        photo: "poze_reale/EU-06_aegean.jpg"
+      },
+      {
+        id: 14,
+        code: "EU-07",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Celtic Atlantic",
+        name_intl: "Atlantic Celtic (Irish, Highland Scots, Welsh)",
+        biotope: "Irlanda, Highlands din Scoția, Țara Galilor, Bretania",
+        cephalic: "Dolicocefalic spre mezocefalic",
+        pigment: "Ten translucid cu pistrui (Fitzpatrick I)",
+        features: "Frecvență record a părului roșcat vibrant sau brunet corb cu ochi albaștri cobalt sau verzi intens.",
+        genetics: "Mutația genei MC1R responsabilă de rutilism și adaptare la cerul acoperit constant al Atlanticului.",
+        history: "Barzii și druizii ținuturilor cețoase, păstrători ai unei mitologii fascinante și ai unui cult profund pentru natura sălbatică.",
+        photo: "poze_reale/EU-07_celtic.jpg"
+      },
+      {
+        id: 15,
+        code: "EU-08",
+        region_code: "EU",
+        region_name: "Europa & Caucaz",
+        name_ro: "Caucazian Montan Propriu-Zis",
+        name_intl: "Indigenous Caucasian (Georgian, Circassian, Chechen)",
+        biotope: "Munții Caucaz (Georgia, Armenia, Cecenia, Daghestan)",
+        cephalic: "Brahicefalic spre mezocefalic",
+        pigment: "Ten deschis spre măsliniu",
+        features: "Oase zigomatice puternice, arcade sprâncenare conturate, nas proeminent convex, bărbie pătrată, privire marțială.",
+        genetics: "Structură scheletică densă și rezistență la hipoxie montană aspră.",
+        history: "Apărătorii neînfricați ai trecătorilor montane dintre Europa și Asia. Oameni de o demnitate și ospitalitate legendară.",
+        photo: "poze_reale/EU-08_caucasian.jpg"
+      },
+
+      // III. ORIENTUL MIJLOCIU & NORDUL AFRICII
+      {
+        id: 16,
+        code: "ME-01",
+        region_code: "ME",
+        region_name: "Orientul Mijlociu & Nordul Africii",
+        name_ro: "Semit Arabo-Levantin",
+        name_intl: "Arabian & Levantine Semitic",
+        biotope: "Levantul (Siria, Liban, Iordania, Palestina) și Peninsula Arabică",
+        cephalic: "Dolicocefalic",
+        pigment: "Ten măsliniu cald spre nisipiu",
+        features: "Față ovală fin sculptată, ochi mari migdalați cu gene foarte dese și lungi, nas fin acvilin sau drept.",
+        genetics: "Protecție oculară naturală împotriva prafului de deșert și reflexiei solare violente.",
+        history: "Făuritorii primelor mari orașe ale lumii, inventatorii alfabetului și păstrătorii unei poezii de o subtilitate rară.",
+        photo: "poze_reale/ME-01_levantine.jpg"
+      },
+      {
+        id: 17,
+        code: "ME-02",
+        region_code: "ME",
+        region_name: "Orientul Mijlociu & Nordul Africii",
+        name_ro: "Iranic / Persan & Kurd",
+        name_intl: "Iranian, Persian & Kurdish",
+        biotope: "Podișul Iranian, Munții Zagros, Kurdistan, Tadjikistan",
+        cephalic: "Mezo-dolicocefalic",
+        pigment: "Ten culoarea grâului copt până la măsliniu",
+        features: "Trăsături aristocrate fine, pomeți înalți, ochi mari căprui sau verzi, sprâncene arcuite bogate, nas drept lung.",
+        genetics: "Adaptare la platouri continentale uscate cu ierni reci și veri toride.",
+        history: "Constructorii marilor imperii persane, maeștri ai arhitecturii grădinilor paradisiace și ai poeziei sufite.",
+        photo: "poze_reale/ME-02_persian.jpg"
+      },
+      {
+        id: 18,
+        code: "ME-03",
+        region_code: "ME",
+        region_name: "Orientul Mijlociu & Nordul Africii",
+        name_ro: "Berber / Amazigh",
+        name_intl: "Amazigh / Berber (Atlas & Tuareg)",
+        biotope: "Munții Atlas (Maroc, Algeria) și Deșertul Sahara",
+        cephalic: "Dolicocefalic",
+        pigment: "Ten arămiu-nisipiu; ochi căprui adânci sau verzi",
+        features: "Pomeți ascuțiți, trăsături ferme tăiate de vânt, statură suplă și rezistentă.",
+        genetics: "Anduranță fiziologică excepțională la oscilații de 45°C în deșert.",
+        history: "„Oamenii liberi” (Imazighen) ai Africii de Nord, neschimbați în demnitatea lor de mii de ani.",
+        photo: "poze_reale/ME-03_amazigh.jpg"
+      },
+      {
+        id: 19,
+        code: "ME-04",
+        region_code: "ME",
+        region_name: "Orientul Mijlociu & Nordul Africii",
+        name_ro: "Anatolian & Transcaucazian",
+        name_intl: "Anatolian & Transcaucasian",
+        biotope: "Podișul Anatoliei și Bazinul Caspic (Turcia, Azerbaidjan)",
+        cephalic: "Mezo-brahicefalic",
+        pigment: "Ten deschis spre măsliniu",
+        features: "Punte nazală înaltă, mandibulă fermă, privire intensă caldă.",
+        genetics: "Punct de joncțiune genetică între Mediterana, Caucaz și Stepa Central-Asiatică.",
+        history: "Podul istoric dintre două continente, leagăn al hitiților, selgiucizilor și marilor civilizații anatoliene.",
+        photo: "poze_reale/ME-04_anatolian.jpg"
+      },
+
+      // IV. ASIA DE SUD & SUBCONTINENTUL INDIAN
+      {
+        id: 20,
+        code: "SA-01",
+        region_code: "SA",
+        region_name: "Asia de Sud & Subcontinent",
+        name_ro: "Indo-Arian / Nord-Indian",
+        name_intl: "Indo-Aryan (Punjabi, Rajasthani, Kashmiri)",
+        biotope: "Câmpiile Punjab, Rajasthan, Valea Gangelui, Kashmir",
+        cephalic: "Dolicocefalic",
+        pigment: "Măsliniu deschis spre cafeniu-auriu",
+        features: "Trăsături fino-sculptate, ochi mari migdalați, nas drept îngust, păr negru ondulat lucios.",
+        genetics: "Sinteză eficientă de nutrienți vegetali și rezistență la radiația solară subtropicală.",
+        history: "Făuritorii Vedelor, matematicii antice și ai civilizației indo-gangetice.",
+        photo: "poze_reale/SA-01_indo_aryan.jpg"
+      },
+      {
+        id: 21,
+        code: "SA-02",
+        region_code: "SA",
+        region_name: "Asia de Sud & Subcontinent",
+        name_ro: "Dravidian / Sud-Indian",
+        name_intl: "Dravidian (Tamil, Malayali, Telugu)",
+        biotope: "Podișul Deccan și coastele Indiei de Sud (Tamil Nadu, Kerala)",
+        cephalic: "Dolicocefalic",
+        pigment: "Brun-închis profund spre ciocolatiu (Fitzpatrick V-VI)",
+        features: "Ochi mari migdalați cu sclerotică albă strălucitoare, buze pline, păr negru ondulat sau buclat dens.",
+        genetics: "Melanină intensă optimizată pentru soarele peren și musonul tropical sud-asiatic.",
+        history: "Creatorii marilor temple dravidiene monolitice și a uneia dintre cele mai vechi literaturi clasice din lume (Tamil Sangam).",
+        photo: "poze_reale/SA-02_dravidian.jpg"
+      },
+      {
+        id: 22,
+        code: "SA-03",
+        region_code: "SA",
+        region_name: "Asia de Sud & Subcontinent",
+        name_ro: "Veddoid & Adivasi Replicat",
+        name_intl: "Veddoid & Indigenous Adivasi (Vedda, Toda)",
+        biotope: "Insula Sri Lanka și munții Nilgiri",
+        cephalic: "Dolicocefalic arhaic",
+        pigment: "Cafeniu-închis",
+        features: "Arcade sprâncenare pronunțate, păr lung ondulat bogat, statură medie compactă.",
+        genetics: "Linie genetică ancestrală indigenă sud-asiatică pre-agricolă.",
+        history: "Primii locuitori ai subcontinentului, trăitori ai pădurilor sacre de zeci de mii de ani.",
+        photo: "poze_reale/SA-03_veddoid.jpg"
+      },
+      {
+        id: 23,
+        code: "SA-04",
+        region_code: "SA",
+        region_name: "Asia de Sud & Subcontinent",
+        name_ro: "Himalayan & Sherpa",
+        name_intl: "Tibeto-Himalayan & Sherpa",
+        biotope: "Munții Himalaya și Podișul Tibet (la peste 4.000m altitudine)",
+        cephalic: "Brahicefalic",
+        pigment: "Arămiu-bronzat de altitudine, obraji roșii naturali",
+        features: "Pomeți foarte lați și cărnoși, fante palpebrale protejate cu pliu epicantic, torace adânc.",
+        genetics: "Gena EPAS1 (moștenire de la Omul de Denisova) care asigură oxigenarea sângelui la altitudini extreme.",
+        history: "Stăpânii acoperișului lumii, oameni a căror liniște sufletească și anduranță pe gheață par nepământene.",
+        photo: "poze_reale/SA-04_sherpa.jpg"
+      },
+
+      // V. ASIA DE EST
+      {
+        id: 24,
+        code: "EA-01",
+        region_code: "EA",
+        region_name: "Asia de Est",
+        name_ro: "Sinitic / Chinez Han",
+        name_intl: "Sinitic / Han Chinese",
+        biotope: "Bazinele marilor fluvii Huang He și Yangtze, Câmpia Chineză",
+        cephalic: "Mezo-brahicefalic",
+        pigment: "Ivoriu deschis spre auriu cald (Fitzpatrick II-III)",
+        features: "Pomeți lați orientați frontal, punte nazală medie, pliu epicantic complet la ochi, păr negru perfect lins.",
+        genetics: "Pliul epicantic și perna adipoasă periorbitală protejează ochiul de furtunile de loess și vântul uscat.",
+        history: "Făuritorii uneia dintre cele mai longevive civilizații continue din istoria Terrei, inventatorii busolei, hârtiei și mătăsii.",
+        photo: "poze_reale/EA-01_han.jpg"
+      },
+      {
+        id: 25,
+        code: "EA-02",
+        region_code: "EA",
+        region_name: "Asia de Est",
+        name_ro: "Coreean",
+        name_intl: "Korean",
+        biotope: "Peninsula Coreeană",
+        cephalic: "Brahicefalic",
+        pigment: "Ten deschis de porțelan",
+        features: "Mandibulă bine definită cu unghi marcat, pomeți înalți, ochi înguști migdalați, statură zveltă.",
+        genetics: "Rezistență crescută la iernile aspre siberiene alternante cu verile calde musonice.",
+        history: "„Țara Dimineților Liniștite”, o civilizație a rafinamentului caligrafic, ceramicii de celadon și mândriei naționale nestrămutate.",
+        photo: "poze_reale/EA-02_korean.jpg"
+      },
+      {
+        id: 26,
+        code: "EA-03",
+        region_code: "EA",
+        region_name: "Asia de Est",
+        name_ro: "Japonez Clasic (Yayoi-Wajin)",
+        name_intl: "Japanese (Yayoi-Wajin lineage)",
+        biotope: "Arhipelagul Japonez (Honshu, Kyushu, Shikoku)",
+        cephalic: "Mezocefalic",
+        pigment: "Ten deschis ivoriu",
+        features: "Față ovală alungită, nas mai îngust și profilat, ochi migdalați delicați, păr negru mătăsos.",
+        genetics: "Sinteză milenară între agricultura continentală Yayoi și indigenii insulari Jomon.",
+        history: "Creatorii codului Bushido, ai esteticii Wabi-Sabi și ai unei armonii sociale admirate pe întreg globul.",
+        photo: "poze_reale/EA-03_japanese.jpg"
+      },
+      {
+        id: 27,
+        code: "EA-04",
+        region_code: "EA",
+        region_name: "Asia de Est",
+        name_ro: "Ainu / Proto-Asiatic Insular",
+        name_intl: "Ainu Indigenous (Hokkaido & Sakhalin)",
+        biotope: "Insulele Hokkaido, Sahalin și Kurile",
+        cephalic: "Dolicocefalic spre mezocefalic",
+        pigment: "Ten deschis",
+        features: "Ochi mari rotunjiți FĂRĂ pliu epicantic, pilozitate facială și corporală excepțional de densă (bărbi masive), păr ondulat.",
+        genetics: "Populație indigenă Jomon arhaică, complet divergentă de est-asiaticii continentali.",
+        history: "Vânătorii de urși și spirite ai pădurilor boreale japoneze, păstrători ai unei culturi animiste fascinante.",
+        photo: "poze_reale/EA-04_ainu.jpg"
+      },
+
+      // VI. ASIA CENTRALĂ & STEPĂ
+      {
+        id: 28,
+        code: "CA-01",
+        region_code: "CA",
+        region_name: "Asia Centrală & Stepă",
+        name_ro: "Turco-Mongol de Stepă",
+        name_intl: "Steppe Mongol (Khalkha, Buryat, Kalmyk)",
+        biotope: "Stepele Mongoliei, Lacul Baikal, Depresiunea Caspică",
+        cephalic: "Brahicefalie extremă",
+        pigment: "Arămiu-măsliniu călit de vânt",
+        features: "Fața lată și plată, pomeți gigantici laterali, fante palpebrale înguste cu pliu epicantic dens, torace masiv.",
+        genetics: "Țesut adipos facial dezvoltat pentru a împiedica degerarea vaselor sanguine la viscol de -40°C.",
+        history: "Călăreții neînfricați ai marilor stepe eurasiatice, maeștri ai arcului compozit și ai vieții în iurtă.",
+        photo: "poze_reale/CA-01_mongol.jpg"
+      },
+      {
+        id: 29,
+        code: "CA-02",
+        region_code: "CA",
+        region_name: "Asia Centrală & Stepă",
+        name_ro: "Central-Asiatic Turanic",
+        name_intl: "Central Asian Turanic (Kazakh, Kyrgyz, Uzbek)",
+        biotope: "Oazele și stepele din Kazahstan, Kârgâzstan, Uzbekistan, Xinjiang",
+        cephalic: "Brahicefalic",
+        pigment: "Ten auriu-măsliniu",
+        features: "Punte fenotipică eurasiatică: pomeți înalți asociați cu nas profilat, ochi migdalați adesea verzi sau chihlimbarii.",
+        genetics: "Convergență istorică de-a lungul Drumului Mătăsii între elementul nomad și cel sedentar persan/sogdian.",
+        history: "Negustorii și călăreții marelui Drum al Mătăsii, constructorii orașelor de basm Samarkand și Buhara.",
+        photo: "poze_reale/CA-02_turanic.jpg"
+      },
+      {
+        id: 30,
+        code: "CA-03",
+        region_code: "CA",
+        region_name: "Asia Centrală & Stepă",
+        name_ro: "Siberian Arctic",
+        name_intl: "Arctic Siberian (Yakut / Sakha, Evenki, Chukchi)",
+        biotope: "Taigaua și tundra siberiană (Iakuția, Ciukotka)",
+        cephalic: "Brahicefalic compact",
+        pigment: "Arămiu-gălbui tăbăcit de soarele arctic",
+        features: "Strat adipos subcutanat dens, ochi înguști ocrotiți, membre compacte, torace cilindric masiv.",
+        genetics: "Rată metabolică bazală crescută cu 15–25% pentru producție internă de căldură la temperaturi de -65°C.",
+        history: "Crescători de reni și vânători polari care au îmblânzit cele mai reci ținuturi locuite permanent de pe Pământ.",
+        photo: "poze_reale/CA-03_siberian.jpg"
+      },
+
+      // VII. ASIA DE SUD-EST
+      {
+        id: 31,
+        code: "SE-01",
+        region_code: "SE",
+        region_name: "Asia de Sud-Est",
+        name_ro: "Austronezian Indonezian & Malaez",
+        name_intl: "Austronesian (Javanese, Sundanese, Dayak)",
+        biotope: "Arhipelagul Indonezian, Peninsula Malaeză, Borneo",
+        cephalic: "Mezocefalic",
+        pigment: "Auriu-cafeniu cald (Fitzpatrick IV)",
+        features: "Ochi mari migdalați, nas moderat de lat, buze pline, statură medie suplă, păr negru des ondulat.",
+        genetics: "Toleranță biologică la umiditate extremă (>85%) și căldură tropicală constantă.",
+        history: "Navigatorii curajoși care au colonizat insulele Pacificului și Oceanului Indian până în Madagascar.",
+        photo: "poze_reale/SE-01_indonesian.jpg"
+      },
+      {
+        id: 32,
+        code: "SE-02",
+        region_code: "SE",
+        region_name: "Asia de Sud-Est",
+        name_ro: "Filipinez",
+        name_intl: "Filipino (Tagalog, Visayan, Moro)",
+        biotope: "Arhipelagul celor 7.000 de insule Filipine",
+        cephalic: "Mezocefalic",
+        pigment: "Cald cafeniu-auriu",
+        features: "Pomeți fini, zâmbet deschis expresiv, ochi luminoși migdalați, păr negru lucios.",
+        genetics: "Adaptare maritimă milenară la viața de coastă și expunere solară intensă.",
+        history: "Popor cald, rezilient și profund muzical, cu o cultură maritimă străveche combinată cu influențe iberice.",
+        photo: "poze_reale/SE-02_filipino.jpg"
+      },
+      {
+        id: 33,
+        code: "SE-03",
+        region_code: "SE",
+        region_name: "Asia de Sud-Est",
+        name_ro: "Indochinez Continental",
+        name_intl: "Mainland Southeast Asian (Viet, Khmer, Thai, Bamar)",
+        biotope: "Bazinele fluviilor Mekong, Chao Phraya și Irrawaddy",
+        cephalic: "Mezocefalic",
+        pigment: "Auriu spre cafeniu deschis",
+        features: "Statură zveltă grațioasă, trăsături fine, nas mic, ochi migdalați cu privire blândă.",
+        genetics: "Adaptare milenară la viața în câmpiile inundabile ale orezului și mediul musonic.",
+        history: "Constructorii marilor temple de la Angkor Wat, Bagan și Ayutthaya, civilizații de o delicatețe artistică sublimă.",
+        photo: "poze_reale/SE-03_indochinese.jpg"
+      },
+      {
+        id: 34,
+        code: "SE-04",
+        region_code: "SE",
+        region_name: "Asia de Sud-Est",
+        name_ro: "Negrito Sud-Est Asiatic",
+        name_intl: "Southeast Asian Negrito (Aeta, Semang)",
+        biotope: "Pădurile tropicale izolate din Filipine și Malaezia",
+        cephalic: "Mezocefalic",
+        pigment: "Brun-închis spre negru cărbune",
+        features: "Statură mică adaptativă, nas scurt și lat, buze pline, păr creț afro-texturat, ochi mari expresivi.",
+        genetics: "Populație indigenă proto-australoidă prezentă de peste 40.000 de ani în regiune.",
+        history: "Cei mai vechi locuitori ai arhipelagurilor din Asia de Sud-Est, vânători-culegători cu o cunoaștere desăvârșită a florei medicinale.",
+        photo: "poze_reale/SE-04_negrito.jpg"
+      },
+
+      // VIII. OCEANIA & AUSTRALIA
+      {
+        id: 35,
+        code: "OC-01",
+        region_code: "OC",
+        region_name: "Oceania & Australia",
+        name_ro: "Aborigen Australian",
+        name_intl: "Indigenous Australian (First Nations)",
+        biotope: "Arnhem Land, Deșertul Central, Kimberley (Australia)",
+        cephalic: "Dolicocefalic arhaic",
+        pigment: "Ciocolatiu profund spre negru (Fitzpatrick VI)",
+        features: "Arcade sprâncenare masive pronunțate, nas lat la bază, păr ondulat; mutație TYRP1 care oferă păr blond natural copiilor.",
+        genetics: "Continuitate neîntreruptă de 50.000–65.000 de ani; termoreglare unică ce permite somnul la 0°C fără hipotermie.",
+        history: "Cea mai veche cultură vie continuă de pe Pământ. Păstrătorii „Timpului Visării” (Dreamtime) și ai cântecelor geologice de navigație.",
+        photo: "poze_reale/OC-01_aboriginal.jpg"
+      },
+      {
+        id: 36,
+        code: "OC-02",
+        region_code: "OC",
+        region_name: "Oceania & Australia",
+        name_ro: "Melanezian & Papuan",
+        name_intl: "Melanesian & Papuan (Solomon, Vanuatu, Fiji)",
+        biotope: "Pădurile tropicale și insulele din Noua Guinee și Arhipelagul Solomon",
+        cephalic: "Dolico-mezocefalic",
+        pigment: "Negru cărbune profund",
+        features: "Fizionomie marțială robustă; păr afro dens auriu-blond natural în Insulele Solomon (fenomen genetic independent de cel european).",
+        genetics: "Cel mai mare procentaj de ADN moștenit de la Omul de Denisova (până la 4–6%); imunitate robustă la agenți patogeni tropicali.",
+        history: "Societăți montane și insulare de o diversitate lingvistică uriașă (peste 800 de limbi numai în Papua Noua Guinee).",
+        photo: "poze_reale/OC-02_melanesian.jpg"
+      },
+      {
+        id: 37,
+        code: "OC-03",
+        region_code: "OC",
+        region_name: "Oceania & Australia",
+        name_ro: "Polinezian / Pasifika",
+        name_intl: "Polynesian (Maori, Samoan, Tongan, Hawaiian)",
+        biotope: "Triunghiul Polinezian (Noua Zeelandă, Hawaii, Tahiti, Samoa)",
+        cephalic: "Brahicefalic",
+        pigment: "Ten cald arămiu-caramel",
+        features: "Statură foarte înaltă, umeri masivi, structură musculară și scheletică densă (printre cei mai masivi oameni din lume), păr ondulat bogat.",
+        genetics: "Corpul uman optimizat pentru anduranță extremă și retenție calorică la mari traversări maritime trans-oceanice.",
+        history: "Cei mai mari navigatori ai istoriei umane, care au traversat mii de kilometri de ocean deschis orientându-se după stele și valuri.",
+        photo: "poze_reale/OC-03_polynesian.jpg"
+      },
+      {
+        id: 38,
+        code: "OC-04",
+        region_code: "OC",
+        region_name: "Oceania & Australia",
+        name_ro: "Micronezian",
+        name_intl: "Micronesian (Marshall, Caroline, Kiribati, Palau)",
+        biotope: "Atolii corallieni din vestul Oceanului Pacific",
+        cephalic: "Mezocefalic",
+        pigment: "Auriu-bronzat cald",
+        features: "Statură atletică medie, nas drept, trăsături ce îmbină grația austroneziană cu forța oceanică.",
+        genetics: "Acomodare fizică la viața pe atoli înguști, pescuit subacvatic și navigație astronomică.",
+        history: "Locuitorii miilor de insule mărunte împrăștiate în Pacific, constructori ai orașului de piatră Nan Madol.",
+        photo: "poze_reale/OC-04_micronesian.jpg"
+      },
+      {
+        id: 39,
+        code: "OC-05",
+        region_code: "OC",
+        region_name: "Oceania & Australia",
+        name_ro: "Andamanez / Insular Negrito",
+        name_intl: "Andamanese Indigenous (Sentinelese, Jarawa)",
+        biotope: "Insulele Andaman din Golful Bengal",
+        cephalic: "Mezocefalic",
+        pigment: "Negru catifelat profund",
+        features: "Statură mică atletică, păr spiralat strâns în smocuri, ochi negri strălucitori expresivi.",
+        genetics: "Linie genetică primordială conservată intactă din timpul marii migrații umane de coastă de acum 60.000 de ani.",
+        history: "Una dintre cele mai izolate și protejate populații de pe Pământ, trăind neatinsă de civilizația modernă.",
+        photo: "poze_reale/OC-05_andamanese.jpg"
+      },
+
+      // IX. AMERICILE INDIGENE
+      {
+        id: 40,
+        code: "AM-01",
+        region_code: "AM",
+        region_name: "Americile Indigene",
+        name_ro: "Nord-American al Câmpiilor & Pădurilor",
+        name_intl: "Indigenous North American (Lakota, Navajo, Cherokee)",
+        biotope: "Marile Câmpii și canioanele din America de Nord",
+        cephalic: "Mezocefalic",
+        pigment: "Roșiatic-arămiu cald (Fitzpatrick IV)",
+        features: "Nas acvilin mare și coroiat („profil de vultur”), pomeți înalți foarte lați, mandibulă pătrată fermă, păr negru gros căzut pe umeri.",
+        genetics: "Capacitate pulmonară mărită pentru alergare de anduranță; acuitate vizuală la orizont deschis.",
+        history: "Stăpânii câmpiilor nesfârșite și ai bizonilor, oameni ai unei spiritualități mărețe bazate pe respectul absolut pentru Mama Pământ.",
+        photo: "poze_reale/AM-01_plains_indian.jpg"
+      },
+      {
+        id: 41,
+        code: "AM-02",
+        region_code: "AM",
+        region_name: "Americile Indigene",
+        name_ro: "Mesoamerican",
+        name_intl: "Mesoamerican (Maya, Nahua / Aztec, Zapotec)",
+        biotope: "Munții și junglele din Yucatan, Oaxaca, Guatemala",
+        cephalic: "Brahicefalic",
+        pigment: "Ten arămiu-auriu",
+        features: "Profil convex sculptural mayaș cu nas curbat pronunțat, frunte ușor teşită nobil, ochi migdalați cu privire intensă, statură compactă.",
+        genetics: "Densitate vasculară optimizată; adaptare seculară la culturile intensive de porumb pe terase montane.",
+        history: "Astronomii desăvârșiți ai Americii precolumbiene, inventatorii calendarului de o precizie uluitoare și a piramidelor sacre.",
+        photo: "poze_reale/AM-02_maya.jpg"
+      },
+      {
+        id: 42,
+        code: "AM-03",
+        region_code: "AM",
+        region_name: "Americile Indigene",
+        name_ro: "Andin Montan",
+        name_intl: "Andean Highland (Quechua, Aymara)",
+        biotope: "Podișul Altiplano din Peru și Bolivia (3.800m – 4.500m altitudine)",
+        cephalic: "Brahicefalic",
+        pigment: "Ten arămiu tăbăcit de soarele nemilos de altitudine",
+        features: "Cutie toracică hiper-dezvoltată cilindrică („plămâni de vultur”), pomeți lați cărnoși, nas proeminent, ochi adânciți.",
+        genetics: "Volum pulmonar mărit cu 25% și concentrație ridicată de hemoglobină pentru a capta oxigenul rarefiat din stratosferă.",
+        history: "Urmașii marelui Imperiu Incaș, constructori ai cetății Machu Picchu și ai drumurilor suspendate peste abisurile Anzilor.",
+        photo: "poze_reale/AM-03_quechua.jpg"
+      },
+      {
+        id: 43,
+        code: "AM-04",
+        region_code: "AM",
+        region_name: "Americile Indigene",
+        name_ro: "Amazonian Silvicol",
+        name_intl: "Amazonian Indigenous (Yanomami, Kayapo, Xingu)",
+        biotope: "Bazinul fluviului Amazon, pădurea tropicală ecuatorială",
+        cephalic: "Mezocefalic",
+        pigment: "Cald bronzat arămiu",
+        features: "Trunchi musculos agil, pomeți rotunzi, fante palpebrale ocrotitoare, privire senină și calmă.",
+        genetics: "Adaptare imunitară și senzorială la mediul sonor dens și biodiversitatea pădurii tropicale primare.",
+        history: "Gardienii plămânului verde al planetei, trăitori ai pădurii ancestrale în deplină comuniune cu fiecare arbore și râu.",
+        photo: "poze_reale/AM-04_yanomami.jpg"
+      },
+      {
+        id: 44,
+        code: "AM-05",
+        region_code: "AM",
+        region_name: "Americile Indigene",
+        name_ro: "Inuit & Eschimo-Aleut",
+        name_intl: "Inuit & Eskimo-Aleut (Nunavut, Greenland, Alaska)",
+        biotope: "Tundra arctică maritimă și ghețurile polare",
+        cephalic: "Brahicefalic compact",
+        pigment: "Arămiu-bronzat de soarele polar reflectat în gheață",
+        features: "Strat adipos facial protector împotriva vântului polar, fante palpebrale înguste cu pliu epicantic, păr negru des.",
+        genetics: "Mutația genei FADS care le permite metabolizarea exclusivă a acizilor grași Omega-3 din mamifere marine fără boli cardiovasculare.",
+        history: "Supraviețuitorii miraculoși ai deșertului alb de gheață, inventatorii igluului, caiacului și a ochelarilor de zăpadă din fildeș.",
+        photo: "poze_reale/AM-05_inuit.jpg"
+      }
+    ];
+
+    // =========================================================================
+    // MOTORUL DE INTERFAȚĂ & RANDARE
+    // =========================================================================
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const searchInput = document.getElementById('searchInput');
+    const regionStepper = document.getElementById('regionStepper');
+    const themeSelector = document.getElementById('themeSelector');
+    
+    // Modal elements
+    const detailModal = document.getElementById('detailModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalImg = document.getElementById('modalImg');
+    const modalCode = document.getElementById('modalCode');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalIntl = document.getElementById('modalIntl');
+    const modalBiotope = document.getElementById('modalBiotope');
+    const modalCephalic = document.getElementById('modalCephalic');
+    const modalPigment = document.getElementById('modalPigment');
+    const modalGenetics = document.getElementById('modalGenetics');
+    const modalHistory = document.getElementById('modalHistory');
+
+    let currentRegion = 'all';
+    let currentSearch = '';
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      
+      const filtered = HUMANS_DATABASE.filter(item => {
+        const matchesRegion = (currentRegion === 'all') || (item.region_code === currentRegion);
+        const q = currentSearch.toLowerCase().trim();
+        const matchesSearch = !q || 
+          item.name_ro.toLowerCase().includes(q) ||
+          item.name_intl.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q) ||
+          item.biotope.toLowerCase().includes(q) ||
+          item.genetics.toLowerCase().includes(q) ||
+          item.features.toLowerCase().includes(q);
+        return matchesRegion && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        galleryGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 60px 20px; text-align: center; color: var(--h-text-muted); font-family: 'Space Mono', monospace;">
+            Nicio populație nu corespunde criteriilor de căutare selectate.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'museum-card';
+        card.innerHTML = `
+          <div class="frame-916-wrap">
+            <span class="card-top-tag">${item.code} • ${item.region_name}</span>
+            <img src="${item.photo}" alt="${item.name_ro}" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'768\\' height=\\'1376\\' viewBox=\\'0 0 768 1376\\'><rect width=\\'768\\' height=\\'1376\\' fill=\\'%2310121a\\'/><text x=\\'50%\\' y=\\'50%\\' fill=\\'%23656d80\\' font-family=\\'Space Mono, monospace\\' font-size=\\'24\\' text-anchor=\\'middle\\'>PORTRET 9:16 [${item.code}]</text></svg>'">
+          </div>
+          <div class="cartellino">
+            <div class="cartellino-header">
+              <h3 class="pop-name-ro">${item.name_ro}</h3>
+            </div>
+            <div class="pop-name-intl">${item.name_intl}</div>
+            <div class="biotope-tag">📍 ${item.biotope}</div>
+            <p class="morpho-summary">${item.features}</p>
+            <button class="card-btn-action" data-id="${item.id}">
+              <span>Dosar Antropologic</span>
+              <span>→</span>
+            </button>
+          </div>
+        `;
+
+        card.querySelector('.card-btn-action').addEventListener('click', () => openModal(item));
+        card.querySelector('.frame-916-wrap').addEventListener('click', () => openModal(item));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    function openModal(item) {
+      modalImg.src = item.photo;
+      modalImg.onerror = function() {
+        this.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='768' height='1376' viewBox='0 0 768 1376'><rect width='768' height='1376' fill='%2310121a'/><text x='50%' y='50%' fill='%23656d80' font-family='Space Mono, monospace' font-size='24' text-anchor='middle'>PORTRET 9:16 [" + item.code + "]</text></svg>";
+      };
+      modalCode.textContent = `${item.code} • ${item.region_name}`;
+      modalTitle.textContent = item.name_ro;
+      modalIntl.textContent = item.name_intl;
+      modalBiotope.textContent = item.biotope;
+      modalCephalic.textContent = item.cephalic;
+      modalPigment.textContent = item.pigment;
+      modalGenetics.textContent = item.genetics;
+      modalHistory.textContent = item.history;
+
+      detailModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      detailModal.classList.remove('open');
+      document.body.style.overflow = 'auto';
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && detailModal.classList.contains('open')) closeModal();
+    });
+
+    // Filtru căutare
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderGallery();
+    });
+
+    // Filtru regiuni
+    regionStepper.querySelectorAll('.region-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        regionStepper.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentRegion = tab.dataset.region;
+        renderGallery();
+      });
+    });
+
+    // Selector Teme Minerale
+    themeSelector.value = document.documentElement.getAttribute('data-human-theme') || 'obsidian-void';
+    themeSelector.addEventListener('change', (e) => {
+      const selected = e.target.value;
+      document.documentElement.setAttribute('data-human-theme', selected);
+      try {
+        localStorage.setItem('pp_human_theme', selected);
+      } catch(err){}
+    });
+
+    // Randare inițială
+    renderGallery();
+  </script>
+</body>
+</html>
+
