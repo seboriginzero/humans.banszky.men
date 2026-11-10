@@ -6,6 +6,12 @@
   <title>Oameni Prin Preajmă — Galeria Universală a Umanității | zero.</title>
   <meta name="description" content="Muzeul digital al diversității umane de pe planeta Pământ. 44 de macro-populații și tipologii fenotipice globale documentate riguros prin antropologie fizică și genetică a populațiilor.">
   
+  <!-- Favicon Emblema Umanității (SVG + PNG + ICO) -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="alternate icon" type="image/png" href="./favicon.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  
   <!-- Zero-FOUC Script -->
   <script>
     (function(){
@@ -1490,40 +1496,31 @@
     }
 
     /* =========================================================================
-       STACKING CARDS (STIVĂ 3D DE CĂRȚI CU SCROLL PINNING VERITABIL)
-       Reține ecranul în timp ce derulați (holds the screen while you scroll)
+       STACKING CARDS (STIVĂ 3D DE PORTRETE — DOAR POZE, FORMAT MUZEAL)
+       Spec: Doar poze, aceleași dimensiuni ca în atașament (9:16 vertical).
+       Cărțile glisează una peste alta în spațiul 3D al cadrului fix.
        ========================================================================= */
     .stack-stage-section {
-      max-width: 1540px;
-      margin: 0 auto;
+      max-width: 1400px;
+      margin: 0 auto 40px;
       padding: 0 24px;
       position: relative;
-      min-height: 420vh;
-      box-sizing: border-box;
     }
 
     .stack-stage-inner {
-      position: sticky;
-      top: 68px;
       background: var(--h-bg-surface);
       border: 1px solid var(--h-border-frame);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
-      padding: 18px 28px 24px;
+      padding: 20px 24px 24px;
       overflow: hidden;
-      height: calc(100vh - 82px);
-      max-height: 740px;
-      display: flex;
-      flex-direction: column;
-      box-sizing: border-box;
-      z-index: 20;
+      position: relative;
     }
 
     .stack-header-hint {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      flex-shrink: 0;
+      margin-bottom: 16px;
       z-index: 5;
     }
 
@@ -1543,12 +1540,11 @@
       color: var(--h-text-muted);
     }
 
-    /* Cadrul Fix (The Fixed Frame that holds the screen while you scroll) */
+    /* Cadrul Fix (The Fixed Frame) */
     .stack-frame {
       position: relative;
       width: 100%;
-      flex: 1;
-      min-height: 0;
+      height: 540px;
       margin: 0 auto;
       perspective: 1400px;
       overflow: hidden;
@@ -1556,47 +1552,99 @@
       border: 1px solid var(--h-border-frame);
       box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
       user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .stack-cards-viewport {
       position: absolute;
-      inset: 16px 16px 70px 16px;
+      inset: 12px 12px 64px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       perspective: 1400px;
       transform-style: preserve-3d;
-      overflow: visible;
+      overflow: hidden;
     }
 
-    /* Cardul Individual din Stivă */
+    /* Cardul Individual din Stivă — DOAR POZE */
     .stack-card {
       position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: minmax(320px, 450px) 1fr;
-      gap: 32px;
+      width: 440px;
+      max-width: 92vw;
+      height: 420px;
       background: var(--h-bg-surface);
       border: 1px solid var(--h-border-frame);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04);
-      padding: 24px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
       will-change: transform, opacity;
       transform-origin: 50% 100%;
-      box-sizing: border-box;
       pointer-events: none;
       visibility: hidden;
       opacity: 0;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
+    .stack-card.single-mode {
+      width: 250px;
+    }
+
     .stack-card.active-card {
       pointer-events: auto;
       visibility: visible;
       border-color: var(--h-border-accent);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--h-border-accent);
     }
 
-    /* Scena Foto din Card (Suportă Single sau Dual ♂ + ♀) */
+    .stack-card-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--h-border-frame);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+    }
+
+    .stack-card-code {
+      font-weight: 700;
+      color: var(--h-text-accent);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--h-border-accent);
+      padding: 1px 6px;
+    }
+
+    .stack-card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--h-text-primary);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0 8px;
+    }
+
+    .stack-card-region {
+      color: var(--h-text-muted);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Scena Foto (DOAR POZE, format vertical 9:16 ca în atașament) */
     .stack-photo-stage {
       display: flex;
       gap: 12px;
-      height: 100%;
+      flex: 1;
+      min-height: 0;
       align-items: stretch;
       min-width: 0;
     }
@@ -1608,7 +1656,7 @@
       flex-direction: column;
       background: var(--h-passepartout);
       border: 1px solid var(--h-border-frame);
-      padding: 8px;
+      padding: 6px;
       position: relative;
       cursor: pointer;
       transition: border-color 0.2s ease, transform 0.2s ease;
@@ -1643,9 +1691,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 8px;
+      padding-top: 6px;
       font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
     }
 
     .stack-subframe-gender {
@@ -1655,143 +1703,8 @@
     }
 
     .stack-subframe-status {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       color: var(--h-text-muted);
-    }
-
-    /* Coloana de Metadate din Card */
-    .stack-meta-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      min-width: 0;
-      padding: 4px 0;
-    }
-
-    .stack-meta-header {
-      border-bottom: 1px solid var(--h-border-frame);
-      padding-bottom: 14px;
-    }
-
-    .stack-meta-topline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .stack-card-code {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--h-text-accent);
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--h-border-accent);
-      padding: 2px 8px;
-    }
-
-    .stack-card-region {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--h-text-muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .stack-card-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--h-text-primary);
-      margin: 0 0 4px;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
-    }
-
-    .stack-card-intl {
-      font-size: 0.82rem;
-      color: var(--h-text-secondary);
-      font-style: italic;
-    }
-
-    .stack-card-biotope {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--h-text-secondary);
-      background: var(--h-passepartout);
-      border-left: 2px solid var(--h-border-accent);
-      padding: 8px 12px;
-      margin-top: 10px;
-      line-height: 1.4;
-    }
-
-    .stack-specs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .stack-spec-box {
-      background: var(--h-passepartout);
-      border: 1px solid var(--h-border-frame);
-      padding: 8px 12px;
-    }
-
-    .stack-spec-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--h-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .stack-spec-val {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--h-text-accent);
-      font-weight: 700;
-    }
-
-    .stack-card-features {
-      font-size: 0.84rem;
-      color: var(--h-text-secondary);
-      line-height: 1.5;
-    }
-
-    .stack-card-genetics {
-      background: var(--h-passepartout);
-      border: 1px solid var(--h-border-frame);
-      padding: 9px 12px;
-      font-size: 0.8rem;
-      color: var(--h-text-secondary);
-      line-height: 1.45;
-    }
-
-    .stack-card-action-btn {
-      background: transparent;
-      border: 1px solid var(--h-border-frame);
-      color: var(--h-text-accent);
-      padding: 12px 18px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-    }
-
-    .stack-card-action-btn:hover {
-      background: var(--h-bg-elevated);
-      border-color: var(--h-border-accent);
-      transform: translateY(-1px);
     }
 
     /* Bara Inferioară a Cadrului Fix */
@@ -1999,25 +1912,23 @@
     @media (max-width: 900px) {
       .stack-stage-section {
         padding: 0 12px;
-        min-height: 250vh;
       }
-      .stack-stage-inner {
-        top: 56px;
-        height: calc(100vh - 66px);
-        max-height: none;
-        padding: 12px 12px 18px;
-      }
-      .stack-cards-viewport {
-        inset: 10px 10px 64px 10px;
+      .stack-frame {
+        height: 480px;
       }
       .stack-card {
-        grid-template-columns: 1fr;
-        overflow-y: auto;
-        gap: 14px;
-        padding: 12px;
+        width: 360px;
+        height: 380px;
+        padding: 8px 10px 10px;
       }
-      .stack-photo-stage {
-        height: 270px;
+      .stack-card.single-mode {
+        width: 220px;
+      }
+      .stack-card-title {
+        font-size: 0.82rem;
+      }
+      .stack-card-region {
+        display: none;
       }
       .stack-counter-name {
         display: none;
@@ -4257,31 +4168,18 @@
     let isStackJumpOpen = false;
     let isStackProgrammaticScroll = false;
 
-    function updateStackScrollTrackHeight() {
-      if (currentView !== 'stack') {
-        stackSection.style.minHeight = '0';
-        return;
-      }
-      const N = currentStackList.length;
-      if (N <= 1) {
-        stackSection.style.minHeight = '100vh';
-      } else {
-        stackSection.style.minHeight = Math.max(250, N * 32) + 'vh';
-      }
-    }
-
     function initStackingCards() {
       currentStackList = filterPopulations();
       const maxIdx = Math.max(0, currentStackList.length - 1);
       targetStackProgress = Math.max(0, Math.min(targetStackProgress, maxIdx));
       stackProgress = targetStackProgress;
-      updateStackScrollTrackHeight();
       renderStackCardsDOM();
       updateStackTransforms();
       updateStackCounter();
       renderStackJumpGrid();
     }
 
+    // Randare Carduri Stivă 3D: DOAR POZE, Aceeași Dimensiune ca în Atașament
     function renderStackCardsDOM() {
       stackCardsViewport.innerHTML = '';
       if (currentStackList.length === 0) {
@@ -4297,7 +4195,7 @@
 
       currentStackList.forEach((item, index) => {
         const card = document.createElement('article');
-        card.className = 'stack-card';
+        card.className = 'stack-card' + (isDual ? ' mode-dual' : ' single-mode');
         card.dataset.index = index;
 
         let photoStageHtml = '';
@@ -4306,7 +4204,7 @@
           const femaleSrc = resolvePhoto(item, 'female');
           photoStageHtml = `
             <div class="stack-photo-stage mode-dual">
-              <div class="stack-subframe" data-gender="male" title="Portret Masculin • Consultă fișa antropologică">
+              <div class="stack-subframe" data-gender="male" title="${item.name_ro} • Portret Masculin (Clic pentru mărire)">
                 <div class="stack-photo-wrap">
                   <img src="${maleSrc}" alt="${item.name_ro} — Portret Masculin" loading="lazy">
                   <div class="showcase-loupe"></div>
@@ -4316,7 +4214,7 @@
                   <span class="stack-subframe-status">${item.has_male ? 'DOCUM. FOTO' : 'ÎN CURS'}</span>
                 </div>
               </div>
-              <div class="stack-subframe" data-gender="female" title="Portret Feminin • Consultă fișa antropologică">
+              <div class="stack-subframe" data-gender="female" title="${item.name_ro} • Portret Feminin (Clic pentru mărire)">
                 <div class="stack-photo-wrap">
                   <img src="${femaleSrc}" alt="${item.name_ro} — Portret Feminin" loading="lazy">
                   <div class="showcase-loupe"></div>
@@ -4335,7 +4233,7 @@
           const isReal = activeG === 'female' ? item.has_female : item.has_male;
           photoStageHtml = `
             <div class="stack-photo-stage mode-single">
-              <div class="stack-subframe" data-gender="${activeG}" style="flex: 1;" title="${gLabel} • Consultă fișa antropologică">
+              <div class="stack-subframe" data-gender="${activeG}" title="${item.name_ro} • ${gLabel} (Clic pentru mărire)">
                 <div class="stack-photo-wrap">
                   <img src="${src}" alt="${item.name_ro} — ${gLabel}" loading="lazy">
                   <div class="showcase-loupe"></div>
@@ -4349,45 +4247,18 @@
           `;
         }
 
-        const metaColHtml = `
-          <div class="stack-meta-col">
-            <div class="stack-meta-header">
-              <div class="stack-meta-topline">
-                <span class="stack-card-code">${item.code}</span>
-                <span class="stack-card-region">${item.region_name}</span>
-              </div>
-              <h2 class="stack-card-title">${item.name_ro}</h2>
-              <div class="stack-card-intl">${item.name_intl}</div>
-              <div class="stack-card-biotope">📍 ${item.biotope}</div>
-            </div>
-
-            <div class="stack-specs-grid">
-              <div class="stack-spec-box">
-                <span class="stack-spec-label">Indice Cefalic</span>
-                <span class="stack-spec-val">${item.cephalic}</span>
-              </div>
-              <div class="stack-spec-box">
-                <span class="stack-spec-label">Pigment Piele</span>
-                <span class="stack-spec-val">${item.pigment}</span>
-              </div>
-            </div>
-
-            <p class="stack-card-features">${item.features}</p>
-
-            <div class="stack-card-genetics">
-              <span class="stack-spec-label" style="margin-bottom: 2px;">Adaptare Biologică Distinctivă</span>
-              ${item.genetics}
-            </div>
-
-            <button class="stack-card-action-btn" type="button">
-              <span>Consultă Studiul Antropologic</span>
-              <span>→</span>
-            </button>
+        // Card curatorial: Doar insignă discretă superioară + scena foto generoasă
+        const cardHeaderHtml = `
+          <div class="stack-card-badge">
+            <span class="stack-card-code">${item.code}</span>
+            <span class="stack-card-title">${item.name_ro}</span>
+            <span class="stack-card-region">${item.region_name}</span>
           </div>
         `;
 
-        card.innerHTML = photoStageHtml + metaColHtml;
+        card.innerHTML = cardHeaderHtml + photoStageHtml;
 
+        // Lupă și deschidere dosar antropologic la clic pe oricare portret
         card.querySelectorAll('.stack-subframe').forEach(subframe => {
           const g = subframe.dataset.gender;
           const wrap = subframe.querySelector('.stack-photo-wrap');
@@ -4404,18 +4275,11 @@
           });
         });
 
-        const actionBtn = card.querySelector('.stack-card-action-btn');
-        if (actionBtn) {
-          actionBtn.addEventListener('click', () => {
-            const preferredG = currentGender === 'female' ? 'female' : 'male';
-            openModal(item, preferredG);
-          });
-        }
-
         stackCardsViewport.appendChild(card);
       });
     }
 
+    // Fizică 3D Stivă: Cardul nou glisează în sus și îl acoperă pe precedentul, care se micșorează, se înclină și se scufundă
     function updateStackTransforms() {
       const cards = stackCardsViewport.querySelectorAll('.stack-card');
       const N = currentStackList.length;
@@ -4428,15 +4292,17 @@
         const offset = i - p;
         const absOffset = Math.abs(offset);
 
-        if (offset > 1.1) {
-          cardEl.style.transform = 'translate3d(0, 105%, 0)';
+        if (offset >= 1.0) {
+          // Cardurile din viitor: complet ascunse dedesubt (0 leak, 0 peeking)
+          cardEl.style.transform = 'translate3d(0, 115%, 0)';
           cardEl.style.opacity = '0';
           cardEl.style.visibility = 'hidden';
           cardEl.style.pointerEvents = 'none';
           cardEl.style.zIndex = '1';
           cardEl.classList.remove('active-card');
         } else if (offset > 0) {
-          const yPercent = offset * 100;
+          // Cardul care urcă prin cadru fix și îl acoperă pe cel activ
+          const yPercent = offset * 115;
           cardEl.style.transform = `translate3d(0, ${yPercent}%, 0) scale(1) rotate(0deg)`;
           cardEl.style.opacity = '1';
           cardEl.style.visibility = 'visible';
@@ -4444,16 +4310,17 @@
           cardEl.style.pointerEvents = offset < 0.25 ? 'auto' : 'none';
           cardEl.classList.toggle('active-card', i === currentActive);
         } else {
+          // Cardul activ sau trecut: se micșorează, se înclină și se scufundă în profunzime
           const u = Math.min(3.5, absOffset);
-          const scale = Math.max(0.72, 1 - 0.09 * u);
-          const tiltDeg = (i % 2 === 0 ? -1 : 1) * (2.6 * Math.min(1.5, u));
-          const ySink = -32 * Math.min(2.5, u);
+          const scale = Math.max(0.74, 1 - 0.08 * u);
+          const tiltDeg = (i % 2 === 0 ? -1 : 1) * (2.8 * Math.min(1.5, u));
+          const ySink = -24 * Math.min(2.5, u);
           const zSink = -70 * Math.min(2.5, u);
-          const opacity = Math.max(0, 1 - 0.42 * u);
+          const opacity = Math.max(0, 1 - 0.38 * u);
 
           cardEl.style.transform = `translate3d(0, ${ySink}px, ${zSink}px) scale(${scale}) rotate(${tiltDeg}deg)`;
           cardEl.style.opacity = `${opacity}`;
-          cardEl.style.visibility = opacity > 0.01 ? 'visible' : 'hidden';
+          cardEl.style.visibility = opacity > 0.02 ? 'visible' : 'hidden';
           cardEl.style.zIndex = `${50 - Math.round(u * 10)}`;
           cardEl.style.pointerEvents = absOffset < 0.2 ? 'auto' : 'none';
           cardEl.classList.toggle('active-card', i === currentActive);
@@ -4487,7 +4354,7 @@
       function loop() {
         const diff = targetStackProgress - stackProgress;
         if (Math.abs(diff) > 0.001) {
-          stackProgress += diff * 0.14;
+          stackProgress += diff * 0.18;
           updateStackTransforms();
           stackAnimId = requestAnimationFrame(loop);
         } else {
@@ -4503,20 +4370,9 @@
       const N = currentStackList.length;
       if (N === 0) return;
       const maxIdx = N - 1;
-      const targetIdx = Math.max(0, Math.min(maxIdx, index));
-      targetStackProgress = targetIdx;
+      targetStackProgress = Math.max(0, Math.min(maxIdx, index));
       startStackAnimation();
       closeStackJumpPopover();
-
-      // Smoothly sync window scroll position so the sticky container matches the card
-      const scrollable = stackSection.offsetHeight - window.innerHeight;
-      if (scrollable > 0 && maxIdx > 0) {
-        const sectionTop = stackSection.getBoundingClientRect().top + window.scrollY;
-        const targetScrollY = sectionTop - 68 + (targetIdx / maxIdx) * scrollable;
-        isStackProgrammaticScroll = true;
-        window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
-        setTimeout(() => { isStackProgrammaticScroll = false; }, 650);
-      }
     }
 
     function renderStackJumpGrid(filterText = '') {
@@ -4563,33 +4419,24 @@
       stackCounterPill.querySelector('.stack-counter-caret').style.transform = 'rotate(0deg)';
     }
 
-    // Scroll Pinning Veritabil: Derularea normală a paginii animă cărțile în timp ce ecranul este fixat
-    function handleStackWindowScroll() {
-      if (currentView !== 'stack' || isStackProgrammaticScroll) return;
-      const N = currentStackList.length;
-      if (N <= 1) return;
-
-      const rect = stackSection.getBoundingClientRect();
-      const stickyTop = 68;
-      const scrollable = stackSection.offsetHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-
-      const scrolled = -rect.top + stickyTop;
-      const maxIdx = N - 1;
-      if (scrolled <= 0) {
-        targetStackProgress = 0;
-      } else if (scrolled >= scrollable) {
-        targetStackProgress = maxIdx;
-      } else {
-        const ratio = scrolled / scrollable;
-        targetStackProgress = ratio * maxIdx;
+    // Scroll Rotiță pe Cadrul Fix (holds the screen while you scroll)
+    let stackWheelDelta = 0;
+    let stackWheelTimer = null;
+    stackFrame.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      stackWheelDelta += e.deltaY;
+      if (Math.abs(stackWheelDelta) >= 28) {
+        const step = Math.sign(stackWheelDelta);
+        const maxIdx = Math.max(0, currentStackList.length - 1);
+        targetStackProgress = Math.max(0, Math.min(maxIdx, Math.round(targetStackProgress) + step));
+        stackWheelDelta = 0;
+        startStackAnimation();
       }
-      startStackAnimation();
-    }
+      clearTimeout(stackWheelTimer);
+      stackWheelTimer = setTimeout(() => { stackWheelDelta = 0; }, 140);
+    }, { passive: false });
 
-    window.addEventListener('scroll', handleStackWindowScroll, { passive: true });
-
-    // Touch Support mobil & glisare pe cadrul fix
+    // Touch Support mobil (Glisare verticală pe cadru)
     let stackTouchStartY = 0;
     stackFrame.addEventListener('touchstart', (e) => {
       stackTouchStartY = e.touches[0].clientY;
@@ -4597,22 +4444,55 @@
 
     stackFrame.addEventListener('touchend', (e) => {
       const dy = stackTouchStartY - e.changedTouches[0].clientY;
-      if (Math.abs(dy) > 40) {
-        if (dy > 0) {
-          jumpToStackCard(Math.round(targetStackProgress) + 1);
-        } else {
-          jumpToStackCard(Math.round(targetStackProgress) - 1);
-        }
+      if (Math.abs(dy) >= 28) {
+        const step = Math.sign(dy);
+        const maxIdx = Math.max(0, currentStackList.length - 1);
+        targetStackProgress = Math.max(0, Math.min(maxIdx, Math.round(targetStackProgress) + step));
+        startStackAnimation();
       }
     }, { passive: true });
 
+    // Pointer Drag cu mouse-ul pe viewport-ul stivei
+    let isDraggingStack = false;
+    let stackDragStartY = 0;
+    let stackDragStartProgress = 0;
+
+    stackCardsViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.showcase-loupe') || e.target.closest('.stack-bottom-bar') || e.target.closest('#stackJumpPopover')) return;
+      isDraggingStack = true;
+      stackDragStartY = e.clientY;
+      stackDragStartProgress = targetStackProgress;
+      try { stackCardsViewport.setPointerCapture(e.pointerId); } catch(err){}
+    });
+
+    stackCardsViewport.addEventListener('pointermove', (e) => {
+      if (!isDraggingStack) return;
+      const dy = stackDragStartY - e.clientY;
+      const maxIdx = Math.max(0, currentStackList.length - 1);
+      targetStackProgress = Math.max(0, Math.min(maxIdx, stackDragStartProgress + dy * 0.008));
+      startStackAnimation();
+    });
+
+    const endStackDrag = () => {
+      if (!isDraggingStack) return;
+      isDraggingStack = false;
+      targetStackProgress = Math.round(targetStackProgress);
+      startStackAnimation();
+    };
+
+    stackCardsViewport.addEventListener('pointerup', endStackDrag);
+    stackCardsViewport.addEventListener('pointercancel', endStackDrag);
+
     // Controale bară inferioară (Pas cu pas + Salt)
     stackBtnPrev.addEventListener('click', () => {
-      jumpToStackCard(Math.round(targetStackProgress) - 1);
+      targetStackProgress = Math.max(0, Math.round(targetStackProgress) - 1);
+      startStackAnimation();
     });
 
     stackBtnNext.addEventListener('click', () => {
-      jumpToStackCard(Math.round(targetStackProgress) + 1);
+      const maxIdx = Math.max(0, currentStackList.length - 1);
+      targetStackProgress = Math.min(maxIdx, Math.round(targetStackProgress) + 1);
+      startStackAnimation();
     });
 
     stackCounterPill.addEventListener('click', (e) => {
@@ -4654,17 +4534,14 @@
         stackSection.style.display = 'block';
         wheelSection.style.display = 'none';
         galleryContainer.style.display = 'none';
-        updateStackScrollTrackHeight();
         initStackingCards();
       } else if (mode === 'wheel') {
         stackSection.style.display = 'none';
-        stackSection.style.minHeight = '0';
         wheelSection.style.display = 'block';
         galleryContainer.style.display = 'none';
         buildProjectWheel();
       } else {
         stackSection.style.display = 'none';
-        stackSection.style.minHeight = '0';
         wheelSection.style.display = 'none';
         galleryContainer.style.display = 'block';
         renderGallery();

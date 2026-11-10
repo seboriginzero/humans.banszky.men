@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="goldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181a24" />
+      <stop offset="100%" stop-color="#08090d" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8" />
+      <stop offset="25%" stop-color="#dfd1b0" />
+      <stop offset="55%" stop-color="#c5a869" />
+      <stop offset="85%" stop-color="#9e7c36" />
+      <stop offset="100%" stop-color="#6e5211" />
+    </linearGradient>
+    <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c5a869" stop-opacity="0.35" />
+      <stop offset="70%" stop-color="#c5a869" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#c5a869" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Dark Luxury Obsidian Badge -->
+  <rect width="100" height="100" rx="24" fill="url(#goldBg)" stroke="url(#goldGrad)" stroke-width="2.5" />
+
+  <!-- Radiant Golden Aura -->
+  <circle cx="50" cy="50" r="38" fill="url(#haloGlow)" />
+
+  <!-- Outer Precision Vitruvian Ring -->
+  <circle cx="50" cy="50" r="37" stroke="url(#goldGrad)" stroke-width="1.4" fill="none" />
+  <circle cx="50" cy="50" r="32" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="2 2.5" fill="none" opacity="0.7" />
+
+  <!-- Cardinal Coordinates -->
+  <line x1="50" y1="13" x2="50" y2="20" stroke="url(#goldGrad)" stroke-width="1.4" />
+  <line x1="50" y1="80" x2="50" y2="87" stroke="url(#goldGrad)" stroke-width="1.4" />
+  <line x1="13" y1="50" x2="20" y2="50" stroke="url(#goldGrad)" stroke-width="1.4" />
+  <line x1="80" y1="50" x2="87" y2="50" stroke="url(#goldGrad)" stroke-width="1.4" />
+
+  <!-- Dual Converging Human Visages -->
+  <path d="M 44 28 C 40 29 35 32 33 37 C 31 42 33 45 34 47 C 32 48 29 50 29 53 C 29 55 32 57 35 57 C 33 60 32 63 34 66 C 36 69 40 70 44 70 C 43 74 41 77 38 80" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M 56 28 C 60 29 65 32 67 37 C 69 42 67 45 66 47 C 68 48 71 50 71 53 C 71 55 68 57 65 57 C 67 60 68 63 66 66 C 64 69 60 70 56 70 C 57 74 59 77 62 80" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Diamond of Consciousness -->
+  <polygon points="50,19 52,25 58,27 52,29 50,35 48,29 42,27 48,25" fill="url(#goldGrad)" />
+  <circle cx="50" cy="50" r="2.8" fill="url(#goldGrad)" />
+</svg>
