@@ -697,6 +697,17 @@
       color: var(--h-text-accent);
       border-color: var(--h-border-accent);
     }
+    
+    .pill-btn.pending {
+      opacity: 0.65;
+      color: var(--h-text-muted);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .pill-btn.pending:hover {
+      opacity: 1;
+      color: var(--h-text-primary);
+    }
+
     .pill-btn.disabled {
       opacity: 0.35;
       cursor: not-allowed;
@@ -839,18 +850,16 @@
     <div class="gender-filter-bar" id="genderFilterBar">
       <button class="gender-tab active" data-gender="all">
         <span class="gender-icon">👥</span>
-        <span>Dual / Toate Liniile</span>
+        <span>Dual / Toate Liniile (44 Populații)</span>
         <span class="gender-badge" id="countAll">66 Portrete Active</span>
       </button>
       <button class="gender-tab" data-gender="male">
         <span class="gender-icon">♂</span>
-        <span>Bărbați</span>
-        <span class="gender-badge" id="countMale">35 Generați</span>
+        <span>Bărbați (35 Active / 9 În Rezervare)</span>
       </button>
       <button class="gender-tab" data-gender="female">
         <span class="gender-icon">♀</span>
-        <span>Femei</span>
-        <span class="gender-badge" id="countFemale">31 Generate</span>
+        <span>Femei (31 Active / 13 În Rezervare)</span>
       </button>
     </div>
     <div class="region-stepper" id="regionStepper">
@@ -1777,6 +1786,15 @@
     let currentModalItem = null;
     let currentModalGender = 'male';
 
+    function escapeXml(unsafe) {
+      return String(unsafe || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
     function getSvgPlaceholder(item, gender) {
       const gSymbol = gender === 'male' ? '♂' : '♀';
       const gName = gender === 'male' ? 'PORTRET MASCULIN' : 'PORTRET FEMININ';
@@ -1789,15 +1807,19 @@
           </linearGradient>
         </defs>
         <rect width="768" height="1376" fill="url(#g_${item.id}_${gender})"/>
-        <circle cx="384" cy="540" r="160" fill="none" stroke="rgba(212,175,55,0.25)" stroke-width="1.5" stroke-dasharray="6,6"/>
-        <circle cx="384" cy="540" r="110" fill="rgba(212,175,55,0.04)"/>
+        <circle cx="384" cy="540" r="160" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1.5" stroke-dasharray="6,6"/>
+        <circle cx="384" cy="540" r="110" fill="rgba(212,175,55,0.05)"/>
         <text x="384" y="575" fill="#d4af37" font-family="'Cinzel', serif" font-size="90" text-anchor="middle" font-weight="700">${gSymbol}</text>
-        <text x="384" y="780" fill="#f0ede6" font-family="'Cinzel', serif" font-size="28" text-anchor="middle" letter-spacing="3">${item.code} • ${gName}</text>
-        <text x="384" y="825" fill="#9ca3af" font-family="'Space Mono', monospace" font-size="16" text-anchor="middle">${item.name_ro}</text>
+        <text x="384" y="780" fill="#f0ede6" font-family="'Cinzel', serif" font-size="28" text-anchor="middle" letter-spacing="3">${escapeXml(item.code)} • ${escapeXml(gName)}</text>
+        <text x="384" y="825" fill="#9ca3af" font-family="'Space Mono', monospace" font-size="16" text-anchor="middle">${escapeXml(item.name_ro)}</text>
         <text x="384" y="890" fill="#656d80" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="4">SLOT REZERVAT 9:16 • HASSELBLAD 100MP</text>
-        <text x="384" y="920" fill="#4b5563" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle">REVELARE ANCESTRALĂ ÎN CURS</text>
+        <text x="384" y="920" fill="#d4af37" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="1">REZOLVARE COTĂ API LA ORA 17:32</text>
       </svg>`;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      try {
+        return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+      } catch(e) {
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
     }
 
     function resolvePhoto(item, gender) {
@@ -1810,7 +1832,7 @@
       if (currentGender === 'male') return 'male';
       if (currentGender === 'female') return 'female';
       if (cardGenderState[item.id]) return cardGenderState[item.id];
-      // Default: prefer available photo
+      // Default: prefer available photo (so cards with photos show them immediately)
       if (item.has_male) return 'male';
       if (item.has_female) return 'female';
       return 'male';
@@ -1851,10 +1873,10 @@
           <div class="frame-916-wrap">
             <span class="card-top-tag">${item.code} • ${item.region_name}</span>
             <div class="card-gender-pills">
-              <button class="pill-btn ${activeGender === 'male' ? 'active' : ''} ${!item.has_male ? 'disabled' : ''}" data-gender="male" title="${item.has_male ? 'Portret Masculin' : 'Portret Masculin (În procesare)'}">♂ B</button>
-              <button class="pill-btn ${activeGender === 'female' ? 'active' : ''} ${!item.has_female ? 'disabled' : ''}" data-gender="female" title="${item.has_female ? 'Portret Feminin' : 'Portret Feminin (În procesare)'}">♀ F</button>
+              <button class="pill-btn ${activeGender === 'male' ? 'active' : ''} ${!item.has_male ? 'pending' : ''}" data-gender="male" title="${item.has_male ? 'Portret Masculin Activ' : 'Portret Masculin (Slot rezervat • În curs de calibrare)'}">${item.has_male ? '♂ B' : '⏳ ♂'}</button>
+              <button class="pill-btn ${activeGender === 'female' ? 'active' : ''} ${!item.has_female ? 'pending' : ''}" data-gender="female" title="${item.has_female ? 'Portret Feminin Activ' : 'Portret Feminin (Slot rezervat • În curs de calibrare)'}">${item.has_female ? '♀ F' : '⏳ ♀'}</button>
             </div>
-            <img class="card-img" src="${photoSrc}" alt="${item.name_ro}" loading="lazy" onerror="this.src='${getSvgPlaceholder(item, activeGender)}'">
+            <img class="card-img" src="${photoSrc}" alt="${item.name_ro}" loading="lazy" onerror="this.onerror=null; this.src='${getSvgPlaceholder(item, activeGender)}'">
           </div>
           <div class="cartellino">
             <div class="cartellino-header">
