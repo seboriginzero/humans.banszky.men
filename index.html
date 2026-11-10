@@ -1587,6 +1587,8 @@
       visibility: hidden;
       opacity: 0;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .stack-card.single-mode {
@@ -1660,6 +1662,9 @@
       position: relative;
       cursor: pointer;
       transition: border-color 0.2s ease, transform 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
 
     .stack-subframe:hover {
@@ -1673,6 +1678,8 @@
       overflow: hidden;
       background: #000;
       aspect-ratio: 9 / 16;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .stack-photo-wrap img {
@@ -1681,6 +1688,10 @@
       object-fit: cover !important;
       display: block;
       transition: transform 0.4s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
     }
 
     .stack-subframe:hover .stack-photo-wrap img {
@@ -1707,6 +1718,55 @@
       color: var(--h-text-muted);
     }
 
+    /* Butoane Laterale Plutitoare de Răsfoire (Stânga / Dreapta) */
+    .stack-frame-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 76px;
+      background: rgba(14, 18, 27, 0.88);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-secondary);
+      font-size: 2rem;
+      font-family: 'Cinzel', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 550;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stack-frame-arrow:hover {
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+      background: rgba(22, 28, 42, 0.98);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .stack-arrow-prev {
+      left: 18px;
+    }
+
+    .stack-arrow-next {
+      right: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .stack-frame-arrow {
+        width: 36px;
+        height: 54px;
+        font-size: 1.3rem;
+      }
+      .stack-arrow-prev { left: 8px; }
+      .stack-arrow-next { right: 8px; }
+    }
+
     /* Bara Inferioară a Cadrului Fix */
     .stack-bottom-bar {
       position: absolute;
@@ -1716,7 +1776,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      z-index: 120;
+      z-index: 500;
     }
 
     .stack-nav-arrow-btn {
@@ -2612,6 +2672,10 @@
 
       <!-- Cadrul Fix (The Fixed Frame that holds the screen while you scroll) -->
       <div class="stack-frame" id="stackFrame">
+        <!-- Butoane Laterale Plutitoare pentru Răsfoire Rapidă -->
+        <button class="stack-frame-arrow stack-arrow-prev" id="stackFrameArrowPrev" type="button" aria-label="Populația anterioară" title="Populația anterioară (↑ sau ‹)">‹</button>
+        <button class="stack-frame-arrow stack-arrow-next" id="stackFrameArrowNext" type="button" aria-label="Populația următoare" title="Populația următoare (↓ sau ›)">›</button>
+
         <div class="stack-cards-viewport" id="stackCardsViewport">
           <!-- Cardurile se injectează și se animează dinamic din HUMANS_DATABASE -->
         </div>
@@ -3723,6 +3787,9 @@
     let isWheelAnimating = false;
     let showcaseGender = 'male';
 
+    // Utilitare formate
+    const pad2 = (n) => String(n).padStart(2, '0');
+
     function escapeXml(unsafe) {
       return String(unsafe || '')
         .replace(/&/g, '&amp;')
@@ -4271,6 +4338,11 @@
 
           subframe.addEventListener('click', (e) => {
             if (e.target.closest('.showcase-loupe')) return;
+            if (stackDidDrag) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
             openModal(item, g);
           });
         });
@@ -4286,7 +4358,7 @@
       if (N === 0) return;
 
       const p = stackProgress;
-      const currentActive = Math.round(p);
+      const currentActive = Math.max(0, Math.min(N - 1, Math.round(p)));
 
       cards.forEach((cardEl, i) => {
         const offset = i - p;
@@ -4306,7 +4378,7 @@
           cardEl.style.transform = `translate3d(0, ${yPercent}%, 0) scale(1) rotate(0deg)`;
           cardEl.style.opacity = '1';
           cardEl.style.visibility = 'visible';
-          cardEl.style.zIndex = `${100 + i}`;
+          cardEl.style.zIndex = `${70 + Math.round((1 - offset) * 20)}`;
           cardEl.style.pointerEvents = offset < 0.25 ? 'auto' : 'none';
           cardEl.classList.toggle('active-card', i === currentActive);
         } else {
@@ -4354,7 +4426,7 @@
       function loop() {
         const diff = targetStackProgress - stackProgress;
         if (Math.abs(diff) > 0.001) {
-          stackProgress += diff * 0.18;
+          stackProgress += diff * 0.22;
           updateStackTransforms();
           stackAnimId = requestAnimationFrame(loop);
         } else {
@@ -4419,47 +4491,67 @@
       stackCounterPill.querySelector('.stack-counter-caret').style.transform = 'rotate(0deg)';
     }
 
-    // Scroll Rotiță pe Cadrul Fix (holds the screen while you scroll)
+    // Scroll Rotiță pe Cadrul Fix și Secțiune (holds the screen while you scroll)
     let stackWheelDelta = 0;
     let stackWheelTimer = null;
-    stackFrame.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      stackWheelDelta += e.deltaY;
-      if (Math.abs(stackWheelDelta) >= 28) {
+    function handleStackWheel(e) {
+      if (currentView !== 'stack') return;
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 32;
+      else if (e.deltaMode === 2) dy *= 320;
+
+      stackWheelDelta += dy;
+      if (Math.abs(stackWheelDelta) >= 20) {
         const step = Math.sign(stackWheelDelta);
         const maxIdx = Math.max(0, currentStackList.length - 1);
         targetStackProgress = Math.max(0, Math.min(maxIdx, Math.round(targetStackProgress) + step));
         stackWheelDelta = 0;
         startStackAnimation();
       }
+      e.preventDefault();
       clearTimeout(stackWheelTimer);
       stackWheelTimer = setTimeout(() => { stackWheelDelta = 0; }, 140);
-    }, { passive: false });
+    }
+
+    stackFrame.addEventListener('wheel', handleStackWheel, { passive: false });
+    stackSection.addEventListener('wheel', handleStackWheel, { passive: false });
 
     // Touch Support mobil (Glisare verticală pe cadru)
     let stackTouchStartY = 0;
+    let stackTouchStartX = 0;
     stackFrame.addEventListener('touchstart', (e) => {
       stackTouchStartY = e.touches[0].clientY;
+      stackTouchStartX = e.touches[0].clientX;
     }, { passive: true });
 
     stackFrame.addEventListener('touchend', (e) => {
       const dy = stackTouchStartY - e.changedTouches[0].clientY;
-      if (Math.abs(dy) >= 28) {
+      const dx = stackTouchStartX - e.changedTouches[0].clientX;
+      const maxIdx = Math.max(0, currentStackList.length - 1);
+
+      if (Math.abs(dy) >= 25) {
         const step = Math.sign(dy);
-        const maxIdx = Math.max(0, currentStackList.length - 1);
+        targetStackProgress = Math.max(0, Math.min(maxIdx, Math.round(targetStackProgress) + step));
+        startStackAnimation();
+      } else if (Math.abs(dx) >= 35) {
+        const step = Math.sign(dx);
         targetStackProgress = Math.max(0, Math.min(maxIdx, Math.round(targetStackProgress) + step));
         startStackAnimation();
       }
     }, { passive: true });
 
-    // Pointer Drag cu mouse-ul pe viewport-ul stivei
+    // Pointer Drag cu mouse-ul pe viewport-ul stivei (cu diferențiere precisă față de click)
     let isDraggingStack = false;
+    let stackDragStartX = 0;
     let stackDragStartY = 0;
     let stackDragStartProgress = 0;
+    let stackDidDrag = false;
 
     stackCardsViewport.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.showcase-loupe') || e.target.closest('.stack-bottom-bar') || e.target.closest('#stackJumpPopover')) return;
+      if (e.target.closest('.showcase-loupe') || e.target.closest('.stack-bottom-bar') || e.target.closest('#stackJumpPopover') || e.target.closest('.stack-frame-arrow')) return;
       isDraggingStack = true;
+      stackDidDrag = false;
+      stackDragStartX = e.clientX;
       stackDragStartY = e.clientY;
       stackDragStartProgress = targetStackProgress;
       try { stackCardsViewport.setPointerCapture(e.pointerId); } catch(err){}
@@ -4467,21 +4559,59 @@
 
     stackCardsViewport.addEventListener('pointermove', (e) => {
       if (!isDraggingStack) return;
+      const dx = e.clientX - stackDragStartX;
       const dy = stackDragStartY - e.clientY;
+      if (Math.hypot(dx, dy) > 8) {
+        stackDidDrag = true;
+      }
       const maxIdx = Math.max(0, currentStackList.length - 1);
-      targetStackProgress = Math.max(0, Math.min(maxIdx, stackDragStartProgress + dy * 0.008));
+      targetStackProgress = Math.max(0, Math.min(maxIdx, stackDragStartProgress + dy * 0.007));
       startStackAnimation();
     });
 
-    const endStackDrag = () => {
+    const endStackDrag = (e) => {
       if (!isDraggingStack) return;
       isDraggingStack = false;
-      targetStackProgress = Math.round(targetStackProgress);
+      const dy = stackDragStartY - (e.clientY || stackDragStartY);
+      const dx = (e.clientX || stackDragStartX) - stackDragStartX;
+      const maxIdx = Math.max(0, currentStackList.length - 1);
+
+      if (Math.abs(dy) >= 25) {
+        const step = Math.sign(dy);
+        targetStackProgress = Math.max(0, Math.min(maxIdx, Math.round(stackDragStartProgress) + step));
+      } else if (Math.abs(dx) >= 35) {
+        const step = dx < 0 ? 1 : -1;
+        targetStackProgress = Math.max(0, Math.min(maxIdx, Math.round(stackDragStartProgress) + step));
+      } else {
+        targetStackProgress = Math.round(targetStackProgress);
+      }
       startStackAnimation();
+      setTimeout(() => { stackDidDrag = false; }, 60);
     };
 
     stackCardsViewport.addEventListener('pointerup', endStackDrag);
     stackCardsViewport.addEventListener('pointercancel', endStackDrag);
+
+    // Butoane laterale plutitoare (Stânga / Dreapta)
+    const stackFrameArrowPrev = document.getElementById('stackFrameArrowPrev');
+    const stackFrameArrowNext = document.getElementById('stackFrameArrowNext');
+
+    if (stackFrameArrowPrev) {
+      stackFrameArrowPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        targetStackProgress = Math.max(0, Math.round(targetStackProgress) - 1);
+        startStackAnimation();
+      });
+    }
+
+    if (stackFrameArrowNext) {
+      stackFrameArrowNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const maxIdx = Math.max(0, currentStackList.length - 1);
+        targetStackProgress = Math.min(maxIdx, Math.round(targetStackProgress) + 1);
+        startStackAnimation();
+      });
+    }
 
     // Controale bară inferioară (Pas cu pas + Salt)
     stackBtnPrev.addEventListener('click', () => {
