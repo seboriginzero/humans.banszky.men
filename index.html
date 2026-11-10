@@ -808,6 +808,485 @@
       z-index: 20;
     }
 
+
+    /* =========================================================================
+       PROJECT WHEEL (ROATA CIRCULARĂ DE PROIECTE 360°)
+       ========================================================================= */
+    .wheel-stage-section {
+      max-width: 1540px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    .wheel-stage-inner {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.15fr) minmax(460px, 1fr);
+      gap: 36px;
+      align-items: center;
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      padding: 32px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1080px) {
+      .wheel-stage-inner {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+
+    /* Stânga: Roata */
+    .wheel-column {
+      display: flex;
+      flex-direction: column;
+      height: 640px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .wheel-header-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      z-index: 5;
+    }
+
+    .wheel-live-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--h-text-accent);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--h-border-accent);
+      padding: 4px 10px;
+    }
+
+    .wheel-hint-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--h-text-muted);
+    }
+
+    .wheel-viewport {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+    .wheel-viewport:active {
+      cursor: grabbing;
+    }
+
+    /* Ghidul axei mediane orizontale */
+    .wheel-center-guide {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.35), transparent);
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .guide-needle {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--h-text-accent);
+      box-shadow: 0 0 12px var(--h-text-accent);
+    }
+
+    .wheel-track {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Fiecare titlu de pe marginea roții */
+    .wheel-item {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 2px;
+      will-change: transform, opacity;
+    }
+
+    .wheel-item-index {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--h-text-muted);
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+    }
+
+    .wheel-item-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--h-text-secondary);
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+
+    .wheel-item-code {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--h-text-muted);
+      border: 1px solid var(--h-border-frame);
+      padding: 2px 6px;
+      transition: all 0.2s ease;
+    }
+
+    .wheel-item:hover .wheel-item-title {
+      color: var(--h-text-primary);
+    }
+
+    /* Elementul care ajunge la mijloc și se aprinde */
+    .wheel-item.active-middle {
+      z-index: 10;
+    }
+    .wheel-item.active-middle .wheel-item-index {
+      color: var(--h-text-accent);
+      font-weight: 700;
+    }
+    .wheel-item.active-middle .wheel-item-title {
+      color: var(--h-text-primary);
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-shadow: 0 0 28px rgba(212, 175, 55, 0.45);
+      letter-spacing: 0.03em;
+    }
+    .wheel-item.active-middle .wheel-item-code {
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .wheel-nav-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--h-border-frame);
+      z-index: 5;
+    }
+
+    .wheel-nav-btn {
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-secondary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.05em;
+    }
+    .wheel-nav-btn:hover {
+      background: var(--h-bg-elevated);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+
+    .wheel-counter-pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--h-text-accent);
+      letter-spacing: 0.1em;
+    }
+
+    /* Dreapta: Vitrina Foto (Swapped Photo Showcase) */
+    .wheel-showcase-column {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .showcase-card {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) 1fr;
+      gap: 24px;
+      align-items: stretch;
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .showcase-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .showcase-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #06070a;
+      overflow: hidden;
+      cursor: crosshair;
+      border: 1px solid var(--h-border-frame);
+    }
+
+    .showcase-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(10, 12, 18, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      padding: 4px 8px;
+      z-index: 5;
+    }
+
+    .showcase-pills {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 4px;
+      background: rgba(10, 12, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--h-border-frame);
+      padding: 3px;
+      z-index: 5;
+    }
+
+    .showcase-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--h-text-muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .showcase-pill:hover {
+      color: var(--h-text-primary);
+    }
+    .showcase-pill.active {
+      background: var(--h-bg-surface);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+    .showcase-pill.pending {
+      opacity: 0.65;
+    }
+
+    .showcase-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      color: transparent;
+      font-size: 0;
+    }
+
+    .showcase-loupe {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 2px solid var(--h-border-accent);
+      box-shadow: 0 0 0 4px rgba(0,0,0,0.6), 0 16px 36px rgba(0,0,0,0.9);
+      pointer-events: none;
+      display: none;
+      background-repeat: no-repeat;
+      z-index: 20;
+    }
+
+    .showcase-zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(10, 12, 18, 0.78);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--h-text-muted);
+      padding: 3px 8px;
+      pointer-events: none;
+    }
+
+    /* Cartellino Detalii din Vitrină */
+    .showcase-meta-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .showcase-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--h-border-frame);
+      padding-bottom: 8px;
+    }
+
+    .showcase-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--h-text-primary);
+      line-height: 1.25;
+    }
+
+    .showcase-intl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--h-text-muted);
+      margin-top: 2px;
+    }
+
+    .showcase-code-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--h-text-accent);
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-accent);
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .showcase-biotope {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--h-text-secondary);
+      line-height: 1.4;
+    }
+
+    .showcase-features {
+      font-size: 0.82rem;
+      color: var(--h-text-secondary);
+      line-height: 1.5;
+    }
+
+    .showcase-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .showcase-spec-box {
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      padding: 7px 10px;
+    }
+
+    .spec-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--h-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .spec-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--h-text-accent);
+      font-weight: 700;
+    }
+
+    .showcase-genetics {
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      padding: 7px 10px;
+    }
+
+    .spec-desc {
+      font-size: 0.78rem;
+      color: var(--h-text-secondary);
+      line-height: 1.4;
+    }
+
+    .showcase-btn-dossier {
+      background: transparent;
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-accent);
+      padding: 10px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .showcase-btn-dossier:hover {
+      background: var(--h-bg-elevated);
+      border-color: var(--h-border-accent);
+    }
+
+    /* Switcher Vizualizare Header: Roată Proiecte vs Simeză */
+    .view-mode-toggle {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      padding: 3px;
+    }
+
+    .view-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--h-text-secondary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .view-btn:hover {
+      color: var(--h-text-primary);
+    }
+    .view-btn.active {
+      background: var(--h-bg-surface);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+
 </style>
 </head>
 <body>
@@ -819,6 +1298,11 @@
       <span class="brand-sig">zero.</span>
     </a>
     <div class="header-actions">
+      <div class="view-mode-toggle" id="viewModeToggle">
+        <button class="view-btn active" data-view="wheel" id="btnViewWheel">🎡 Roată Proiecte</button>
+        <button class="view-btn" data-view="grid" id="btnViewGrid">⊞ Simeză Muzeală</button>
+      </div>
+
       <select id="themeSelector" class="theme-select" aria-label="Selectează tema minerală">
         <option value="obsidian-void">Obsidian Vulcanic</option>
         <option value="red-ochre">Ocru Roșu Blombos</option>
@@ -873,6 +1357,80 @@
       <button class="region-tab" data-region="SE">Asia de Sud-Est (4)</button>
       <button class="region-tab" data-region="OC">Oceania & Australia (5)</button>
       <button class="region-tab" data-region="AM">Americile Indigene (5)</button>
+    </div>
+  </section>
+
+    <!-- Flagship: Roata Mare de Proiecte (Project Wheel) -->
+  <section class="wheel-stage-section" id="wheelSection">
+    <div class="wheel-stage-inner">
+      <!-- Stânga: Roata Circulară Trigonometrică -->
+      <div class="wheel-column" id="wheelColumn">
+        <div class="wheel-header-hint">
+          <span class="wheel-live-tag">ROATĂ CIRCULARĂ 360°</span>
+          <span class="wheel-hint-text">Derulează sau trage pentru a roti</span>
+        </div>
+        
+        <div class="wheel-viewport" id="wheelViewport">
+          <div class="wheel-center-guide">
+            <span class="guide-needle"></span>
+          </div>
+          <div class="wheel-track" id="wheelTrack">
+            <!-- Randează dinamic elementele pe curbă circulară -->
+          </div>
+        </div>
+
+        <div class="wheel-nav-controls">
+          <button class="wheel-nav-btn" id="wheelBtnPrev" aria-label="Populația anterioară">↑ Anterior</button>
+          <div class="wheel-counter-pill" id="wheelCounterPill">01 / 44</div>
+          <button class="wheel-nav-btn" id="wheelBtnNext" aria-label="Populația următoare">↓ Următor</button>
+        </div>
+      </div>
+
+      <!-- Dreapta: Vitrina Foto / Swapped Showcase Beside the Wheel -->
+      <div class="wheel-showcase-column" id="wheelShowcaseColumn">
+        <div class="showcase-card">
+          <div class="showcase-photo-wrap" id="showcasePhotoWrap">
+            <span class="showcase-tag" id="showcaseTag">AF-01 • Africa Subsahariană</span>
+            <div class="showcase-pills">
+              <button class="showcase-pill active" id="showcasePillMale" data-gender="male" title="Portret Masculin">♂ B</button>
+              <button class="showcase-pill" id="showcasePillFemale" data-gender="female" title="Portret Feminin">♀ F</button>
+            </div>
+            <img class="showcase-img" id="showcaseImg" src="" alt="Portret Uman">
+            <div class="showcase-loupe" id="showcaseLoupe"></div>
+            <div class="showcase-zoom-hint">🔍 Lupă 2.5x pe portret</div>
+          </div>
+
+          <div class="showcase-meta-content">
+            <div class="showcase-title-row">
+              <div>
+                <h2 class="showcase-title" id="showcaseTitle">Bantu Occidental & Central</h2>
+                <div class="showcase-intl" id="showcaseIntl">Western & Central Bantu</div>
+              </div>
+              <span class="showcase-code-badge" id="showcaseCodeBadge">AF-01</span>
+            </div>
+            <div class="showcase-biotope" id="showcaseBiotope">📍 Biotop</div>
+            <p class="showcase-features" id="showcaseFeatures">Morfologie și trăsături...</p>
+            <div class="showcase-spec-grid">
+              <div class="showcase-spec-box">
+                <span class="spec-label">Indice Cefalic</span>
+                <span class="spec-val" id="showcaseCephalic">-</span>
+              </div>
+              <div class="showcase-spec-box">
+                <span class="spec-label">Pigment Ten</span>
+                <span class="spec-val" id="showcasePigment">-</span>
+              </div>
+            </div>
+            <div class="showcase-genetics">
+              <span class="spec-label">Adaptare Genetică Unică</span>
+              <div class="spec-desc" id="showcaseGenetics">-</div>
+            </div>
+            <button class="showcase-btn-dossier" id="showcaseOpenDossierBtn">
+              <span>Deschide Dosar Antropologic Complet</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1752,15 +2310,45 @@
     ];
 
     // =========================================================================
-    // MOTORUL DE INTERFAȚĂ & RANDARE
+    // MOTORUL DE INTERFAȚĂ & RANDARE + PROJECT WHEEL 360°
     // =========================================================================
 
     const galleryGrid = document.getElementById('galleryGrid');
+    const galleryContainer = document.querySelector('.gallery-container');
     const searchInput = document.getElementById('searchInput');
     const regionStepper = document.getElementById('regionStepper');
     const genderFilterBar = document.getElementById('genderFilterBar');
     const themeSelector = document.getElementById('themeSelector');
     
+    // View Switcher Elements
+    const btnViewWheel = document.getElementById('btnViewWheel');
+    const btnViewGrid = document.getElementById('btnViewGrid');
+    const wheelSection = document.getElementById('wheelSection');
+
+    // Project Wheel Elements
+    const wheelViewport = document.getElementById('wheelViewport');
+    const wheelTrack = document.getElementById('wheelTrack');
+    const wheelBtnPrev = document.getElementById('wheelBtnPrev');
+    const wheelBtnNext = document.getElementById('wheelBtnNext');
+    const wheelCounterPill = document.getElementById('wheelCounterPill');
+    
+    // Showcase Beside the Wheel Elements
+    const showcasePhotoWrap = document.getElementById('showcasePhotoWrap');
+    const showcaseImg = document.getElementById('showcaseImg');
+    const showcaseLoupe = document.getElementById('showcaseLoupe');
+    const showcaseTag = document.getElementById('showcaseTag');
+    const showcaseTitle = document.getElementById('showcaseTitle');
+    const showcaseIntl = document.getElementById('showcaseIntl');
+    const showcaseCodeBadge = document.getElementById('showcaseCodeBadge');
+    const showcaseBiotope = document.getElementById('showcaseBiotope');
+    const showcaseFeatures = document.getElementById('showcaseFeatures');
+    const showcaseCephalic = document.getElementById('showcaseCephalic');
+    const showcasePigment = document.getElementById('showcasePigment');
+    const showcaseGenetics = document.getElementById('showcaseGenetics');
+    const showcasePillMale = document.getElementById('showcasePillMale');
+    const showcasePillFemale = document.getElementById('showcasePillFemale');
+    const showcaseOpenDossierBtn = document.getElementById('showcaseOpenDossierBtn');
+
     // Modal elements
     const detailModal = document.getElementById('detailModal');
     const modalCloseBtn = document.getElementById('modalCloseBtn');
@@ -1779,12 +2367,21 @@
     const modalGenetics = document.getElementById('modalGenetics');
     const modalHistory = document.getElementById('modalHistory');
 
+    let currentView = 'wheel'; // 'wheel' | 'grid'
     let currentRegion = 'all';
     let currentGender = 'all'; // 'all', 'male', 'female'
     let currentSearch = '';
     const cardGenderState = {}; // id -> 'male' | 'female'
     let currentModalItem = null;
     let currentModalGender = 'male';
+
+    // State Roată
+    let currentWheelList = [];
+    let wheelProgress = 0;
+    let targetWheelProgress = 0;
+    let currentWheelIndex = 0;
+    let isWheelAnimating = false;
+    let showcaseGender = 'male';
 
     function escapeXml(unsafe) {
       return String(unsafe || '')
@@ -1832,16 +2429,17 @@
       if (currentGender === 'male') return 'male';
       if (currentGender === 'female') return 'female';
       if (cardGenderState[item.id]) return cardGenderState[item.id];
-      // Default: prefer available photo (so cards with photos show them immediately)
       if (item.has_male) return 'male';
       if (item.has_female) return 'female';
       return 'male';
     }
 
-    function renderGallery() {
-      galleryGrid.innerHTML = '';
-      
-      const filtered = HUMANS_DATABASE.filter(item => {
+    // =========================================================================
+    // PROJECT WHEEL LOGIC (Trigonometric Circular Edge 360°)
+    // =========================================================================
+
+    function filterPopulations() {
+      return HUMANS_DATABASE.filter(item => {
         const matchesRegion = (currentRegion === 'all') || (item.region_code === currentRegion);
         const q = currentSearch.toLowerCase().trim();
         const matchesSearch = !q || 
@@ -1853,6 +2451,336 @@
           item.features.toLowerCase().includes(q);
         return matchesRegion && matchesSearch;
       });
+    }
+
+    function buildProjectWheel() {
+      currentWheelList = filterPopulations();
+      wheelTrack.innerHTML = '';
+
+      if (currentWheelList.length === 0) {
+        wheelTrack.innerHTML = `
+          <div style="padding: 40px; text-align: center; color: var(--h-text-muted); font-family: 'Space Mono', monospace; width: 100%;">
+            Nicio populație nu corespunde filtrelor selectate.
+          </div>
+        `;
+        showcaseImg.src = '';
+        showcaseTitle.textContent = '-';
+        showcaseCodeBadge.textContent = '-';
+        wheelCounterPill.textContent = '00 / 00';
+        return;
+      }
+
+      currentWheelList.forEach((item, index) => {
+        const itemEl = document.createElement('div');
+        itemEl.className = 'wheel-item';
+        itemEl.dataset.index = index;
+        itemEl.innerHTML = `
+          <span class="wheel-item-index">${String(index + 1).padStart(2, '0')}</span>
+          <span class="wheel-item-title">${item.name_ro}</span>
+          <span class="wheel-item-code">${item.code}</span>
+        `;
+
+        itemEl.addEventListener('click', () => {
+          const N = currentWheelList.length;
+          const delta = ((index - targetWheelProgress) % N + N * 1.5) % N - N * 0.5;
+          targetWheelProgress += delta;
+          startWheelAnimation();
+        });
+
+        wheelTrack.appendChild(itemEl);
+      });
+
+      // Reset positions to 0
+      wheelProgress = 0;
+      targetWheelProgress = 0;
+      currentWheelIndex = 0;
+      updateWheelPositions();
+      updateShowcase(currentWheelList[0]);
+    }
+
+    function updateWheelPositions() {
+      const N = currentWheelList.length;
+      if (N === 0) return;
+
+      const items = wheelTrack.querySelectorAll('.wheel-item');
+      const R = 720; // raza cercului în pixeli
+      const stepDeg = 6.8; // pasul unghiular între itemi
+
+      items.forEach((itemEl, idx) => {
+        // Delta circular cu modulo wrapping
+        const delta = ((idx - wheelProgress) % N + N * 1.5) % N - N * 0.5;
+
+        // Dacă e în afara ferestrei vizibile, ascunde pentru performanță
+        if (Math.abs(delta) > 6.2) {
+          itemEl.style.display = 'none';
+          return;
+        }
+
+        itemEl.style.display = 'flex';
+        const thetaDeg = delta * stepDeg;
+        const thetaRad = (thetaDeg * Math.PI) / 180;
+
+        // Coordonate pe marginea roții circulare:
+        // La delta = 0 (mijloc), X = 0, Y = 0 (cel mai avansat spre dreapta)
+        // Pe măsură ce delta crește sau scade, Y crește/scade, iar X se retrage spre stânga
+        const y = R * Math.sin(thetaRad);
+        const x = - R * (1 - Math.cos(thetaRad));
+
+        const opacity = Math.max(0.06, 1.0 - Math.pow(Math.abs(delta) / 5.2, 1.3));
+        const scale = Math.max(0.74, 1.0 - Math.abs(delta) * 0.045);
+        const isMiddle = Math.abs(delta) < 0.5;
+
+        itemEl.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${thetaDeg}deg) scale(${scale})`;
+        itemEl.style.opacity = opacity;
+        itemEl.classList.toggle('active-middle', isMiddle);
+      });
+
+      // Verifică elementul activ central
+      let activeIdx = Math.round(wheelProgress) % N;
+      if (activeIdx < 0) activeIdx += N;
+
+      if (activeIdx !== currentWheelIndex && currentWheelList[activeIdx]) {
+        currentWheelIndex = activeIdx;
+        updateShowcase(currentWheelList[currentWheelIndex]);
+      }
+    }
+
+    function startWheelAnimation() {
+      if (!isWheelAnimating) {
+        isWheelAnimating = true;
+        requestAnimationFrame(wheelAnimationLoop);
+      }
+    }
+
+    function wheelAnimationLoop() {
+      const diff = targetWheelProgress - wheelProgress;
+      if (Math.abs(diff) > 0.001) {
+        wheelProgress += diff * 0.15; // Smooth damping
+        updateWheelPositions();
+        requestAnimationFrame(wheelAnimationLoop);
+      } else {
+        wheelProgress = targetWheelProgress;
+        updateWheelPositions();
+        // Snap la cel mai apropiat întreg
+        const snap = Math.round(wheelProgress);
+        if (Math.abs(snap - wheelProgress) > 0.001) {
+          targetWheelProgress = snap;
+          requestAnimationFrame(wheelAnimationLoop);
+          return;
+        }
+        isWheelAnimating = false;
+      }
+    }
+
+    function updateShowcase(item) {
+      if (!item) return;
+
+      // Selectare gen implicit
+      if (currentGender === 'male') showcaseGender = 'male';
+      else if (currentGender === 'female') showcaseGender = 'female';
+      else {
+        if (item.has_male) showcaseGender = 'male';
+        else if (item.has_female) showcaseGender = 'female';
+        else showcaseGender = 'male';
+      }
+
+      showcaseTag.textContent = `${item.code} • ${item.region_name}`;
+      showcaseTitle.textContent = item.name_ro;
+      showcaseIntl.textContent = item.name_intl;
+      showcaseCodeBadge.textContent = item.code;
+      showcaseBiotope.textContent = `📍 ${item.biotope}`;
+      showcaseFeatures.textContent = item.features;
+      showcaseCephalic.textContent = item.cephalic;
+      showcasePigment.textContent = item.pigment;
+      showcaseGenetics.textContent = item.genetics;
+      wheelCounterPill.textContent = `${String(currentWheelIndex + 1).padStart(2, '0')} / ${String(currentWheelList.length).padStart(2, '0')}`;
+
+      // Butoane gen în vitrină
+      showcasePillMale.classList.toggle('active', showcaseGender === 'male');
+      showcasePillMale.classList.toggle('pending', !item.has_male);
+      showcasePillMale.textContent = item.has_male ? '♂ B' : '⏳ ♂';
+
+      showcasePillFemale.classList.toggle('active', showcaseGender === 'female');
+      showcasePillFemale.classList.toggle('pending', !item.has_female);
+      showcasePillFemale.textContent = item.has_female ? '♀ F' : '⏳ ♀';
+
+      // Tranzitie foto
+      const photoUrl = resolvePhoto(item, showcaseGender);
+      showcaseImg.style.opacity = '0.25';
+      showcaseImg.style.transform = 'scale(0.98)';
+      showcaseLoupe.style.display = 'none';
+
+      setTimeout(() => {
+        showcaseImg.src = photoUrl;
+        showcaseImg.style.opacity = '1';
+        showcaseImg.style.transform = 'scale(1)';
+
+        const hasReal = (showcaseGender === 'male' && item.has_male) || (showcaseGender === 'female' && item.has_female);
+        if (hasReal) {
+          showcaseLoupe.style.backgroundImage = `url('${photoUrl}')`;
+        } else {
+          showcaseLoupe.style.backgroundImage = 'none';
+        }
+      }, 100);
+    }
+
+    // Showcase Gender Pill Switchers
+    showcasePillMale.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showcaseGender = 'male';
+      updateShowcase(currentWheelList[currentWheelIndex]);
+    });
+    showcasePillFemale.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showcaseGender = 'female';
+      updateShowcase(currentWheelList[currentWheelIndex]);
+    });
+
+    // Butoane pas-cu-pas roată
+    wheelBtnPrev.addEventListener('click', () => {
+      targetWheelProgress = Math.round(targetWheelProgress) - 1;
+      startWheelAnimation();
+    });
+    wheelBtnNext.addEventListener('click', () => {
+      targetWheelProgress = Math.round(targetWheelProgress) + 1;
+      startWheelAnimation();
+    });
+
+    // Deschide Dosar Complet din Vitrină
+    showcaseOpenDossierBtn.addEventListener('click', () => {
+      if (currentWheelList[currentWheelIndex]) {
+        openModal(currentWheelList[currentWheelIndex], showcaseGender);
+      }
+    });
+    showcasePhotoWrap.addEventListener('click', (e) => {
+      if (!e.target.closest('.showcase-pills')) {
+        if (currentWheelList[currentWheelIndex]) {
+          openModal(currentWheelList[currentWheelIndex], showcaseGender);
+        }
+      }
+    });
+
+    // Lupa 2.5x pe Vitrină
+    showcasePhotoWrap.addEventListener('mousemove', (e) => {
+      if (!currentWheelList[currentWheelIndex]) return;
+      const item = currentWheelList[currentWheelIndex];
+      const hasReal = (showcaseGender === 'male' && item.has_male) || (showcaseGender === 'female' && item.has_female);
+      if (!hasReal) {
+        showcaseLoupe.style.display = 'none';
+        return;
+      }
+
+      const rect = showcasePhotoWrap.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        showcaseLoupe.style.display = 'none';
+        return;
+      }
+
+      showcaseLoupe.style.display = 'block';
+      const radius = 80;
+      showcaseLoupe.style.left = `${x - radius}px`;
+      showcaseLoupe.style.top = `${y - radius}px`;
+
+      const zoom = 2.5;
+      const bgW = rect.width * zoom;
+      const bgH = rect.height * zoom;
+      const bgX = -(x * zoom - radius);
+      const bgY = -(y * zoom - radius);
+
+      showcaseLoupe.style.backgroundSize = `${bgW}px ${bgH}px`;
+      showcaseLoupe.style.backgroundPosition = `${bgX}px ${bgY}px`;
+    });
+
+    showcasePhotoWrap.addEventListener('mouseleave', () => {
+      showcaseLoupe.style.display = 'none';
+    });
+
+    // Eveniment Scroll Wheel pe Containerul Roții
+    wheelSection.addEventListener('wheel', (e) => {
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 30;
+      else if (e.deltaMode === 2) dy *= 300;
+
+      targetWheelProgress += dy * 0.0035;
+      startWheelAnimation();
+      e.preventDefault();
+    }, { passive: false });
+
+    // Drag cu Pointer pe Roată
+    let isDraggingWheel = false;
+    let dragStartY = 0;
+    let dragStartProgress = 0;
+
+    wheelViewport.addEventListener('pointerdown', (e) => {
+      isDraggingWheel = true;
+      dragStartY = e.clientY;
+      dragStartProgress = targetWheelProgress;
+      try { wheelViewport.setPointerCapture(e.pointerId); } catch(err){}
+    });
+
+    wheelViewport.addEventListener('pointermove', (e) => {
+      if (!isDraggingWheel) return;
+      const dy = e.clientY - dragStartY;
+      targetWheelProgress = dragStartProgress - dy * 0.012;
+      startWheelAnimation();
+    });
+
+    const endWheelDrag = () => {
+      if (!isDraggingWheel) return;
+      isDraggingWheel = false;
+      targetWheelProgress = Math.round(targetWheelProgress);
+      startWheelAnimation();
+    };
+
+    wheelViewport.addEventListener('pointerup', endWheelDrag);
+    wheelViewport.addEventListener('pointercancel', endWheelDrag);
+
+    // Navigare din taste
+    document.addEventListener('keydown', (e) => {
+      if (currentView !== 'wheel') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        targetWheelProgress = Math.round(targetWheelProgress) + 1;
+        startWheelAnimation();
+        e.preventDefault();
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        targetWheelProgress = Math.round(targetWheelProgress) - 1;
+        startWheelAnimation();
+        e.preventDefault();
+      }
+    });
+
+    // =========================================================================
+    // VIEW SWITCHER (Roată vs Simeză)
+    // =========================================================================
+    function setViewMode(mode) {
+      currentView = mode;
+      btnViewWheel.classList.toggle('active', mode === 'wheel');
+      btnViewGrid.classList.toggle('active', mode === 'grid');
+
+      if (mode === 'wheel') {
+        wheelSection.style.display = 'block';
+        galleryContainer.style.display = 'none';
+        buildProjectWheel();
+      } else {
+        wheelSection.style.display = 'none';
+        galleryContainer.style.display = 'block';
+        renderGallery();
+      }
+    }
+
+    btnViewWheel.addEventListener('click', () => setViewMode('wheel'));
+    btnViewGrid.addEventListener('click', () => setViewMode('grid'));
+
+    // =========================================================================
+    // SIMEZĂ MUZEALĂ (Grid Clasic 44 Carduri)
+    // =========================================================================
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      const filtered = filterPopulations();
 
       if (filtered.length === 0) {
         galleryGrid.innerHTML = `
@@ -1885,10 +2813,14 @@
             <div class="pop-name-intl">${item.name_intl}</div>
             <div class="biotope-tag">📍 ${item.biotope}</div>
             <p class="morpho-summary">${item.features}</p>
-            <button class="card-btn-action" data-id="${item.id}">
-              <span>Dosar Antropologic</span>
-              <span>→</span>
-            </button>
+            <div style="display: flex; gap: 8px; margin-top: 6px;">
+              <button class="card-btn-action btn-view-on-wheel" style="flex: 1;" title="Vezi pe Roată">
+                <span>🎡 Pe Roată</span>
+              </button>
+              <button class="card-btn-action btn-view-dossier" style="flex: 1;" data-id="${item.id}">
+                <span>Dosar →</span>
+              </button>
+            </div>
           </div>
         `;
 
@@ -1909,7 +2841,18 @@
           });
         });
 
-        card.querySelector('.card-btn-action').addEventListener('click', () => openModal(item, getActiveGenderForCard(item)));
+        card.querySelector('.btn-view-on-wheel').addEventListener('click', (e) => {
+          e.stopPropagation();
+          setViewMode('wheel');
+          const idx = currentWheelList.findIndex(x => x.id === item.id);
+          if (idx !== -1) {
+            targetWheelProgress = idx;
+            wheelProgress = idx;
+            updateWheelPositions();
+          }
+        });
+
+        card.querySelector('.btn-view-dossier').addEventListener('click', () => openModal(item, getActiveGenderForCard(item)));
         card.querySelector('.frame-916-wrap').addEventListener('click', (e) => {
           if (!e.target.closest('.card-gender-pills')) {
             openModal(item, getActiveGenderForCard(item));
@@ -1920,6 +2863,9 @@
       });
     }
 
+    // =========================================================================
+    // MODAL INSPECȚIE DETALIATĂ & LUPĂ 2.5X
+    // =========================================================================
     function updateModalGender(gender) {
       if (!currentModalItem) return;
       currentModalGender = gender;
@@ -1934,7 +2880,6 @@
         modalImg.src = photoUrl;
         modalImg.style.opacity = '1';
         
-        // Setup loupe background if real photo
         const hasReal = (gender === 'male' && currentModalItem.has_male) || (gender === 'female' && currentModalItem.has_female);
         if (hasReal) {
           modalLoupe.style.backgroundImage = `url('${photoUrl}')`;
@@ -1975,7 +2920,6 @@
       currentModalItem = null;
     }
 
-    // Modal Loupe Zoom 2.5x Handler
     modalImgContainer.addEventListener('mousemove', (e) => {
       if (!currentModalItem) return;
       const hasReal = (currentModalGender === 'male' && currentModalItem.has_male) || 
@@ -1995,7 +2939,7 @@
       }
 
       modalLoupe.style.display = 'block';
-      const loupeRadius = 90; // half of 180px
+      const loupeRadius = 90;
       modalLoupe.style.left = `${x - loupeRadius}px`;
       modalLoupe.style.top = `${y - loupeRadius}px`;
 
@@ -2027,7 +2971,8 @@
     // Filtru căutare
     searchInput.addEventListener('input', (e) => {
       currentSearch = e.target.value;
-      renderGallery();
+      if (currentView === 'wheel') buildProjectWheel();
+      else renderGallery();
     });
 
     // Filtru gen global
@@ -2036,7 +2981,11 @@
         genderFilterBar.querySelectorAll('.gender-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         currentGender = tab.dataset.gender;
-        renderGallery();
+        if (currentView === 'wheel') {
+          if (currentWheelList[currentWheelIndex]) updateShowcase(currentWheelList[currentWheelIndex]);
+        } else {
+          renderGallery();
+        }
       });
     });
 
@@ -2046,7 +2995,8 @@
         regionStepper.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         currentRegion = tab.dataset.region;
-        renderGallery();
+        if (currentView === 'wheel') buildProjectWheel();
+        else renderGallery();
       });
     });
 
@@ -2060,8 +3010,8 @@
       } catch(err){}
     });
 
-    // Randare inițială
-    renderGallery();
+    // Randare inițială: Deschide direct în modul Project Wheel!
+    setViewMode('wheel');
   </script>
 </body>
 </html>
