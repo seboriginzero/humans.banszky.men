@@ -843,7 +843,7 @@
 
     .wheel-stage-inner {
       display: grid;
-      grid-template-columns: minmax(420px, 1.15fr) minmax(460px, 1fr);
+      grid-template-columns: minmax(360px, 1fr) minmax(540px, 1.45fr);
       gap: 36px;
       align-items: center;
       background: var(--h-bg-surface);
@@ -1050,54 +1050,149 @@
 
     .showcase-card {
       display: grid;
-      grid-template-columns: minmax(220px, 280px) 1fr;
+      grid-template-columns: minmax(360px, 480px) 1fr;
       gap: 24px;
       align-items: stretch;
       background: var(--h-passepartout);
       border: 1px solid var(--h-border-frame);
-      padding: 20px;
+      padding: 22px;
+      transition: grid-template-columns 0.25s ease;
     }
 
-    @media (max-width: 768px) {
+    .showcase-card.mode-single-active {
+      grid-template-columns: minmax(220px, 290px) 1fr;
+    }
+
+    @media (max-width: 1100px) {
       .showcase-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
       }
     }
 
-    .showcase-photo-wrap {
+    .showcase-photo-stage {
+      display: grid;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .showcase-photo-stage.mode-dual {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .showcase-photo-stage.mode-single {
+      grid-template-columns: 1fr;
+      max-width: 290px;
+    }
+
+    .showcase-subframe {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .showcase-subframe-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.05em;
+    }
+
+    .subframe-gender-badge {
+      color: var(--h-text-accent);
+      font-weight: 700;
+    }
+
+    .subframe-status-badge {
+      font-size: 0.58rem;
+      color: var(--h-text-muted);
+    }
+
+    .subframe-status-badge.live {
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    .subframe-status-badge.pending {
+      color: #d4af37;
+      opacity: 0.85;
+    }
+
+    /* Grilă Portrete Perechi (Dual) în Galeria Simeză */
+    .card-pair-frames {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      background: #06070a;
+      border-bottom: 1px solid var(--h-border-frame);
+    }
+
+    .card-subframe {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .card-subframe-photo {
       position: relative;
       width: 100%;
       aspect-ratio: 9 / 16;
-      background: #06070a;
+      background: #090b10;
       overflow: hidden;
-      cursor: crosshair;
-      border: 1px solid var(--h-border-frame);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .showcase-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(10, 12, 18, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--h-border-frame);
-      color: var(--h-text-accent);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      padding: 4px 8px;
-      z-index: 5;
+    .card-subframe:hover .card-subframe-photo {
+      border-color: var(--h-border-accent);
+      transform: scale(1.02);
     }
 
-    .showcase-pills {
-      position: absolute;
-      top: 12px;
-      right: 12px;
+    .card-subframe-bar {
       display: flex;
-      gap: 4px;
-      background: rgba(10, 12, 18, 0.85);
-      backdrop-filter: blur(12px);
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--h-text-muted);
+    }
+
+    .card-subframe-gender {
+      font-weight: 700;
+      color: var(--h-text-secondary);
+    }
+
+    .card-subframe:hover .card-subframe-gender {
+      color: var(--h-text-accent);
+    }
+
+    .card-subframe-dot.live {
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    .card-subframe-dot.pending {
+      color: #d4af37;
+      opacity: 0.8;
+    }
+
+    .card-code-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--h-text-accent);
+      background: var(--h-bg-surface);
+      padding: 2px 6px;
       border: 1px solid var(--h-border-frame);
-      padding: 3px;
+      border-radius: 2px;
+    }
       z-index: 5;
     }
 
@@ -1813,18 +1908,18 @@
         <div class="gender-segmented-control gender-filter-bar" id="genderFilterBar">
           <button class="segmented-tab gender-tab active" data-gender="all">
             <span class="tab-icon">👥</span>
-            <span class="tab-text">Dual</span>
-            <span class="tab-badge" id="countAll">66</span>
+            <span class="tab-text">Dual (Perechi)</span>
+            <span class="tab-badge" id="countAll">44 Perechi • 66 Portrete</span>
           </button>
           <button class="segmented-tab gender-tab" data-gender="male">
             <span class="tab-icon">♂</span>
             <span class="tab-text">Bărbați</span>
-            <span class="tab-badge" id="countMale">35</span>
+            <span class="tab-badge" id="countMale">35 Active</span>
           </button>
           <button class="segmented-tab gender-tab" data-gender="female">
             <span class="tab-icon">♀</span>
             <span class="tab-text">Femei</span>
-            <span class="tab-badge" id="countFemale">31</span>
+            <span class="tab-badge" id="countFemale">31 Active</span>
           </button>
         </div>
       </div>
@@ -1908,11 +2003,32 @@
 
       <!-- Dreapta: Vitrina Foto / Swapped Showcase Beside the Wheel -->
       <div class="wheel-showcase-column" id="wheelShowcaseColumn">
-        <div class="showcase-card">
-          <!-- Rama Foto 9:16 100% Curată (Fără suprapuneri) -->
-          <div class="showcase-photo-wrap" id="showcasePhotoWrap" title="Apasă pentru dosar complet / lupă pe portret">
-            <img class="showcase-img" id="showcaseImg" src="" alt="Portret Uman">
-            <div class="showcase-loupe" id="showcaseLoupe"></div>
+        <div class="showcase-card" id="showcaseCard">
+          <!-- Scena Foto 9:16: Suportă Pereche Duală (♂ + ♀) sau Portret Unic -->
+          <div class="showcase-photo-stage mode-dual" id="showcasePhotoStage">
+            <!-- Portret Masculin -->
+            <div class="showcase-subframe" id="showcaseSubframeMale">
+              <div class="showcase-photo-wrap" id="showcasePhotoWrapMale" title="Portret Masculin • Apasă pentru dosar complet / lupă pe portret">
+                <img class="showcase-img" id="showcaseImgMale" src="" alt="Portret Masculin">
+                <div class="showcase-loupe" id="showcaseLoupeMale"></div>
+              </div>
+              <div class="showcase-subframe-caption">
+                <span class="subframe-gender-badge">♂ BĂRBAT</span>
+                <span class="subframe-status-badge live" id="showcaseStatusMale">ACTIV 100MP</span>
+              </div>
+            </div>
+
+            <!-- Portret Feminin -->
+            <div class="showcase-subframe" id="showcaseSubframeFemale">
+              <div class="showcase-photo-wrap" id="showcasePhotoWrapFemale" title="Portret Feminin • Apasă pentru dosar complet / lupă pe portret">
+                <img class="showcase-img" id="showcaseImgFemale" src="" alt="Portret Feminin">
+                <div class="showcase-loupe" id="showcaseLoupeFemale"></div>
+              </div>
+              <div class="showcase-subframe-caption">
+                <span class="subframe-gender-badge">♀ FEMEIE</span>
+                <span class="subframe-status-badge live" id="showcaseStatusFemale">ACTIV 100MP</span>
+              </div>
+            </div>
           </div>
 
           <!-- Panoul de Metadate din Dreapta -->
@@ -1926,8 +2042,9 @@
               <div class="showcase-meta-badges">
                 <span class="showcase-code-badge" id="showcaseCodeBadge">AF-01</span>
                 <div class="showcase-pills">
-                  <button class="showcase-pill active" id="showcasePillMale" data-gender="male" type="button" title="Portret Masculin">♂ B</button>
-                  <button class="showcase-pill" id="showcasePillFemale" data-gender="female" type="button" title="Portret Feminin">♀ F</button>
+                  <button class="showcase-pill active" id="showcasePillDual" data-gender="all" type="button" title="Pereche Duală (♂ + ♀)">👥 Pereche</button>
+                  <button class="showcase-pill" id="showcasePillMale" data-gender="male" type="button" title="Doar Portret Masculin">♂ B</button>
+                  <button class="showcase-pill" id="showcasePillFemale" data-gender="female" type="button" title="Doar Portret Feminin">♀ F</button>
                 </div>
               </div>
             </div>
@@ -2856,9 +2973,20 @@
     const wheelCounterPill = document.getElementById('wheelCounterPill');
     
     // Showcase Beside the Wheel Elements
-    const showcasePhotoWrap = document.getElementById('showcasePhotoWrap');
-    const showcaseImg = document.getElementById('showcaseImg');
-    const showcaseLoupe = document.getElementById('showcaseLoupe');
+    const showcaseCard = document.getElementById('showcaseCard');
+    const showcasePhotoStage = document.getElementById('showcasePhotoStage');
+    const showcaseSubframeMale = document.getElementById('showcaseSubframeMale');
+    const showcasePhotoWrapMale = document.getElementById('showcasePhotoWrapMale');
+    const showcaseImgMale = document.getElementById('showcaseImgMale');
+    const showcaseLoupeMale = document.getElementById('showcaseLoupeMale');
+    const showcaseStatusMale = document.getElementById('showcaseStatusMale');
+
+    const showcaseSubframeFemale = document.getElementById('showcaseSubframeFemale');
+    const showcasePhotoWrapFemale = document.getElementById('showcasePhotoWrapFemale');
+    const showcaseImgFemale = document.getElementById('showcaseImgFemale');
+    const showcaseLoupeFemale = document.getElementById('showcaseLoupeFemale');
+    const showcaseStatusFemale = document.getElementById('showcaseStatusFemale');
+
     const showcaseTag = document.getElementById('showcaseTag');
     const showcaseTitle = document.getElementById('showcaseTitle');
     const showcaseIntl = document.getElementById('showcaseIntl');
@@ -2868,6 +2996,7 @@
     const showcaseCephalic = document.getElementById('showcaseCephalic');
     const showcasePigment = document.getElementById('showcasePigment');
     const showcaseGenetics = document.getElementById('showcaseGenetics');
+    const showcasePillDual = document.getElementById('showcasePillDual');
     const showcasePillMale = document.getElementById('showcasePillMale');
     const showcasePillFemale = document.getElementById('showcasePillFemale');
     const showcaseOpenDossierBtn = document.getElementById('showcaseOpenDossierBtn');
@@ -3095,30 +3224,64 @@
       }
     }
 
-    function updateShowcase(item, forcedGender = null) {
+    function updateShowcase(item) {
       if (!item) return;
 
-      if (forcedGender) {
-        showcaseGender = forcedGender;
+      const isDual = (currentGender === 'all');
+      showcaseCard.classList.toggle('mode-single-active', !isDual);
+      showcasePhotoStage.classList.toggle('mode-dual', isDual);
+      showcasePhotoStage.classList.toggle('mode-single', !isDual);
+
+      // Butoane gen în panoul meta
+      showcasePillDual.classList.toggle('active', currentGender === 'all');
+      showcasePillMale.classList.toggle('active', currentGender === 'male');
+      showcasePillFemale.classList.toggle('active', currentGender === 'female');
+
+      // Vizibilitate cadre
+      if (isDual) {
+        showcaseSubframeMale.style.display = 'flex';
+        showcaseSubframeFemale.style.display = 'flex';
       } else if (currentGender === 'male') {
-        showcaseGender = 'male';
+        showcaseSubframeMale.style.display = 'flex';
+        showcaseSubframeFemale.style.display = 'none';
       } else if (currentGender === 'female') {
-        showcaseGender = 'female';
-      } else {
-        // Dacă utilizatorul a ales explicit un gen, păstrează-l dacă populația are acel gen!
-        if (showcaseGender === 'female' && (item.has_female || !item.has_male)) {
-          showcaseGender = 'female';
-        } else if (showcaseGender === 'male' && item.has_male) {
-          showcaseGender = 'male';
-        } else if (item.has_male) {
-          showcaseGender = 'male';
-        } else if (item.has_female) {
-          showcaseGender = 'female';
-        } else {
-          showcaseGender = 'male';
-        }
+        showcaseSubframeMale.style.display = 'none';
+        showcaseSubframeFemale.style.display = 'flex';
       }
 
+      // Portret Masculin
+      const maleUrl = resolvePhoto(item, 'male');
+      showcaseImgMale.style.opacity = '0.3';
+      showcaseLoupeMale.style.display = 'none';
+      showcaseStatusMale.textContent = item.has_male ? 'ACTIV 100MP' : 'REZERVAT 17:32';
+      showcaseStatusMale.className = 'subframe-status-badge ' + (item.has_male ? 'live' : 'pending');
+
+      // Portret Feminin
+      const femaleUrl = resolvePhoto(item, 'female');
+      showcaseImgFemale.style.opacity = '0.3';
+      showcaseLoupeFemale.style.display = 'none';
+      showcaseStatusFemale.textContent = item.has_female ? 'ACTIV 100MP' : 'REZERVAT 17:32';
+      showcaseStatusFemale.className = 'subframe-status-badge ' + (item.has_female ? 'live' : 'pending');
+
+      setTimeout(() => {
+        showcaseImgMale.src = maleUrl;
+        showcaseImgMale.style.opacity = '1';
+        if (item.has_male) {
+          showcaseLoupeMale.style.backgroundImage = `url('${maleUrl}')`;
+        } else {
+          showcaseLoupeMale.style.backgroundImage = 'none';
+        }
+
+        showcaseImgFemale.src = femaleUrl;
+        showcaseImgFemale.style.opacity = '1';
+        if (item.has_female) {
+          showcaseLoupeFemale.style.backgroundImage = `url('${femaleUrl}')`;
+        } else {
+          showcaseLoupeFemale.style.backgroundImage = 'none';
+        }
+      }, 90);
+
+      // Meta date
       showcaseTag.textContent = `${item.code} • ${item.region_name}`;
       showcaseTitle.textContent = item.name_ro;
       showcaseIntl.textContent = item.name_intl;
@@ -3129,63 +3292,84 @@
       showcasePigment.textContent = item.pigment;
       showcaseGenetics.textContent = item.genetics;
       wheelCounterPill.textContent = `${String(currentWheelIndex + 1).padStart(2, '0')} / ${String(currentWheelList.length).padStart(2, '0')}`;
-
-      // Actualizare butoane gen în vitrină
-      showcasePillMale.classList.toggle('active', showcaseGender === 'male');
-      showcasePillMale.classList.toggle('pending', !item.has_male);
-      showcasePillMale.textContent = item.has_male ? '♂ B' : '⏳ ♂';
-
-      showcasePillFemale.classList.toggle('active', showcaseGender === 'female');
-      showcasePillFemale.classList.toggle('pending', !item.has_female);
-      showcasePillFemale.textContent = item.has_female ? '♀ F' : '⏳ ♀';
-
-      // Tranzitie foto lină
-      const photoUrl = resolvePhoto(item, showcaseGender);
-      showcaseImg.style.opacity = '0.25';
-      showcaseImg.style.transform = 'scale(0.98)';
-      showcaseLoupe.style.display = 'none';
-
-      setTimeout(() => {
-        showcaseImg.src = photoUrl;
-        showcaseImg.style.opacity = '1';
-        showcaseImg.style.transform = 'scale(1)';
-
-        const hasReal = (showcaseGender === 'male' && item.has_male) || (showcaseGender === 'female' && item.has_female);
-        if (hasReal) {
-          showcaseLoupe.style.backgroundImage = `url('${photoUrl}')`;
-        } else {
-          showcaseLoupe.style.backgroundImage = 'none';
-        }
-      }, 100);
     }
 
-    // Showcase Gender Pill Switchers (Permite selectarea fermă a genului)
+    // Funcție unificată comutare mod gen (Dual vs Masculin vs Feminin)
+    function setGenderMode(gender) {
+      currentGender = gender;
+      genderFilterBar.querySelectorAll('.gender-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.gender === gender);
+      });
+      showcasePillDual.classList.toggle('active', gender === 'all');
+      showcasePillMale.classList.toggle('active', gender === 'male');
+      showcasePillFemale.classList.toggle('active', gender === 'female');
+
+      if (currentView === 'wheel') {
+        if (currentWheelList[currentWheelIndex]) {
+          updateShowcase(currentWheelList[currentWheelIndex]);
+        }
+      } else {
+        renderGallery();
+      }
+    }
+
+    showcasePillDual.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setGenderMode('all');
+    });
     showcasePillMale.addEventListener('click', (e) => {
       e.stopPropagation();
-      updateShowcase(currentWheelList[currentWheelIndex], 'male');
+      setGenderMode('male');
     });
-
     showcasePillFemale.addEventListener('click', (e) => {
       e.stopPropagation();
-      updateShowcase(currentWheelList[currentWheelIndex], 'female');
+      setGenderMode('female');
     });
 
-    // Control dedicat Lupă 2.5x (DEZACTIVATĂ DEFAULT)
-    let isShowcaseLoupeActive = false;
-    const showcaseLoupeToggle = document.getElementById('showcaseLoupeToggle');
-    const showcaseLoupeLabel = document.getElementById('showcaseLoupeLabel');
-
-    if (showcaseLoupeToggle) {
-      showcaseLoupeToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        isShowcaseLoupeActive = !isShowcaseLoupeActive;
-        showcaseLoupeToggle.classList.toggle('active', isShowcaseLoupeActive);
-        showcaseLoupeLabel.textContent = isShowcaseLoupeActive ? 'Lupă Activă' : 'Lupă 2.5x';
-        if (!isShowcaseLoupeActive) {
-          showcaseLoupe.style.display = 'none';
+    // Lupa 2.4x fină pe cadrele din vitrină
+    function setupSubframeLoupe(wrap, loupe, getIsActive) {
+      if (!wrap || !loupe) return;
+      wrap.addEventListener('mousemove', (e) => {
+        if (!getIsActive()) {
+          loupe.style.display = 'none';
+          return;
         }
+        const rect = wrap.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+          loupe.style.display = 'none';
+          return;
+        }
+        loupe.style.display = 'block';
+        const radius = 80;
+        loupe.style.left = `${x - radius}px`;
+        loupe.style.top = `${y - radius}px`;
+
+        const zoom = 2.4;
+        const bgW = rect.width * zoom;
+        const bgH = rect.height * zoom;
+        const bgX = -(x * zoom - radius);
+        const bgY = -(y * zoom - radius);
+
+        loupe.style.backgroundSize = `${bgW}px ${bgH}px`;
+        loupe.style.backgroundPosition = `${bgX}px ${bgY}px`;
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        loupe.style.display = 'none';
       });
     }
+
+    setupSubframeLoupe(showcasePhotoWrapMale, showcaseLoupeMale, () => {
+      const it = currentWheelList[currentWheelIndex];
+      return it && it.has_male;
+    });
+
+    setupSubframeLoupe(showcasePhotoWrapFemale, showcaseLoupeFemale, () => {
+      const it = currentWheelList[currentWheelIndex];
+      return it && it.has_female;
+    });
 
     // Butoane pas-cu-pas roată
     wheelBtnPrev.addEventListener('click', () => {
@@ -3198,59 +3382,21 @@
     });
 
     // Deschide Dosar Complet din Vitrină
+    showcaseSubframeMale.addEventListener('click', (e) => {
+      if (currentWheelList[currentWheelIndex]) {
+        openModal(currentWheelList[currentWheelIndex], 'male');
+      }
+    });
+    showcaseSubframeFemale.addEventListener('click', (e) => {
+      if (currentWheelList[currentWheelIndex]) {
+        openModal(currentWheelList[currentWheelIndex], 'female');
+      }
+    });
     showcaseOpenDossierBtn.addEventListener('click', () => {
       if (currentWheelList[currentWheelIndex]) {
-        openModal(currentWheelList[currentWheelIndex], showcaseGender);
+        const g = (currentGender === 'female') ? 'female' : 'male';
+        openModal(currentWheelList[currentWheelIndex], g);
       }
-    });
-    showcasePhotoWrap.addEventListener('click', (e) => {
-      if (!e.target.closest('.showcase-actions-group')) {
-        if (currentWheelList[currentWheelIndex]) {
-          openModal(currentWheelList[currentWheelIndex], showcaseGender);
-        }
-      }
-    });
-
-    // Lupa 2.5x pe Vitrină (Doar dacă este activată explicit de utilizator!)
-    showcasePhotoWrap.addEventListener('mousemove', (e) => {
-      if (!isShowcaseLoupeActive) {
-        showcaseLoupe.style.display = 'none';
-        return;
-      }
-      if (!currentWheelList[currentWheelIndex]) return;
-      const item = currentWheelList[currentWheelIndex];
-      const hasReal = (showcaseGender === 'male' && item.has_male) || (showcaseGender === 'female' && item.has_female);
-      if (!hasReal) {
-        showcaseLoupe.style.display = 'none';
-        return;
-      }
-
-      const rect = showcasePhotoWrap.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-        showcaseLoupe.style.display = 'none';
-        return;
-      }
-
-      showcaseLoupe.style.display = 'block';
-      const radius = 80;
-      showcaseLoupe.style.left = `${x - radius}px`;
-      showcaseLoupe.style.top = `${y - radius}px`;
-
-      const zoom = 2.5;
-      const bgW = rect.width * zoom;
-      const bgH = rect.height * zoom;
-      const bgX = -(x * zoom - radius);
-      const bgY = -(y * zoom - radius);
-
-      showcaseLoupe.style.backgroundSize = `${bgW}px ${bgH}px`;
-      showcaseLoupe.style.backgroundPosition = `${bgX}px ${bgY}px`;
-    });
-
-    showcasePhotoWrap.addEventListener('mouseleave', () => {
-      showcaseLoupe.style.display = 'none';
     });
 
     // Eveniment Scroll Wheel pe Containerul Roții
@@ -3346,29 +3492,61 @@
         return;
       }
 
-      filtered.forEach(item => {
-        const activeGender = getActiveGenderForCard(item);
-        const photoSrc = resolvePhoto(item, activeGender);
+      const isDual = (currentGender === 'all');
 
+      filtered.forEach(item => {
         const card = document.createElement('article');
-        card.className = 'museum-card';
-        card.innerHTML = `
-          <div class="frame-916-wrap">
-            <span class="card-top-tag">${item.code} • ${item.region_name}</span>
-            <div class="card-gender-pills">
-              <button class="pill-btn ${activeGender === 'male' ? 'active' : ''} ${!item.has_male ? 'pending' : ''}" data-gender="male" title="${item.has_male ? 'Portret Masculin Activ' : 'Portret Masculin (Slot rezervat • În curs de calibrare)'}">${item.has_male ? '♂ B' : '⏳ ♂'}</button>
-              <button class="pill-btn ${activeGender === 'female' ? 'active' : ''} ${!item.has_female ? 'pending' : ''}" data-gender="female" title="${item.has_female ? 'Portret Feminin Activ' : 'Portret Feminin (Slot rezervat • În curs de calibrare)'}">${item.has_female ? '♀ F' : '⏳ ♀'}</button>
+        card.className = 'museum-card' + (isDual ? ' card-dual-pair' : '');
+
+        let photoSection = '';
+        if (isDual) {
+          const maleSrc = resolvePhoto(item, 'male');
+          const femaleSrc = resolvePhoto(item, 'female');
+          photoSection = `
+            <div class="card-pair-frames">
+              <div class="card-subframe" data-gender="male" title="Portret Masculin • Apasă pentru dosar complet">
+                <div class="card-subframe-photo">
+                  <img class="card-img" src="${maleSrc}" alt="${item.name_ro} - Bărbat" loading="lazy">
+                </div>
+                <div class="card-subframe-bar">
+                  <span class="card-subframe-gender">♂ BĂRBAT</span>
+                  <span class="card-subframe-dot ${item.has_male ? 'live' : 'pending'}">${item.has_male ? 'ACTIV' : 'REZERVAT'}</span>
+                </div>
+              </div>
+              <div class="card-subframe" data-gender="female" title="Portret Feminin • Apasă pentru dosar complet">
+                <div class="card-subframe-photo">
+                  <img class="card-img" src="${femaleSrc}" alt="${item.name_ro} - Femeie" loading="lazy">
+                </div>
+                <div class="card-subframe-bar">
+                  <span class="card-subframe-gender">♀ FEMEIE</span>
+                  <span class="card-subframe-dot ${item.has_female ? 'live' : 'pending'}">${item.has_female ? 'ACTIV' : 'REZERVAT'}</span>
+                </div>
+              </div>
             </div>
-            <img class="card-img" src="${photoSrc}" alt="${item.name_ro}" loading="lazy" onerror="this.onerror=null; this.src='${getSvgPlaceholder(item, activeGender)}'">
-          </div>
+          `;
+        } else {
+          const g = currentGender; // 'male' or 'female'
+          const photoSrc = resolvePhoto(item, g);
+          const gLabel = g === 'male' ? '♂ BĂRBAT' : '♀ FEMEIE';
+          photoSection = `
+            <div class="frame-916-wrap">
+              <span class="card-top-tag">${item.code} • ${gLabel}</span>
+              <img class="card-img" src="${photoSrc}" alt="${item.name_ro} - ${gLabel}" loading="lazy">
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          ${photoSection}
           <div class="cartellino">
             <div class="cartellino-header">
               <h3 class="pop-name-ro">${item.name_ro}</h3>
+              <span class="card-code-tag">${item.code}</span>
             </div>
             <div class="pop-name-intl">${item.name_intl}</div>
             <div class="biotope-tag">📍 ${item.biotope}</div>
             <p class="morpho-summary">${item.features}</p>
-            <div style="display: flex; gap: 8px; margin-top: 6px;">
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
               <button class="card-btn-action btn-view-on-wheel" style="flex: 1;" title="Vezi pe Roată">
                 <span>🎡 Pe Roată</span>
               </button>
@@ -3379,22 +3557,20 @@
           </div>
         `;
 
-        const cardImg = card.querySelector('.card-img');
-        const pillBtns = card.querySelectorAll('.pill-btn');
-
-        pillBtns.forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const g = btn.dataset.gender;
-            cardGenderState[item.id] = g;
-            pillBtns.forEach(b => b.classList.toggle('active', b === btn));
-            cardImg.style.opacity = '0.3';
-            setTimeout(() => {
-              cardImg.src = resolvePhoto(item, g);
-              cardImg.style.opacity = '1';
-            }, 120);
+        if (isDual) {
+          card.querySelectorAll('.card-subframe').forEach(sub => {
+            sub.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const g = sub.dataset.gender;
+              openModal(item, g);
+            });
           });
-        });
+        } else {
+          const wrap = card.querySelector('.frame-916-wrap');
+          if (wrap) {
+            wrap.addEventListener('click', () => openModal(item, currentGender));
+          }
+        }
 
         card.querySelector('.btn-view-on-wheel').addEventListener('click', (e) => {
           e.stopPropagation();
@@ -3407,11 +3583,9 @@
           }
         });
 
-        card.querySelector('.btn-view-dossier').addEventListener('click', () => openModal(item, getActiveGenderForCard(item)));
-        card.querySelector('.frame-916-wrap').addEventListener('click', (e) => {
-          if (!e.target.closest('.card-gender-pills')) {
-            openModal(item, getActiveGenderForCard(item));
-          }
+        card.querySelector('.btn-view-dossier').addEventListener('click', () => {
+          const g = (currentGender === 'female') ? 'female' : 'male';
+          openModal(item, g);
         });
 
         galleryGrid.appendChild(card);
@@ -3533,14 +3707,7 @@
     // Filtru gen global
     genderFilterBar.querySelectorAll('.gender-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        genderFilterBar.querySelectorAll('.gender-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        currentGender = tab.dataset.gender;
-        if (currentView === 'wheel') {
-          if (currentWheelList[currentWheelIndex]) updateShowcase(currentWheelList[currentWheelIndex]);
-        } else {
-          renderGallery();
-        }
+        setGenderMode(tab.dataset.gender);
       });
     });
 
