@@ -1395,6 +1395,522 @@
       border-color: var(--h-border-accent);
     }
 
+    /* =========================================================================
+       STACKING CARDS (STIVĂ 3D DE CĂRȚI CU FIXARE PE ECRAN)
+       ========================================================================= */
+    .stack-stage-section {
+      max-width: 1540px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    .stack-stage-inner {
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      padding: 24px 32px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stack-header-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      z-index: 5;
+    }
+
+    .stack-live-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--h-text-accent);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--h-border-accent);
+      padding: 4px 10px;
+    }
+
+    .stack-hint-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--h-text-muted);
+    }
+
+    /* Cadrul Fix (The Fixed Frame that holds the screen while you scroll) */
+    .stack-frame {
+      position: relative;
+      width: 100%;
+      height: 690px;
+      margin: 0 auto;
+      perspective: 1400px;
+      overflow: hidden;
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
+      user-select: none;
+    }
+
+    .stack-cards-viewport {
+      position: absolute;
+      inset: 22px 22px 76px 22px;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+      overflow: visible;
+    }
+
+    /* Cardul Individual din Stivă */
+    .stack-card {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: minmax(320px, 450px) 1fr;
+      gap: 32px;
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      padding: 24px 28px;
+      will-change: transform, opacity;
+      transform-origin: 50% 100%;
+      box-sizing: border-box;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stack-card.active-card {
+      pointer-events: auto;
+      visibility: visible;
+      border-color: var(--h-border-accent);
+    }
+
+    /* Scena Foto din Card (Suportă Single sau Dual ♂ + ♀) */
+    .stack-photo-stage {
+      display: flex;
+      gap: 12px;
+      height: 100%;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .stack-subframe {
+      flex: 1 1 50%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      padding: 8px;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stack-subframe:hover {
+      border-color: var(--h-border-accent);
+    }
+
+    .stack-photo-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 9 / 16;
+    }
+
+    .stack-photo-wrap img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .stack-subframe:hover .stack-photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .stack-subframe-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+    }
+
+    .stack-subframe-gender {
+      font-weight: 700;
+      color: var(--h-text-accent);
+      letter-spacing: 0.05em;
+    }
+
+    .stack-subframe-status {
+      font-size: 0.6rem;
+      color: var(--h-text-muted);
+    }
+
+    /* Coloana de Metadate din Card */
+    .stack-meta-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      padding: 4px 0;
+    }
+
+    .stack-meta-header {
+      border-bottom: 1px solid var(--h-border-frame);
+      padding-bottom: 14px;
+    }
+
+    .stack-meta-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .stack-card-code {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--h-text-accent);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--h-border-accent);
+      padding: 2px 8px;
+    }
+
+    .stack-card-region {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--h-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stack-card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--h-text-primary);
+      margin: 0 0 4px;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .stack-card-intl {
+      font-size: 0.82rem;
+      color: var(--h-text-secondary);
+      font-style: italic;
+    }
+
+    .stack-card-biotope {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--h-text-secondary);
+      background: var(--h-passepartout);
+      border-left: 2px solid var(--h-border-accent);
+      padding: 8px 12px;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .stack-specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .stack-spec-box {
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      padding: 8px 12px;
+    }
+
+    .stack-spec-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--h-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .stack-spec-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--h-text-accent);
+      font-weight: 700;
+    }
+
+    .stack-card-features {
+      font-size: 0.84rem;
+      color: var(--h-text-secondary);
+      line-height: 1.5;
+    }
+
+    .stack-card-genetics {
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--h-text-secondary);
+      line-height: 1.45;
+    }
+
+    .stack-card-action-btn {
+      background: transparent;
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-accent);
+      padding: 12px 18px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .stack-card-action-btn:hover {
+      background: var(--h-bg-elevated);
+      border-color: var(--h-border-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Bara Inferioară a Cadrului Fix */
+    .stack-bottom-bar {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 120;
+    }
+
+    .stack-nav-arrow-btn {
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-secondary);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stack-nav-arrow-btn:hover {
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+      background: var(--h-bg-elevated);
+    }
+
+    .stack-counter-pill {
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-accent);
+      color: var(--h-text-primary);
+      padding: 9px 20px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .stack-counter-pill:hover {
+      background: var(--h-bg-elevated);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 12px rgba(212, 175, 55, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .stack-counter-nums {
+      font-weight: 700;
+      color: var(--h-text-accent);
+    }
+
+    .stack-counter-sep {
+      color: var(--h-text-muted);
+    }
+
+    .stack-counter-name {
+      color: var(--h-text-secondary);
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stack-counter-caret {
+      font-size: 0.7rem;
+      color: var(--h-text-accent);
+      transition: transform 0.2s ease;
+    }
+
+    /* Popover Salt Rapid (Jump Popover) */
+    .stack-jump-popover {
+      position: absolute;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 94vw);
+      max-height: 480px;
+      background: rgba(14, 16, 22, 0.98);
+      border: 1px solid var(--h-border-accent);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(12px);
+      animation: stackJumpFadeIn 0.2s ease-out;
+    }
+
+    @keyframes stackJumpFadeIn {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .stack-jump-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--h-border-frame);
+    }
+
+    .stack-jump-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--h-text-accent);
+      font-weight: 700;
+    }
+
+    .stack-jump-close {
+      background: transparent;
+      border: none;
+      color: var(--h-text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .stack-jump-close:hover { color: var(--h-text-primary); }
+
+    .stack-jump-search {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--h-border-frame);
+    }
+
+    .stack-jump-search-input {
+      width: 100%;
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-primary);
+      padding: 8px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .stack-jump-search-input:focus { border-color: var(--h-border-accent); }
+
+    .stack-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 6px;
+      padding: 14px 18px;
+      overflow-y: auto;
+      max-height: 340px;
+    }
+
+    .stack-jump-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--h-passepartout);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .stack-jump-item:hover {
+      background: var(--h-bg-elevated);
+      border-color: var(--h-border-accent);
+    }
+
+    .stack-jump-item.active {
+      border-color: var(--h-border-accent);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .stack-jump-item-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--h-text-accent);
+      min-width: 24px;
+    }
+
+    .stack-jump-item-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stack-jump-item-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--h-text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stack-jump-item-code {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--h-text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .stack-frame {
+        height: 740px;
+      }
+      .stack-cards-viewport {
+        inset: 12px 12px 76px 12px;
+      }
+      .stack-card {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+        gap: 16px;
+        padding: 14px;
+      }
+      .stack-photo-stage {
+        height: 320px;
+      }
+      .stack-counter-name {
+        display: none;
+      }
+    }
+
     /* Switcher Vizualizare Header: Roată 360° vs Galerie */
     .view-mode-toggle {
       display: inline-flex;
@@ -1888,7 +2404,8 @@
     </a>
     <div class="header-actions">
       <div class="view-mode-toggle" id="viewModeToggle">
-        <button class="view-btn active" data-view="wheel" id="btnViewWheel">🎡 Roată 360°</button>
+        <button class="view-btn active" data-view="stack" id="btnViewStack">🎴 Stivă 3D</button>
+        <button class="view-btn" data-view="wheel" id="btnViewWheel">🎡 Roată 360°</button>
         <button class="view-btn" data-view="grid" id="btnViewGrid">⊞ Galerie Foto</button>
       </div>
 
@@ -1997,8 +2514,54 @@
     </div>
   </section>
 
-    <!-- Flagship: Roata Mare de Proiecte (Project Wheel) -->
-  <section class="wheel-stage-section" id="wheelSection">
+  <!-- Flagship: Stivă 3D de Cărți (Stacking Cards) -->
+  <section class="stack-stage-section" id="stackSection">
+    <div class="stack-stage-inner">
+      <div class="stack-header-hint">
+        <span class="stack-live-tag">STIVĂ DE PORTRETE 3D • PERSPECTIVĂ STRATIFICATĂ</span>
+        <span class="stack-hint-text">Derulați sau glisați vertical pentru a răsfoi pachetul de portrete</span>
+      </div>
+
+      <!-- Cadrul Fix (The Fixed Frame that holds the screen while you scroll) -->
+      <div class="stack-frame" id="stackFrame">
+        <div class="stack-cards-viewport" id="stackCardsViewport">
+          <!-- Cardurile se injectează și se animează dinamic din HUMANS_DATABASE -->
+        </div>
+
+        <!-- Bara inferioară cu Contorul Clicabil pentru Salt -->
+        <div class="stack-bottom-bar">
+          <button class="stack-nav-arrow-btn" id="stackBtnPrev" type="button" aria-label="Populația anterioară" title="Populația anterioară (↑ sau ‹)">‹</button>
+
+          <button class="stack-counter-pill" id="stackCounterPill" type="button" title="Apasă pentru a deschide selectorul și a sări la oricare card">
+            <span class="stack-counter-icon">🎴</span>
+            <span class="stack-counter-nums" id="stackCounterNums">01 / 44</span>
+            <span class="stack-counter-sep">•</span>
+            <span class="stack-counter-name" id="stackCounterName">Bantu Occidental & Central</span>
+            <span class="stack-counter-caret">▾</span>
+          </button>
+
+          <button class="stack-nav-arrow-btn" id="stackBtnNext" type="button" aria-label="Populația următoare" title="Populația următoare (↓ sau ›)">›</button>
+        </div>
+
+        <!-- Popoverul de Salt Rapid (Jump to Any Card) -->
+        <div class="stack-jump-popover" id="stackJumpPopover" style="display: none;">
+          <div class="stack-jump-header">
+            <div class="stack-jump-title">SARI LA ORICARE POPULAȚIE (1–44)</div>
+            <button class="stack-jump-close" id="stackJumpCloseBtn" type="button" aria-label="Închide">✕</button>
+          </div>
+          <div class="stack-jump-search">
+            <input type="text" id="stackJumpSearchInput" class="stack-jump-search-input" placeholder="Caută rapid în stivă (ex. Quechua, Maasai, Dinaric)..." autocomplete="off" spellcheck="false">
+          </div>
+          <div class="stack-jump-grid" id="stackJumpGrid">
+            <!-- Elementele de salt generate dinamic -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roata Mare de Proiecte (Project Wheel) -->
+  <section class="wheel-stage-section" id="wheelSection" style="display: none;">
     <div class="wheel-stage-inner">
       <!-- Stânga: Roata Circulară Trigonometrică -->
       <div class="wheel-column" id="wheelColumn">
@@ -2983,9 +3546,24 @@
     const themeSelector = document.getElementById('themeSelector');
     
     // View Switcher Elements
+    const btnViewStack = document.getElementById('btnViewStack');
     const btnViewWheel = document.getElementById('btnViewWheel');
     const btnViewGrid = document.getElementById('btnViewGrid');
+    const stackSection = document.getElementById('stackSection');
     const wheelSection = document.getElementById('wheelSection');
+
+    // Stacking Cards Elements
+    const stackFrame = document.getElementById('stackFrame');
+    const stackCardsViewport = document.getElementById('stackCardsViewport');
+    const stackBtnPrev = document.getElementById('stackBtnPrev');
+    const stackBtnNext = document.getElementById('stackBtnNext');
+    const stackCounterPill = document.getElementById('stackCounterPill');
+    const stackCounterNums = document.getElementById('stackCounterNums');
+    const stackCounterName = document.getElementById('stackCounterName');
+    const stackJumpPopover = document.getElementById('stackJumpPopover');
+    const stackJumpCloseBtn = document.getElementById('stackJumpCloseBtn');
+    const stackJumpSearchInput = document.getElementById('stackJumpSearchInput');
+    const stackJumpGrid = document.getElementById('stackJumpGrid');
 
     // Project Wheel Elements
     const wheelViewport = document.getElementById('wheelViewport');
@@ -3326,7 +3904,9 @@
       showcasePillMale.classList.toggle('active', gender === 'male');
       showcasePillFemale.classList.toggle('active', gender === 'female');
 
-      if (currentView === 'wheel') {
+      if (currentView === 'stack') {
+        initStackingCards();
+      } else if (currentView === 'wheel') {
         if (currentWheelList[currentWheelIndex]) {
           updateShowcase(currentWheelList[currentWheelIndex]);
         }
@@ -3463,38 +4043,450 @@
 
     // Navigare din taste
     document.addEventListener('keydown', (e) => {
-      if (currentView !== 'wheel') return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        targetWheelProgress = Math.round(targetWheelProgress) + 1;
-        startWheelAnimation();
-        e.preventDefault();
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        targetWheelProgress = Math.round(targetWheelProgress) - 1;
-        startWheelAnimation();
-        e.preventDefault();
+
+      if (currentView === 'stack') {
+        const maxIdx = Math.max(0, currentStackList.length - 1);
+        if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
+          targetStackProgress = Math.min(maxIdx, Math.round(targetStackProgress) + 1);
+          startStackAnimation();
+          e.preventDefault();
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+          targetStackProgress = Math.max(0, Math.round(targetStackProgress) - 1);
+          startStackAnimation();
+          e.preventDefault();
+        }
+      } else if (currentView === 'wheel') {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          targetWheelProgress = Math.round(targetWheelProgress) + 1;
+          startWheelAnimation();
+          e.preventDefault();
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          targetWheelProgress = Math.round(targetWheelProgress) - 1;
+          startWheelAnimation();
+          e.preventDefault();
+        }
       }
     });
 
     // =========================================================================
-    // VIEW SWITCHER (Roată 360° vs Galerie)
+    // STACKING CARDS (Stivă 3D de Cărți de Portret)
+    // =========================================================================
+    let currentStackList = [];
+    let stackProgress = 0;
+    let targetStackProgress = 0;
+    let stackAnimId = null;
+    let currentStackIndex = 0;
+    let isStackJumpOpen = false;
+
+    function initStackingCards() {
+      currentStackList = filterPopulations();
+      const maxIdx = Math.max(0, currentStackList.length - 1);
+      targetStackProgress = Math.max(0, Math.min(targetStackProgress, maxIdx));
+      stackProgress = targetStackProgress;
+      renderStackCardsDOM();
+      updateStackTransforms();
+      updateStackCounter();
+      renderStackJumpGrid();
+    }
+
+    function renderStackCardsDOM() {
+      stackCardsViewport.innerHTML = '';
+      if (currentStackList.length === 0) {
+        stackCardsViewport.innerHTML = `
+          <div style="padding: 100px 20px; text-align: center; color: var(--h-text-muted); font-family: 'Space Mono', monospace;">
+            Nicio populație nu corespunde filtrelor selectate.
+          </div>
+        `;
+        return;
+      }
+
+      const isDual = (currentGender === 'all');
+
+      currentStackList.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = 'stack-card';
+        card.dataset.index = index;
+
+        let photoStageHtml = '';
+        if (isDual) {
+          const maleSrc = resolvePhoto(item, 'male');
+          const femaleSrc = resolvePhoto(item, 'female');
+          photoStageHtml = `
+            <div class="stack-photo-stage mode-dual">
+              <div class="stack-subframe" data-gender="male" title="Portret Masculin • Consultă fișa antropologică">
+                <div class="stack-photo-wrap">
+                  <img src="${maleSrc}" alt="${item.name_ro} — Portret Masculin" loading="lazy">
+                  <div class="showcase-loupe"></div>
+                </div>
+                <div class="stack-subframe-caption">
+                  <span class="stack-subframe-gender">♂ BĂRBAT</span>
+                  <span class="stack-subframe-status">${item.has_male ? 'DOCUM. FOTO' : 'ÎN CURS'}</span>
+                </div>
+              </div>
+              <div class="stack-subframe" data-gender="female" title="Portret Feminin • Consultă fișa antropologică">
+                <div class="stack-photo-wrap">
+                  <img src="${femaleSrc}" alt="${item.name_ro} — Portret Feminin" loading="lazy">
+                  <div class="showcase-loupe"></div>
+                </div>
+                <div class="stack-subframe-caption">
+                  <span class="stack-subframe-gender">♀ FEMEIE</span>
+                  <span class="stack-subframe-status">${item.has_female ? 'DOCUM. FOTO' : 'ÎN CURS'}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const activeG = currentGender === 'female' ? 'female' : 'male';
+          const src = resolvePhoto(item, activeG);
+          const gLabel = activeG === 'female' ? '♀ PORTRET FEMININ' : '♂ PORTRET MASCULIN';
+          const isReal = activeG === 'female' ? item.has_female : item.has_male;
+          photoStageHtml = `
+            <div class="stack-photo-stage mode-single">
+              <div class="stack-subframe" data-gender="${activeG}" style="flex: 1;" title="${gLabel} • Consultă fișa antropologică">
+                <div class="stack-photo-wrap">
+                  <img src="${src}" alt="${item.name_ro} — ${gLabel}" loading="lazy">
+                  <div class="showcase-loupe"></div>
+                </div>
+                <div class="stack-subframe-caption">
+                  <span class="stack-subframe-gender">${gLabel}</span>
+                  <span class="stack-subframe-status">${isReal ? 'DOCUM. FOTO DISPONIBILĂ' : 'ÎN CURS DE REVELARE'}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const metaColHtml = `
+          <div class="stack-meta-col">
+            <div class="stack-meta-header">
+              <div class="stack-meta-topline">
+                <span class="stack-card-code">${item.code}</span>
+                <span class="stack-card-region">${item.region_name}</span>
+              </div>
+              <h2 class="stack-card-title">${item.name_ro}</h2>
+              <div class="stack-card-intl">${item.name_intl}</div>
+              <div class="stack-card-biotope">📍 ${item.biotope}</div>
+            </div>
+
+            <div class="stack-specs-grid">
+              <div class="stack-spec-box">
+                <span class="stack-spec-label">Indice Cefalic</span>
+                <span class="stack-spec-val">${item.cephalic}</span>
+              </div>
+              <div class="stack-spec-box">
+                <span class="stack-spec-label">Pigment Piele</span>
+                <span class="stack-spec-val">${item.pigment}</span>
+              </div>
+            </div>
+
+            <p class="stack-card-features">${item.features}</p>
+
+            <div class="stack-card-genetics">
+              <span class="stack-spec-label" style="margin-bottom: 2px;">Adaptare Biologică Distinctivă</span>
+              ${item.genetics}
+            </div>
+
+            <button class="stack-card-action-btn" type="button">
+              <span>Consultă Studiul Antropologic</span>
+              <span>→</span>
+            </button>
+          </div>
+        `;
+
+        card.innerHTML = photoStageHtml + metaColHtml;
+
+        card.querySelectorAll('.stack-subframe').forEach(subframe => {
+          const g = subframe.dataset.gender;
+          const wrap = subframe.querySelector('.stack-photo-wrap');
+          const loupe = subframe.querySelector('.showcase-loupe');
+          const img = subframe.querySelector('img');
+
+          if (wrap && loupe && img) {
+            setupSubframeLoupe(wrap, loupe, () => true);
+          }
+
+          subframe.addEventListener('click', (e) => {
+            if (e.target.closest('.showcase-loupe')) return;
+            openModal(item, g);
+          });
+        });
+
+        const actionBtn = card.querySelector('.stack-card-action-btn');
+        if (actionBtn) {
+          actionBtn.addEventListener('click', () => {
+            const preferredG = currentGender === 'female' ? 'female' : 'male';
+            openModal(item, preferredG);
+          });
+        }
+
+        stackCardsViewport.appendChild(card);
+      });
+    }
+
+    function updateStackTransforms() {
+      const cards = stackCardsViewport.querySelectorAll('.stack-card');
+      const N = currentStackList.length;
+      if (N === 0) return;
+
+      const p = stackProgress;
+      const currentActive = Math.round(p);
+
+      cards.forEach((cardEl, i) => {
+        const offset = i - p;
+        const absOffset = Math.abs(offset);
+
+        if (offset > 1.1) {
+          cardEl.style.transform = 'translate3d(0, 105%, 0)';
+          cardEl.style.opacity = '0';
+          cardEl.style.visibility = 'hidden';
+          cardEl.style.pointerEvents = 'none';
+          cardEl.style.zIndex = '1';
+          cardEl.classList.remove('active-card');
+        } else if (offset > 0) {
+          const yPercent = offset * 100;
+          cardEl.style.transform = `translate3d(0, ${yPercent}%, 0) scale(1) rotate(0deg)`;
+          cardEl.style.opacity = '1';
+          cardEl.style.visibility = 'visible';
+          cardEl.style.zIndex = `${100 + i}`;
+          cardEl.style.pointerEvents = offset < 0.25 ? 'auto' : 'none';
+          cardEl.classList.toggle('active-card', i === currentActive);
+        } else {
+          const u = Math.min(3.5, absOffset);
+          const scale = Math.max(0.72, 1 - 0.09 * u);
+          const tiltDeg = (i % 2 === 0 ? -1 : 1) * (2.6 * Math.min(1.5, u));
+          const ySink = -32 * Math.min(2.5, u);
+          const zSink = -70 * Math.min(2.5, u);
+          const opacity = Math.max(0, 1 - 0.42 * u);
+
+          cardEl.style.transform = `translate3d(0, ${ySink}px, ${zSink}px) scale(${scale}) rotate(${tiltDeg}deg)`;
+          cardEl.style.opacity = `${opacity}`;
+          cardEl.style.visibility = opacity > 0.01 ? 'visible' : 'hidden';
+          cardEl.style.zIndex = `${50 - Math.round(u * 10)}`;
+          cardEl.style.pointerEvents = absOffset < 0.2 ? 'auto' : 'none';
+          cardEl.classList.toggle('active-card', i === currentActive);
+        }
+      });
+
+      updateStackCounter();
+    }
+
+    function updateStackCounter() {
+      const N = currentStackList.length;
+      if (N === 0) {
+        stackCounterNums.textContent = '00 / 00';
+        stackCounterName.textContent = 'Nicio Populație';
+        return;
+      }
+      const activeIdx = Math.max(0, Math.min(N - 1, Math.round(stackProgress)));
+      currentStackIndex = activeIdx;
+      const item = currentStackList[activeIdx];
+      stackCounterNums.textContent = `${pad2(activeIdx + 1)} / ${pad2(N)}`;
+      stackCounterName.textContent = item ? item.name_ro : '';
+
+      const jumpItems = stackJumpGrid.querySelectorAll('.stack-jump-item');
+      jumpItems.forEach((el, idx) => {
+        el.classList.toggle('active', idx === activeIdx);
+      });
+    }
+
+    function startStackAnimation() {
+      if (stackAnimId) return;
+      function loop() {
+        const diff = targetStackProgress - stackProgress;
+        if (Math.abs(diff) > 0.001) {
+          stackProgress += diff * 0.14;
+          updateStackTransforms();
+          stackAnimId = requestAnimationFrame(loop);
+        } else {
+          stackProgress = targetStackProgress;
+          updateStackTransforms();
+          stackAnimId = null;
+        }
+      }
+      stackAnimId = requestAnimationFrame(loop);
+    }
+
+    function jumpToStackCard(index) {
+      const maxIdx = Math.max(0, currentStackList.length - 1);
+      targetStackProgress = Math.max(0, Math.min(maxIdx, index));
+      startStackAnimation();
+      closeStackJumpPopover();
+    }
+
+    function renderStackJumpGrid(filterText = '') {
+      stackJumpGrid.innerHTML = '';
+      const term = (filterText || '').toLowerCase().trim();
+
+      currentStackList.forEach((item, index) => {
+        if (term && !item.name_ro.toLowerCase().includes(term) && !item.code.toLowerCase().includes(term) && !item.biotope.toLowerCase().includes(term)) {
+          return;
+        }
+        const el = document.createElement('div');
+        el.className = 'stack-jump-item' + (index === currentStackIndex ? ' active' : '');
+        el.innerHTML = `
+          <span class="stack-jump-item-num">${pad2(index + 1)}</span>
+          <div class="stack-jump-item-text">
+            <div class="stack-jump-item-name">${item.name_ro}</div>
+            <div class="stack-jump-item-code">${item.code} • ${item.region_name}</div>
+          </div>
+        `;
+        el.addEventListener('click', () => jumpToStackCard(index));
+        stackJumpGrid.appendChild(el);
+      });
+    }
+
+    function toggleStackJumpPopover() {
+      if (isStackJumpOpen) {
+        closeStackJumpPopover();
+      } else {
+        openStackJumpPopover();
+      }
+    }
+
+    function openStackJumpPopover() {
+      isStackJumpOpen = true;
+      stackJumpPopover.style.display = 'flex';
+      stackCounterPill.querySelector('.stack-counter-caret').style.transform = 'rotate(180deg)';
+      renderStackJumpGrid(stackJumpSearchInput.value);
+      setTimeout(() => stackJumpSearchInput.focus(), 50);
+    }
+
+    function closeStackJumpPopover() {
+      isStackJumpOpen = false;
+      stackJumpPopover.style.display = 'none';
+      stackCounterPill.querySelector('.stack-counter-caret').style.transform = 'rotate(0deg)';
+    }
+
+    // Scroll & Gesturi Cadrul Fix (Holds the screen while you scroll)
+    let stackWheelCooldown = 0;
+    stackFrame.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const now = Date.now();
+      const step = Math.sign(e.deltaY);
+      if (step !== 0 && (now - stackWheelCooldown > 65 || Math.abs(e.deltaY) > 20)) {
+        stackWheelCooldown = now;
+        const maxIdx = Math.max(0, currentStackList.length - 1);
+        if (step > 0) {
+          targetStackProgress = Math.min(maxIdx, Math.round(targetStackProgress) + 1);
+        } else {
+          targetStackProgress = Math.max(0, Math.round(targetStackProgress) - 1);
+        }
+        startStackAnimation();
+      }
+    }, { passive: false });
+
+    // Touch Support mobil
+    let stackTouchStartY = 0;
+    stackFrame.addEventListener('touchstart', (e) => {
+      stackTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    stackFrame.addEventListener('touchmove', (e) => {
+      if (e.touches.length !== 1) return;
+      const dy = stackTouchStartY - e.touches[0].clientY;
+      if (Math.abs(dy) > 35) {
+        const maxIdx = Math.max(0, currentStackList.length - 1);
+        if (dy > 0) {
+          targetStackProgress = Math.min(maxIdx, Math.round(targetStackProgress) + 1);
+        } else {
+          targetStackProgress = Math.max(0, Math.round(targetStackProgress) - 1);
+        }
+        stackTouchStartY = e.touches[0].clientY;
+        startStackAnimation();
+      }
+    }, { passive: true });
+
+    // Drag cu mouse-ul
+    let isStackMouseDragging = false;
+    let stackDragStartY = 0;
+    stackFrame.addEventListener('mousedown', (e) => {
+      if (e.target.closest('#stackJumpPopover') || e.target.closest('.stack-bottom-bar') || e.target.closest('.stack-card-action-btn') || e.target.closest('.stack-subframe')) return;
+      isStackMouseDragging = true;
+      stackDragStartY = e.clientY;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isStackMouseDragging) return;
+      const dy = stackDragStartY - e.clientY;
+      if (Math.abs(dy) > 40) {
+        const maxIdx = Math.max(0, currentStackList.length - 1);
+        if (dy > 0) {
+          targetStackProgress = Math.min(maxIdx, Math.round(targetStackProgress) + 1);
+        } else {
+          targetStackProgress = Math.max(0, Math.round(targetStackProgress) - 1);
+        }
+        stackDragStartY = e.clientY;
+        startStackAnimation();
+      }
+    });
+    window.addEventListener('mouseup', () => { isStackMouseDragging = false; });
+
+    // Controale bară inferioară
+    stackBtnPrev.addEventListener('click', () => {
+      targetStackProgress = Math.max(0, Math.round(targetStackProgress) - 1);
+      startStackAnimation();
+    });
+
+    stackBtnNext.addEventListener('click', () => {
+      const maxIdx = Math.max(0, currentStackList.length - 1);
+      targetStackProgress = Math.min(maxIdx, Math.round(targetStackProgress) + 1);
+      startStackAnimation();
+    });
+
+    stackCounterPill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleStackJumpPopover();
+    });
+
+    stackJumpCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeStackJumpPopover();
+    });
+
+    stackJumpSearchInput.addEventListener('input', (e) => {
+      renderStackJumpGrid(e.target.value);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isStackJumpOpen && !e.target.closest('#stackJumpPopover') && !e.target.closest('#stackCounterPill')) {
+        closeStackJumpPopover();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isStackJumpOpen) {
+        closeStackJumpPopover();
+      }
+    });
+
+    // =========================================================================
+    // VIEW SWITCHER (Stivă 3D vs Roată 360° vs Galerie)
     // =========================================================================
     function setViewMode(mode) {
       currentView = mode;
+      btnViewStack.classList.toggle('active', mode === 'stack');
       btnViewWheel.classList.toggle('active', mode === 'wheel');
       btnViewGrid.classList.toggle('active', mode === 'grid');
 
-      if (mode === 'wheel') {
+      if (mode === 'stack') {
+        stackSection.style.display = 'block';
+        wheelSection.style.display = 'none';
+        galleryContainer.style.display = 'none';
+        initStackingCards();
+      } else if (mode === 'wheel') {
+        stackSection.style.display = 'none';
         wheelSection.style.display = 'block';
         galleryContainer.style.display = 'none';
         buildProjectWheel();
       } else {
+        stackSection.style.display = 'none';
         wheelSection.style.display = 'none';
         galleryContainer.style.display = 'block';
         renderGallery();
       }
     }
 
+    btnViewStack.addEventListener('click', () => setViewMode('stack'));
     btnViewWheel.addEventListener('click', () => setViewMode('wheel'));
     btnViewGrid.addEventListener('click', () => setViewMode('grid'));
 
@@ -3722,7 +4714,8 @@
     // Filtru căutare
     searchInput.addEventListener('input', (e) => {
       currentSearch = e.target.value;
-      if (currentView === 'wheel') buildProjectWheel();
+      if (currentView === 'stack') initStackingCards();
+      else if (currentView === 'wheel') buildProjectWheel();
       else renderGallery();
     });
 
@@ -3739,7 +4732,8 @@
         regionStepper.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         currentRegion = tab.dataset.region;
-        if (currentView === 'wheel') buildProjectWheel();
+        if (currentView === 'stack') initStackingCards();
+        else if (currentView === 'wheel') buildProjectWheel();
         else renderGallery();
       });
     });
@@ -3754,7 +4748,7 @@
       } catch(err){}
     });
 
-    // Randare inițială: Deschide direct în modul Project Wheel!
+    // Randare inițială: Deschide direct în modul Stivă 3D (Stacking Cards)!
     
     // Navigare Panglică Orizontală de Biomuri (Butoane ‹ › + Scroll Wheel Orizontal)
     const ribbonScrollLeft = document.getElementById('ribbonScrollLeft');
@@ -3774,7 +4768,7 @@
       }, { passive: false });
     }
 
-    setViewMode('wheel');
+    setViewMode('stack');
 
     // Suport Buton Ștergere Căutare & Comandă Rapidă /
     const searchClearBtn = document.getElementById('searchClearBtn');
@@ -3787,7 +4781,8 @@
         currentSearch = '';
         searchClearBtn.style.display = 'none';
         searchInput.focus();
-        if (currentView === 'wheel') buildProjectWheel();
+        if (currentView === 'stack') initStackingCards();
+        else if (currentView === 'wheel') buildProjectWheel();
         else renderGallery();
       });
     }
