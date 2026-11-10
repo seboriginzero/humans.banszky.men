@@ -1287,6 +1287,241 @@
       border-color: var(--h-border-accent);
     }
 
+
+    /* =========================================================================
+       PREMIUM CURATORIAL CONSOLE (DOCK UNIFICAT DE COMANDĂ)
+       ========================================================================= */
+    .filter-bar-wrap {
+      max-width: 1540px;
+      margin: 0 auto 28px;
+      padding: 0 24px;
+    }
+
+    .curatorial-console {
+      background: rgba(14, 16, 23, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--h-border-frame);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .curatorial-console:focus-within {
+      border-color: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.15);
+    }
+
+    /* Rândul 1: Căutare + Segmented Gender Switcher */
+    .console-main-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Căsuța de căutare elegantă */
+    .console-search-box {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--h-bg-surface);
+      border: 1px solid var(--h-border-frame);
+      border-radius: 4px;
+      padding: 0 14px;
+      height: 44px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .console-search-box:focus-within {
+      border-color: var(--h-border-accent);
+      background: var(--h-bg-elevated);
+    }
+
+    .search-lens-icon {
+      font-size: 0.9rem;
+      margin-right: 10px;
+      opacity: 0.65;
+      user-select: none;
+    }
+
+    .console-search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--h-text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+      width: 100%;
+    }
+    .console-search-input::placeholder {
+      color: var(--h-text-muted);
+      font-size: 0.82rem;
+    }
+
+    .search-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--h-text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      display: none;
+      transition: color 0.15s ease;
+    }
+    .search-clear-btn:hover {
+      color: var(--h-text-primary);
+    }
+
+    .search-kbd-hint {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--h-text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--h-border-frame);
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 8px;
+      user-select: none;
+    }
+
+    /* Segmented Control pentru Gen (Luxury Pill Switcher) */
+    .gender-segmented-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--h-passepartout);
+      border: 1px solid var(--h-border-frame);
+      border-radius: 5px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .segmented-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--h-text-secondary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      padding: 7px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .segmented-tab:hover {
+      color: var(--h-text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .segmented-tab.active {
+      background: var(--h-bg-surface);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      font-weight: 700;
+    }
+
+    .tab-icon {
+      font-size: 0.85rem;
+    }
+    .tab-text {
+      letter-spacing: 0.03em;
+    }
+    .tab-badge {
+      font-size: 0.65rem;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 6px;
+      border-radius: 10px;
+      color: var(--h-text-muted);
+    }
+    .segmented-tab.active .tab-badge {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--h-text-accent);
+    }
+
+    /* Rândul 2: Panglica Orizontală a Biomurilor (Biogeographic Ribbon) */
+    .console-biome-ribbon-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+    }
+
+    .biome-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .biome-ribbon::-webkit-scrollbar {
+      display: none;
+    }
+
+    .biome-chip {
+      background: transparent;
+      border: 1px solid var(--h-border-frame);
+      color: var(--h-text-secondary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      padding: 6px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .biome-chip:hover {
+      color: var(--h-text-primary);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: var(--h-bg-elevated);
+    }
+    .biome-chip.active {
+      background: var(--h-bg-surface);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.12);
+    }
+
+    .chip-name {
+      line-height: 1;
+    }
+    .chip-count {
+      font-size: 0.64rem;
+      opacity: 0.65;
+    }
+    .biome-chip.active .chip-count {
+      opacity: 1;
+      color: var(--h-text-accent);
+    }
+
+    .ribbon-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--h-border-frame);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+
 </style>
 </head>
 <body>
@@ -1326,37 +1561,83 @@
   </section>
 
   <!-- Modul Filtrare & Căutare -->
+    <!-- Modul Curatorial de Comandă (Premium Unified Console) -->
   <section class="filter-bar-wrap">
-    <div class="search-input-wrap">
-      <input type="text" id="searchInput" class="search-input" placeholder="Caută după denumire, regiune, adaptare genetică (ex: Quechua, Dinaric, EPAS1, Maasai, Ainu)...">
-    </div>
-        <!-- Toolbar Filtrare Gen -->
-    <div class="gender-filter-bar" id="genderFilterBar">
-      <button class="gender-tab active" data-gender="all">
-        <span class="gender-icon">👥</span>
-        <span>Dual / Toate Liniile (44 Populații)</span>
-        <span class="gender-badge" id="countAll">66 Portrete Active</span>
-      </button>
-      <button class="gender-tab" data-gender="male">
-        <span class="gender-icon">♂</span>
-        <span>Bărbați (35 Active / 9 În Rezervare)</span>
-      </button>
-      <button class="gender-tab" data-gender="female">
-        <span class="gender-icon">♀</span>
-        <span>Femei (31 Active / 13 În Rezervare)</span>
-      </button>
-    </div>
-    <div class="region-stepper" id="regionStepper">
-      <button class="region-tab active" data-region="all">Toate Liniile (44)</button>
-      <button class="region-tab" data-region="AF">Africa Subsahariană (7)</button>
-      <button class="region-tab" data-region="EU">Europa & Caucaz (8)</button>
-      <button class="region-tab" data-region="ME">Orientul Mijlociu & Nordul Africii (4)</button>
-      <button class="region-tab" data-region="SA">Asia de Sud & Subcontinent (4)</button>
-      <button class="region-tab" data-region="EA">Asia de Est (4)</button>
-      <button class="region-tab" data-region="CA">Asia Centrală & Stepă (3)</button>
-      <button class="region-tab" data-region="SE">Asia de Sud-Est (4)</button>
-      <button class="region-tab" data-region="OC">Oceania & Australia (5)</button>
-      <button class="region-tab" data-region="AM">Americile Indigene (5)</button>
+    <div class="curatorial-console">
+      <!-- Rândul 1: Căutare + Segmented Gender Switcher -->
+      <div class="console-main-row">
+        <div class="console-search-box">
+          <span class="search-lens-icon">🔍</span>
+          <input type="text" id="searchInput" class="console-search-input search-input" placeholder="Caută populație, regiune, genotip (ex: Quechua, Dinaric, EPAS1, Maasai, Ainu)..." autocomplete="off" spellcheck="false">
+          <button class="search-clear-btn" id="searchClearBtn" aria-label="Șterge căutarea">✕</button>
+          <span class="search-kbd-hint">/</span>
+        </div>
+
+        <div class="gender-segmented-control gender-filter-bar" id="genderFilterBar">
+          <button class="segmented-tab gender-tab active" data-gender="all">
+            <span class="tab-icon">👥</span>
+            <span class="tab-text">Dual</span>
+            <span class="tab-badge" id="countAll">66</span>
+          </button>
+          <button class="segmented-tab gender-tab" data-gender="male">
+            <span class="tab-icon">♂</span>
+            <span class="tab-text">Bărbați</span>
+            <span class="tab-badge" id="countMale">35</span>
+          </button>
+          <button class="segmented-tab gender-tab" data-gender="female">
+            <span class="tab-icon">♀</span>
+            <span class="tab-text">Femei</span>
+            <span class="tab-badge" id="countFemale">31</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rândul 2: Panglica Orizontală a Biomurilor Biogeografice -->
+      <div class="console-biome-ribbon-wrap">
+        <div class="biome-ribbon region-stepper" id="regionStepper">
+          <button class="biome-chip region-tab active" data-region="all">
+            <span class="chip-name">Toate Liniile</span>
+            <span class="chip-count">44</span>
+          </button>
+          <span class="ribbon-divider"></span>
+          <button class="biome-chip region-tab" data-region="AF">
+            <span class="chip-name">Africa Subsahariană</span>
+            <span class="chip-count">7</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="EU">
+            <span class="chip-name">Europa & Caucaz</span>
+            <span class="chip-count">8</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="ME">
+            <span class="chip-name">Orient & Nord Africa</span>
+            <span class="chip-count">4</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="SA">
+            <span class="chip-name">Asia de Sud</span>
+            <span class="chip-count">4</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="EA">
+            <span class="chip-name">Asia de Est</span>
+            <span class="chip-count">4</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="CA">
+            <span class="chip-name">Stepă & Asia Centrală</span>
+            <span class="chip-count">3</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="SE">
+            <span class="chip-name">Asia de Sud-Est</span>
+            <span class="chip-count">4</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="OC">
+            <span class="chip-name">Oceania & Australia</span>
+            <span class="chip-count">5</span>
+          </button>
+          <button class="biome-chip region-tab" data-region="AM">
+            <span class="chip-name">Americile Indigene</span>
+            <span class="chip-count">5</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2844,6 +3125,31 @@
         card.querySelector('.btn-view-on-wheel').addEventListener('click', (e) => {
           e.stopPropagation();
           setViewMode('wheel');
+
+    // Suport Buton Ștergere Căutare & Comandă Rapidă /
+    const searchClearBtn = document.getElementById('searchClearBtn');
+    if (searchClearBtn) {
+      searchInput.addEventListener('input', () => {
+        searchClearBtn.style.display = searchInput.value ? 'inline-block' : 'none';
+      });
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        currentSearch = '';
+        searchClearBtn.style.display = 'none';
+        searchInput.focus();
+        if (currentView === 'wheel') buildProjectWheel();
+        else renderGallery();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+
           const idx = currentWheelList.findIndex(x => x.id === item.id);
           if (idx !== -1) {
             targetWheelProgress = idx;
@@ -3012,6 +3318,31 @@
 
     // Randare inițială: Deschide direct în modul Project Wheel!
     setViewMode('wheel');
+
+    // Suport Buton Ștergere Căutare & Comandă Rapidă /
+    const searchClearBtn = document.getElementById('searchClearBtn');
+    if (searchClearBtn) {
+      searchInput.addEventListener('input', () => {
+        searchClearBtn.style.display = searchInput.value ? 'inline-block' : 'none';
+      });
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        currentSearch = '';
+        searchClearBtn.style.display = 'none';
+        searchInput.focus();
+        if (currentView === 'wheel') buildProjectWheel();
+        else renderGallery();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+
   </script>
 </body>
 </html>
