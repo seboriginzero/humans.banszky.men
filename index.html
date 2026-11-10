@@ -626,7 +626,178 @@
       color: var(--h-text-accent);
       font-weight: 700;
     }
-  </style>
+  
+    /* Toolbar Filtrare Gen */
+    .gender-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .gender-tab {
+      background: var(--h-bg-surface);
+      color: var(--h-text-secondary);
+      border: 1px solid var(--h-border-frame);
+      padding: 9px 18px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gender-tab:hover,
+    .gender-tab.active {
+      background: var(--h-bg-elevated);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+    .gender-badge {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      border-radius: 2px;
+    }
+
+    /* Switcher Gen pe Card 9:16 */
+    .card-gender-pills {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 4px;
+      background: rgba(10, 12, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--h-border-frame);
+      padding: 3px;
+      z-index: 10;
+    }
+    .pill-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--h-text-muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .pill-btn:hover:not(.disabled) {
+      color: var(--h-text-primary);
+      background: var(--h-bg-elevated);
+    }
+    .pill-btn.active {
+      background: var(--h-bg-surface);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+    .pill-btn.disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Modal Stage & Switcher */
+    .modal-stage {
+      background: #050608;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-stage-header {
+      padding: 12px 16px;
+      background: var(--h-bg-surface);
+      border-bottom: 1px solid var(--h-border-frame);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .modal-gender-switcher {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--h-passepartout);
+      padding: 3px;
+      border: 1px solid var(--h-border-frame);
+    }
+
+    .modal-gender-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--h-text-secondary);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-gender-btn:hover:not(.disabled) {
+      color: var(--h-text-primary);
+    }
+    .modal-gender-btn.active {
+      background: var(--h-bg-surface);
+      color: var(--h-text-accent);
+      border-color: var(--h-border-accent);
+    }
+    .modal-gender-btn.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .modal-lens-hint {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--h-text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .modal-img-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #06070a;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .modal-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Lupa 2.5x Loupe Zoom */
+    .modal-loupe {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 2px solid var(--h-border-accent);
+      box-shadow: 0 0 0 4px rgba(0,0,0,0.5), 0 16px 36px rgba(0,0,0,0.8);
+      pointer-events: none;
+      display: none;
+      background-repeat: no-repeat;
+      z-index: 20;
+    }
+
+</style>
 </head>
 <body>
 
@@ -664,6 +835,24 @@
     <div class="search-input-wrap">
       <input type="text" id="searchInput" class="search-input" placeholder="Caută după denumire, regiune, adaptare genetică (ex: Quechua, Dinaric, EPAS1, Maasai, Ainu)...">
     </div>
+        <!-- Toolbar Filtrare Gen -->
+    <div class="gender-filter-bar" id="genderFilterBar">
+      <button class="gender-tab active" data-gender="all">
+        <span class="gender-icon">👥</span>
+        <span>Dual / Toate Liniile</span>
+        <span class="gender-badge" id="countAll">66 Portrete Active</span>
+      </button>
+      <button class="gender-tab" data-gender="male">
+        <span class="gender-icon">♂</span>
+        <span>Bărbați</span>
+        <span class="gender-badge" id="countMale">35 Generați</span>
+      </button>
+      <button class="gender-tab" data-gender="female">
+        <span class="gender-icon">♀</span>
+        <span>Femei</span>
+        <span class="gender-badge" id="countFemale">31 Generate</span>
+      </button>
+    </div>
     <div class="region-stepper" id="regionStepper">
       <button class="region-tab active" data-region="all">Toate Liniile (44)</button>
       <button class="region-tab" data-region="AF">Africa Subsahariană (7)</button>
@@ -690,7 +879,17 @@
     <div class="modal-chamber">
       <button class="modal-close-btn" id="modalCloseBtn" aria-label="Închide dosarul">✕</button>
       <div class="modal-stage">
-        <img id="modalImg" src="" alt="Portret Uman">
+        <div class="modal-stage-header">
+          <div class="modal-gender-switcher">
+            <button class="modal-gender-btn active" id="modalBtnMale" data-gender="male">♂ Portret Masculin</button>
+            <button class="modal-gender-btn" id="modalBtnFemale" data-gender="female">♀ Portret Feminin</button>
+          </div>
+          <div class="modal-lens-hint" id="modalLensHint">🔍 Lupă 2.5x pe imagine</div>
+        </div>
+        <div class="modal-img-container" id="modalImgContainer">
+          <img id="modalImg" src="" alt="Portret Uman">
+          <div class="modal-loupe" id="modalLoupe"></div>
+        </div>
       </div>
       <div class="modal-details">
         <span class="modal-code-badge" id="modalCode">AF-01</span>
@@ -746,7 +945,10 @@
         features: "Mandibulă puternică, structură osoasă robustă, nas lat cu narine cărnoase, buze pline, păr 4C dens.",
         genetics: "Protecție maximală împotriva radiației ultraviolete prin concentrație superioară de eumelanină.",
         history: "Leagănul marilor migrații agricole Bantu care au reconfigurat continentul african pe parcursul a 3.000 de ani. Oameni ai pământului fertil și ai forjei milenare a fierului.",
-        photo: "poze_reale/AF-01_bantu_west.jpg"
+        photo_male: "poze_reale/AF-01_male.jpg",
+        photo_female: "poze_reale/AF-01_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 2,
@@ -761,7 +963,10 @@
         features: "Statură înaltă atletică, pomeți reliefați, ochi mari migdalați, alură marțială nobilă.",
         genetics: "Eficiență metabolică pe distanțe lungi și rezistență musculară la efort susținut.",
         history: "Constructorii marilor regate din sudul continentului (Monomotapa, Regatul Zulu). Oameni cu o tradiție orală și filosofică excepțională centrată pe principiul Ubuntu.",
-        photo: "poze_reale/AF-02_bantu_south.jpg"
+        photo_male: "poze_reale/AF-02_male.jpg",
+        photo_female: "poze_reale/AF-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 3,
@@ -776,7 +981,10 @@
         features: "Statură extrem de înaltă (1.85m–2.05m), siluetă longilină, membre alungite, trăsături faciale înguste.",
         genetics: "Regula lui Allen la extrem: raport arie corporală/masă maximizat pentru dispersia instantanee a căldurii în savana aridă.",
         history: "Păstorii războinici legendari ai văii Nilului. În pofida căldurii nemiloase, au dezvoltat una dintre cele mai rezistente și elegante constituții fizice ale speciei umane.",
-        photo: "poze_reale/AF-03_nilotic.jpg"
+        photo_male: "poze_reale/AF-03_male.jpg",
+        photo_female: "poze_reale/AF-03_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 4,
@@ -791,7 +999,10 @@
         features: "Pomeți extrem de proeminenți, ochi înguști cu pliu pseudo-epicantic, păr spiralat în smocuri distincte, bărbie mică.",
         genetics: "Cea mai veche divergență genetică a umanității (Haplogrup L0); adaptare fiziologică la deshidratare și nopți glaciare de deșert.",
         history: "Păstrătorii memoriei primordiale a speciei noastre de peste 100.000 de ani. Vorbesc limbi cu pocnituri (clicuri) și dețin o cunoaștere botanică și zoologică fără egal.",
-        photo: "poze_reale/AF-04_khoisan.jpg"
+        photo_male: "poze_reale/AF-04_male.jpg",
+        photo_female: "poze_reale/AF-04_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 5,
@@ -806,7 +1017,10 @@
         features: "Statură mică adaptativă (1.40m–1.52m), trunchi robust, ochi mari expresivi, nas scurt și lat.",
         genetics: "Nanism ecologic adaptativ: deplasare rapidă prin pădurea densă, consum caloric redus, pubertate timpurie.",
         history: "Cei mai vechi locuitori ai codrilor tropicali africani. Trăiesc în armonie simbiotică sacră cu pădurea, pe care o consideră mamă și protector divin.",
-        photo: "poze_reale/AF-05_pygmy.jpg"
+        photo_male: "poze_reale/AF-05_male.jpg",
+        photo_female: "poze_reale/AF-05_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 6,
@@ -821,7 +1035,10 @@
         features: "Față ovală alungită, nas îngust drept sau ușor acvilin, buze fine, păr ondulat lejer, ochi mari migdalați.",
         genetics: "Convergență afro-asiatică antică; adaptare respiratorie la hipoxia moderată a podișului înalt (2.500m).",
         history: "Popor cu o istorie scrisă de mii de ani, leagăn al regatului Aksum și al unora dintre cele mai vechi tradiții creștine și islamice din lume.",
-        photo: "poze_reale/AF-06_ethiopoid.jpg"
+        photo_male: "poze_reale/AF-06_male.jpg",
+        photo_female: "poze_reale/AF-06_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 7,
@@ -836,7 +1053,10 @@
         features: "Statură înaltă zveltă, profil aristocrat, pomeți sculptați, trăsături fine.",
         genetics: "Toleranță fiziologică excepțională la stresul termic uscat al marginii Saharei.",
         history: "Păstorii nomazi și fondatorii imperiilor Ghana, Mali și Songhai. Maeștri ai navigației prin savana semi-aridă.",
-        photo: "poze_reale/AF-07_sahelian.jpg"
+        photo_male: "poze_reale/AF-07_male.jpg",
+        photo_female: "poze_reale/AF-07_female.jpg",
+        has_male: true,
+        has_female: true
       },
 
       // II. EUROPA & CAUCAZ
@@ -853,7 +1073,10 @@
         features: "Nas îngust și drept, bărbie fermă, statură înaltă, păr blond deschis sau roșcat, ochi albaștri sau gri.",
         genetics: "Sinteză maximală de Vitamina D sub unghiuri solare joase (mutații SLC24A5 și SLC45A2).",
         history: "Navigatorii curajoși ai Mărilor Nordului și creatorii unor societăți profund conectate cu forțele naturii boreale.",
-        photo: "poze_reale/EU-01_nordic.jpg"
+        photo_male: "poze_reale/EU-01_male.jpg",
+        photo_female: "poze_reale/EU-01_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 9,
@@ -868,7 +1091,10 @@
         features: "Maxilare bine definite, pomeți reliefați, ochi gri-deschis, verzi sau albaștri, păr șaten-cenușiu sau blond platinat.",
         genetics: "Rezistență crescută la oscilații climatice continentale extreme (-30°C la +35°C).",
         history: "Păstrătorii pădurilor de mesteceni și ai câmpiilor nesfârșite. Popor cu un lirism adânc și o tenacitate istorică de fier.",
-        photo: "poze_reale/EU-02_balto_slavic.jpg"
+        photo_male: "poze_reale/EU-02_male.jpg",
+        photo_female: "poze_reale/EU-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 10,
@@ -883,7 +1109,10 @@
         features: "Statură foarte înaltă, nas acvilin coroiat pronunțat („profil vulturin”), umeri masivi, păr brunet/castaniu bogat, privire solemnă.",
         genetics: "Morfologie montană robustă, capacitate toracică mărită pentru altitudini medii și relief stâncos.",
         history: "Muntenii Carpaților și Balcanilor, oameni ai transhumanței milenare, dârji, cumpătați și adânc înrădăcinați în pământul strămoșesc.",
-        photo: "poze_reale/EU-03_dinaric.jpg"
+        photo_male: "poze_reale/EU-03_male.jpg",
+        photo_female: "poze_reale/EU-03_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 11,
@@ -898,7 +1127,10 @@
         features: "Statură medie robustă îndesată, trăsături rotunjite armonioase, păr castaniu, ochi căprui sau verzi.",
         genetics: "Retenție termică eficientă în văile montane umbroase; rezistență la efort fizic continuu.",
         history: "Artizanii preciziei, ceasornicarii și făuritorii așezărilor montane de piatră din inima Europei.",
-        photo: "poze_reale/EU-04_alpine.jpg"
+        photo_male: "poze_reale/EU-04_male.jpg",
+        photo_female: "poze_reale/EU-04_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 12,
@@ -913,7 +1145,10 @@
         features: "Față ovală zveltă, păr negru/castaniu ondulat, ochi căprui-închis strălucitori, expresivitate caldă.",
         genetics: "Protecție solară optimă fără compromiterea asimilării de calciu.",
         history: "Moștenitorii civilizațiilor romane și andaluze, creatori de artă, arhitectură și agricultură a măslinilor și viței de vie.",
-        photo: "poze_reale/EU-05_med_west.jpg"
+        photo_male: "poze_reale/EU-05_male.jpg",
+        photo_female: "poze_reale/EU-05_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 13,
@@ -928,7 +1163,10 @@
         features: "Profil rectiliniu clasic cu nas continuu de la frunte, pomeți sculptați, ochi căprui sau chihlimbarii, păr negru des.",
         genetics: "Adaptare oculară la reflexia puternică a soarelui pe calcar și apă marină.",
         history: "Leagănul filosofiei, democrației și artei clasice universale. Navigatorii care au unit lumea antică mediteraneană.",
-        photo: "poze_reale/EU-06_aegean.jpg"
+        photo_male: "poze_reale/EU-06_male.jpg",
+        photo_female: "poze_reale/EU-06_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 14,
@@ -943,7 +1181,10 @@
         features: "Frecvență record a părului roșcat vibrant sau brunet corb cu ochi albaștri cobalt sau verzi intens.",
         genetics: "Mutația genei MC1R responsabilă de rutilism și adaptare la cerul acoperit constant al Atlanticului.",
         history: "Barzii și druizii ținuturilor cețoase, păstrători ai unei mitologii fascinante și ai unui cult profund pentru natura sălbatică.",
-        photo: "poze_reale/EU-07_celtic.jpg"
+        photo_male: "poze_reale/EU-07_male.jpg",
+        photo_female: "poze_reale/EU-07_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 15,
@@ -958,7 +1199,10 @@
         features: "Oase zigomatice puternice, arcade sprâncenare conturate, nas proeminent convex, bărbie pătrată, privire marțială.",
         genetics: "Structură scheletică densă și rezistență la hipoxie montană aspră.",
         history: "Apărătorii neînfricați ai trecătorilor montane dintre Europa și Asia. Oameni de o demnitate și ospitalitate legendară.",
-        photo: "poze_reale/EU-08_caucasian.jpg"
+        photo_male: "poze_reale/EU-08_male.jpg",
+        photo_female: "poze_reale/EU-08_female.jpg",
+        has_male: true,
+        has_female: true
       },
 
       // III. ORIENTUL MIJLOCIU & NORDUL AFRICII
@@ -975,7 +1219,10 @@
         features: "Față ovală fin sculptată, ochi mari migdalați cu gene foarte dese și lungi, nas fin acvilin sau drept.",
         genetics: "Protecție oculară naturală împotriva prafului de deșert și reflexiei solare violente.",
         history: "Făuritorii primelor mari orașe ale lumii, inventatorii alfabetului și păstrătorii unei poezii de o subtilitate rară.",
-        photo: "poze_reale/ME-01_levantine.jpg"
+        photo_male: "poze_reale/ME-01_male.jpg",
+        photo_female: "poze_reale/ME-01_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 17,
@@ -990,7 +1237,10 @@
         features: "Trăsături aristocrate fine, pomeți înalți, ochi mari căprui sau verzi, sprâncene arcuite bogate, nas drept lung.",
         genetics: "Adaptare la platouri continentale uscate cu ierni reci și veri toride.",
         history: "Constructorii marilor imperii persane, maeștri ai arhitecturii grădinilor paradisiace și ai poeziei sufite.",
-        photo: "poze_reale/ME-02_persian.jpg"
+        photo_male: "poze_reale/ME-02_male.jpg",
+        photo_female: "poze_reale/ME-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 18,
@@ -1005,7 +1255,10 @@
         features: "Pomeți ascuțiți, trăsături ferme tăiate de vânt, statură suplă și rezistentă.",
         genetics: "Anduranță fiziologică excepțională la oscilații de 45°C în deșert.",
         history: "„Oamenii liberi” (Imazighen) ai Africii de Nord, neschimbați în demnitatea lor de mii de ani.",
-        photo: "poze_reale/ME-03_amazigh.jpg"
+        photo_male: "poze_reale/ME-03_male.jpg",
+        photo_female: "poze_reale/ME-03_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 19,
@@ -1020,7 +1273,10 @@
         features: "Punte nazală înaltă, mandibulă fermă, privire intensă caldă.",
         genetics: "Punct de joncțiune genetică între Mediterana, Caucaz și Stepa Central-Asiatică.",
         history: "Podul istoric dintre două continente, leagăn al hitiților, selgiucizilor și marilor civilizații anatoliene.",
-        photo: "poze_reale/ME-04_anatolian.jpg"
+        photo_male: "poze_reale/ME-04_male.jpg",
+        photo_female: "poze_reale/ME-04_female.jpg",
+        has_male: true,
+        has_female: true
       },
 
       // IV. ASIA DE SUD & SUBCONTINENTUL INDIAN
@@ -1037,7 +1293,10 @@
         features: "Trăsături fino-sculptate, ochi mari migdalați, nas drept îngust, păr negru ondulat lucios.",
         genetics: "Sinteză eficientă de nutrienți vegetali și rezistență la radiația solară subtropicală.",
         history: "Făuritorii Vedelor, matematicii antice și ai civilizației indo-gangetice.",
-        photo: "poze_reale/SA-01_indo_aryan.jpg"
+        photo_male: "poze_reale/SA-01_male.jpg",
+        photo_female: "poze_reale/SA-01_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 21,
@@ -1052,7 +1311,10 @@
         features: "Ochi mari migdalați cu sclerotică albă strălucitoare, buze pline, păr negru ondulat sau buclat dens.",
         genetics: "Melanină intensă optimizată pentru soarele peren și musonul tropical sud-asiatic.",
         history: "Creatorii marilor temple dravidiene monolitice și a uneia dintre cele mai vechi literaturi clasice din lume (Tamil Sangam).",
-        photo: "poze_reale/SA-02_dravidian.jpg"
+        photo_male: "poze_reale/SA-02_male.jpg",
+        photo_female: "poze_reale/SA-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 22,
@@ -1067,7 +1329,10 @@
         features: "Arcade sprâncenare pronunțate, păr lung ondulat bogat, statură medie compactă.",
         genetics: "Linie genetică ancestrală indigenă sud-asiatică pre-agricolă.",
         history: "Primii locuitori ai subcontinentului, trăitori ai pădurilor sacre de zeci de mii de ani.",
-        photo: "poze_reale/SA-03_veddoid.jpg"
+        photo_male: "poze_reale/SA-03_male.jpg",
+        photo_female: "poze_reale/SA-03_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 23,
@@ -1082,7 +1347,10 @@
         features: "Pomeți foarte lați și cărnoși, fante palpebrale protejate cu pliu epicantic, torace adânc.",
         genetics: "Gena EPAS1 (moștenire de la Omul de Denisova) care asigură oxigenarea sângelui la altitudini extreme.",
         history: "Stăpânii acoperișului lumii, oameni a căror liniște sufletească și anduranță pe gheață par nepământene.",
-        photo: "poze_reale/SA-04_sherpa.jpg"
+        photo_male: "poze_reale/SA-04_male.jpg",
+        photo_female: "poze_reale/SA-04_female.jpg",
+        has_male: true,
+        has_female: true
       },
 
       // V. ASIA DE EST
@@ -1099,7 +1367,10 @@
         features: "Pomeți lați orientați frontal, punte nazală medie, pliu epicantic complet la ochi, păr negru perfect lins.",
         genetics: "Pliul epicantic și perna adipoasă periorbitală protejează ochiul de furtunile de loess și vântul uscat.",
         history: "Făuritorii uneia dintre cele mai longevive civilizații continue din istoria Terrei, inventatorii busolei, hârtiei și mătăsii.",
-        photo: "poze_reale/EA-01_han.jpg"
+        photo_male: "poze_reale/EA-01_male.jpg",
+        photo_female: "poze_reale/EA-01_female.jpg",
+        has_male: false,
+        has_female: false
       },
       {
         id: 25,
@@ -1114,7 +1385,10 @@
         features: "Mandibulă bine definită cu unghi marcat, pomeți înalți, ochi înguști migdalați, statură zveltă.",
         genetics: "Rezistență crescută la iernile aspre siberiene alternante cu verile calde musonice.",
         history: "„Țara Dimineților Liniștite”, o civilizație a rafinamentului caligrafic, ceramicii de celadon și mândriei naționale nestrămutate.",
-        photo: "poze_reale/EA-02_korean.jpg"
+        photo_male: "poze_reale/EA-02_male.jpg",
+        photo_female: "poze_reale/EA-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 26,
@@ -1129,7 +1403,10 @@
         features: "Față ovală alungită, nas mai îngust și profilat, ochi migdalați delicați, păr negru mătăsos.",
         genetics: "Sinteză milenară între agricultura continentală Yayoi și indigenii insulari Jomon.",
         history: "Creatorii codului Bushido, ai esteticii Wabi-Sabi și ai unei armonii sociale admirate pe întreg globul.",
-        photo: "poze_reale/EA-03_japanese.jpg"
+        photo_male: "poze_reale/EA-03_male.jpg",
+        photo_female: "poze_reale/EA-03_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 27,
@@ -1144,7 +1421,10 @@
         features: "Ochi mari rotunjiți FĂRĂ pliu epicantic, pilozitate facială și corporală excepțional de densă (bărbi masive), păr ondulat.",
         genetics: "Populație indigenă Jomon arhaică, complet divergentă de est-asiaticii continentali.",
         history: "Vânătorii de urși și spirite ai pădurilor boreale japoneze, păstrători ai unei culturi animiste fascinante.",
-        photo: "poze_reale/EA-04_ainu.jpg"
+        photo_male: "poze_reale/EA-04_male.jpg",
+        photo_female: "poze_reale/EA-04_female.jpg",
+        has_male: true,
+        has_female: false
       },
 
       // VI. ASIA CENTRALĂ & STEPĂ
@@ -1161,7 +1441,10 @@
         features: "Fața lată și plată, pomeți gigantici laterali, fante palpebrale înguste cu pliu epicantic dens, torace masiv.",
         genetics: "Țesut adipos facial dezvoltat pentru a împiedica degerarea vaselor sanguine la viscol de -40°C.",
         history: "Călăreții neînfricați ai marilor stepe eurasiatice, maeștri ai arcului compozit și ai vieții în iurtă.",
-        photo: "poze_reale/CA-01_mongol.jpg"
+        photo_male: "poze_reale/CA-01_male.jpg",
+        photo_female: "poze_reale/CA-01_female.jpg",
+        has_male: false,
+        has_female: false
       },
       {
         id: 29,
@@ -1176,7 +1459,10 @@
         features: "Punte fenotipică eurasiatică: pomeți înalți asociați cu nas profilat, ochi migdalați adesea verzi sau chihlimbarii.",
         genetics: "Convergență istorică de-a lungul Drumului Mătăsii între elementul nomad și cel sedentar persan/sogdian.",
         history: "Negustorii și călăreții marelui Drum al Mătăsii, constructorii orașelor de basm Samarkand și Buhara.",
-        photo: "poze_reale/CA-02_turanic.jpg"
+        photo_male: "poze_reale/CA-02_male.jpg",
+        photo_female: "poze_reale/CA-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 30,
@@ -1191,7 +1477,10 @@
         features: "Strat adipos subcutanat dens, ochi înguști ocrotiți, membre compacte, torace cilindric masiv.",
         genetics: "Rată metabolică bazală crescută cu 15–25% pentru producție internă de căldură la temperaturi de -65°C.",
         history: "Crescători de reni și vânători polari care au îmblânzit cele mai reci ținuturi locuite permanent de pe Pământ.",
-        photo: "poze_reale/CA-03_siberian.jpg"
+        photo_male: "poze_reale/CA-03_male.jpg",
+        photo_female: "poze_reale/CA-03_female.jpg",
+        has_male: false,
+        has_female: false
       },
 
       // VII. ASIA DE SUD-EST
@@ -1208,7 +1497,10 @@
         features: "Ochi mari migdalați, nas moderat de lat, buze pline, statură medie suplă, păr negru des ondulat.",
         genetics: "Toleranță biologică la umiditate extremă (>85%) și căldură tropicală constantă.",
         history: "Navigatorii curajoși care au colonizat insulele Pacificului și Oceanului Indian până în Madagascar.",
-        photo: "poze_reale/SE-01_indonesian.jpg"
+        photo_male: "poze_reale/SE-01_male.jpg",
+        photo_female: "poze_reale/SE-01_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 32,
@@ -1223,7 +1515,10 @@
         features: "Pomeți fini, zâmbet deschis expresiv, ochi luminoși migdalați, păr negru lucios.",
         genetics: "Adaptare maritimă milenară la viața de coastă și expunere solară intensă.",
         history: "Popor cald, rezilient și profund muzical, cu o cultură maritimă străveche combinată cu influențe iberice.",
-        photo: "poze_reale/SE-02_filipino.jpg"
+        photo_male: "poze_reale/SE-02_male.jpg",
+        photo_female: "poze_reale/SE-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 33,
@@ -1238,7 +1533,10 @@
         features: "Statură zveltă grațioasă, trăsături fine, nas mic, ochi migdalați cu privire blândă.",
         genetics: "Adaptare milenară la viața în câmpiile inundabile ale orezului și mediul musonic.",
         history: "Constructorii marilor temple de la Angkor Wat, Bagan și Ayutthaya, civilizații de o delicatețe artistică sublimă.",
-        photo: "poze_reale/SE-03_indochinese.jpg"
+        photo_male: "poze_reale/SE-03_male.jpg",
+        photo_female: "poze_reale/SE-03_female.jpg",
+        has_male: true,
+        has_female: false
       },
       {
         id: 34,
@@ -1253,7 +1551,10 @@
         features: "Statură mică adaptativă, nas scurt și lat, buze pline, păr creț afro-texturat, ochi mari expresivi.",
         genetics: "Populație indigenă proto-australoidă prezentă de peste 40.000 de ani în regiune.",
         history: "Cei mai vechi locuitori ai arhipelagurilor din Asia de Sud-Est, vânători-culegători cu o cunoaștere desăvârșită a florei medicinale.",
-        photo: "poze_reale/SE-04_negrito.jpg"
+        photo_male: "poze_reale/SE-04_male.jpg",
+        photo_female: "poze_reale/SE-04_female.jpg",
+        has_male: false,
+        has_female: false
       },
 
       // VIII. OCEANIA & AUSTRALIA
@@ -1270,7 +1571,10 @@
         features: "Arcade sprâncenare masive pronunțate, nas lat la bază, păr ondulat; mutație TYRP1 care oferă păr blond natural copiilor.",
         genetics: "Continuitate neîntreruptă de 50.000–65.000 de ani; termoreglare unică ce permite somnul la 0°C fără hipotermie.",
         history: "Cea mai veche cultură vie continuă de pe Pământ. Păstrătorii „Timpului Visării” (Dreamtime) și ai cântecelor geologice de navigație.",
-        photo: "poze_reale/OC-01_aboriginal.jpg"
+        photo_male: "poze_reale/OC-01_male.jpg",
+        photo_female: "poze_reale/OC-01_female.jpg",
+        has_male: false,
+        has_female: false
       },
       {
         id: 36,
@@ -1285,7 +1589,10 @@
         features: "Fizionomie marțială robustă; păr afro dens auriu-blond natural în Insulele Solomon (fenomen genetic independent de cel european).",
         genetics: "Cel mai mare procentaj de ADN moștenit de la Omul de Denisova (până la 4–6%); imunitate robustă la agenți patogeni tropicali.",
         history: "Societăți montane și insulare de o diversitate lingvistică uriașă (peste 800 de limbi numai în Papua Noua Guinee).",
-        photo: "poze_reale/OC-02_melanesian.jpg"
+        photo_male: "poze_reale/OC-02_male.jpg",
+        photo_female: "poze_reale/OC-02_female.jpg",
+        has_male: false,
+        has_female: false
       },
       {
         id: 37,
@@ -1300,7 +1607,10 @@
         features: "Statură foarte înaltă, umeri masivi, structură musculară și scheletică densă (printre cei mai masivi oameni din lume), păr ondulat bogat.",
         genetics: "Corpul uman optimizat pentru anduranță extremă și retenție calorică la mari traversări maritime trans-oceanice.",
         history: "Cei mai mari navigatori ai istoriei umane, care au traversat mii de kilometri de ocean deschis orientându-se după stele și valuri.",
-        photo: "poze_reale/OC-03_polynesian.jpg"
+        photo_male: "poze_reale/OC-03_male.jpg",
+        photo_female: "poze_reale/OC-03_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 38,
@@ -1315,7 +1625,10 @@
         features: "Statură atletică medie, nas drept, trăsături ce îmbină grația austroneziană cu forța oceanică.",
         genetics: "Acomodare fizică la viața pe atoli înguști, pescuit subacvatic și navigație astronomică.",
         history: "Locuitorii miilor de insule mărunte împrăștiate în Pacific, constructori ai orașului de piatră Nan Madol.",
-        photo: "poze_reale/OC-04_micronesian.jpg"
+        photo_male: "poze_reale/OC-04_male.jpg",
+        photo_female: "poze_reale/OC-04_female.jpg",
+        has_male: true,
+        has_female: false
       },
       {
         id: 39,
@@ -1330,7 +1643,10 @@
         features: "Statură mică atletică, păr spiralat strâns în smocuri, ochi negri strălucitori expresivi.",
         genetics: "Linie genetică primordială conservată intactă din timpul marii migrații umane de coastă de acum 60.000 de ani.",
         history: "Una dintre cele mai izolate și protejate populații de pe Pământ, trăind neatinsă de civilizația modernă.",
-        photo: "poze_reale/OC-05_andamanese.jpg"
+        photo_male: "poze_reale/OC-05_male.jpg",
+        photo_female: "poze_reale/OC-05_female.jpg",
+        has_male: false,
+        has_female: false
       },
 
       // IX. AMERICILE INDIGENE
@@ -1347,7 +1663,10 @@
         features: "Nas acvilin mare și coroiat („profil de vultur”), pomeți înalți foarte lați, mandibulă pătrată fermă, păr negru gros căzut pe umeri.",
         genetics: "Capacitate pulmonară mărită pentru alergare de anduranță; acuitate vizuală la orizont deschis.",
         history: "Stăpânii câmpiilor nesfârșite și ai bizonilor, oameni ai unei spiritualități mărețe bazate pe respectul absolut pentru Mama Pământ.",
-        photo: "poze_reale/AM-01_plains_indian.jpg"
+        photo_male: "poze_reale/AM-01_male.jpg",
+        photo_female: "poze_reale/AM-01_female.jpg",
+        has_male: false,
+        has_female: false
       },
       {
         id: 41,
@@ -1362,7 +1681,10 @@
         features: "Profil convex sculptural mayaș cu nas curbat pronunțat, frunte ușor teşită nobil, ochi migdalați cu privire intensă, statură compactă.",
         genetics: "Densitate vasculară optimizată; adaptare seculară la culturile intensive de porumb pe terase montane.",
         history: "Astronomii desăvârșiți ai Americii precolumbiene, inventatorii calendarului de o precizie uluitoare și a piramidelor sacre.",
-        photo: "poze_reale/AM-02_maya.jpg"
+        photo_male: "poze_reale/AM-02_male.jpg",
+        photo_female: "poze_reale/AM-02_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 42,
@@ -1377,7 +1699,10 @@
         features: "Cutie toracică hiper-dezvoltată cilindrică („plămâni de vultur”), pomeți lați cărnoși, nas proeminent, ochi adânciți.",
         genetics: "Volum pulmonar mărit cu 25% și concentrație ridicată de hemoglobină pentru a capta oxigenul rarefiat din stratosferă.",
         history: "Urmașii marelui Imperiu Incaș, constructori ai cetății Machu Picchu și ai drumurilor suspendate peste abisurile Anzilor.",
-        photo: "poze_reale/AM-03_quechua.jpg"
+        photo_male: "poze_reale/AM-03_male.jpg",
+        photo_female: "poze_reale/AM-03_female.jpg",
+        has_male: true,
+        has_female: true
       },
       {
         id: 43,
@@ -1392,7 +1717,10 @@
         features: "Trunchi musculos agil, pomeți rotunzi, fante palpebrale ocrotitoare, privire senină și calmă.",
         genetics: "Adaptare imunitară și senzorială la mediul sonor dens și biodiversitatea pădurii tropicale primare.",
         history: "Gardienii plămânului verde al planetei, trăitori ai pădurii ancestrale în deplină comuniune cu fiecare arbore și râu.",
-        photo: "poze_reale/AM-04_yanomami.jpg"
+        photo_male: "poze_reale/AM-04_male.jpg",
+        photo_female: "poze_reale/AM-04_female.jpg",
+        has_male: true,
+        has_female: false
       },
       {
         id: 44,
@@ -1407,7 +1735,10 @@
         features: "Strat adipos facial protector împotriva vântului polar, fante palpebrale înguste cu pliu epicantic, păr negru des.",
         genetics: "Mutația genei FADS care le permite metabolizarea exclusivă a acizilor grași Omega-3 din mamifere marine fără boli cardiovasculare.",
         history: "Supraviețuitorii miraculoși ai deșertului alb de gheață, inventatorii igluului, caiacului și a ochelarilor de zăpadă din fildeș.",
-        photo: "poze_reale/AM-05_inuit.jpg"
+        photo_male: "poze_reale/AM-05_male.jpg",
+        photo_female: "poze_reale/AM-05_female.jpg",
+        has_male: false,
+        has_female: false
       }
     ];
 
@@ -1418,12 +1749,18 @@
     const galleryGrid = document.getElementById('galleryGrid');
     const searchInput = document.getElementById('searchInput');
     const regionStepper = document.getElementById('regionStepper');
+    const genderFilterBar = document.getElementById('genderFilterBar');
     const themeSelector = document.getElementById('themeSelector');
     
     // Modal elements
     const detailModal = document.getElementById('detailModal');
     const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalImgContainer = document.getElementById('modalImgContainer');
     const modalImg = document.getElementById('modalImg');
+    const modalLoupe = document.getElementById('modalLoupe');
+    const modalBtnMale = document.getElementById('modalBtnMale');
+    const modalBtnFemale = document.getElementById('modalBtnFemale');
+    const modalLensHint = document.getElementById('modalLensHint');
     const modalCode = document.getElementById('modalCode');
     const modalTitle = document.getElementById('modalTitle');
     const modalIntl = document.getElementById('modalIntl');
@@ -1434,7 +1771,50 @@
     const modalHistory = document.getElementById('modalHistory');
 
     let currentRegion = 'all';
+    let currentGender = 'all'; // 'all', 'male', 'female'
     let currentSearch = '';
+    const cardGenderState = {}; // id -> 'male' | 'female'
+    let currentModalItem = null;
+    let currentModalGender = 'male';
+
+    function getSvgPlaceholder(item, gender) {
+      const gSymbol = gender === 'male' ? '♂' : '♀';
+      const gName = gender === 'male' ? 'PORTRET MASCULIN' : 'PORTRET FEMININ';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1376" viewBox="0 0 768 1376">
+        <defs>
+          <linearGradient id="g_${item.id}_${gender}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0a0c12"/>
+            <stop offset="50%" stop-color="#141722"/>
+            <stop offset="100%" stop-color="#06070a"/>
+          </linearGradient>
+        </defs>
+        <rect width="768" height="1376" fill="url(#g_${item.id}_${gender})"/>
+        <circle cx="384" cy="540" r="160" fill="none" stroke="rgba(212,175,55,0.25)" stroke-width="1.5" stroke-dasharray="6,6"/>
+        <circle cx="384" cy="540" r="110" fill="rgba(212,175,55,0.04)"/>
+        <text x="384" y="575" fill="#d4af37" font-family="'Cinzel', serif" font-size="90" text-anchor="middle" font-weight="700">${gSymbol}</text>
+        <text x="384" y="780" fill="#f0ede6" font-family="'Cinzel', serif" font-size="28" text-anchor="middle" letter-spacing="3">${item.code} • ${gName}</text>
+        <text x="384" y="825" fill="#9ca3af" font-family="'Space Mono', monospace" font-size="16" text-anchor="middle">${item.name_ro}</text>
+        <text x="384" y="890" fill="#656d80" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle" letter-spacing="4">SLOT REZERVAT 9:16 • HASSELBLAD 100MP</text>
+        <text x="384" y="920" fill="#4b5563" font-family="'Space Mono', monospace" font-size="12" text-anchor="middle">REVELARE ANCESTRALĂ ÎN CURS</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function resolvePhoto(item, gender) {
+      if (gender === 'male' && item.has_male) return item.photo_male;
+      if (gender === 'female' && item.has_female) return item.photo_female;
+      return getSvgPlaceholder(item, gender);
+    }
+
+    function getActiveGenderForCard(item) {
+      if (currentGender === 'male') return 'male';
+      if (currentGender === 'female') return 'female';
+      if (cardGenderState[item.id]) return cardGenderState[item.id];
+      // Default: prefer available photo
+      if (item.has_male) return 'male';
+      if (item.has_female) return 'female';
+      return 'male';
+    }
 
     function renderGallery() {
       galleryGrid.innerHTML = '';
@@ -1462,12 +1842,19 @@
       }
 
       filtered.forEach(item => {
+        const activeGender = getActiveGenderForCard(item);
+        const photoSrc = resolvePhoto(item, activeGender);
+
         const card = document.createElement('article');
         card.className = 'museum-card';
         card.innerHTML = `
           <div class="frame-916-wrap">
             <span class="card-top-tag">${item.code} • ${item.region_name}</span>
-            <img src="${item.photo}" alt="${item.name_ro}" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'768\\' height=\\'1376\\' viewBox=\\'0 0 768 1376\\'><rect width=\\'768\\' height=\\'1376\\' fill=\\'%2310121a\\'/><text x=\\'50%\\' y=\\'50%\\' fill=\\'%23656d80\\' font-family=\\'Space Mono, monospace\\' font-size=\\'24\\' text-anchor=\\'middle\\'>PORTRET 9:16 [${item.code}]</text></svg>'">
+            <div class="card-gender-pills">
+              <button class="pill-btn ${activeGender === 'male' ? 'active' : ''} ${!item.has_male ? 'disabled' : ''}" data-gender="male" title="${item.has_male ? 'Portret Masculin' : 'Portret Masculin (În procesare)'}">♂ B</button>
+              <button class="pill-btn ${activeGender === 'female' ? 'active' : ''} ${!item.has_female ? 'disabled' : ''}" data-gender="female" title="${item.has_female ? 'Portret Feminin' : 'Portret Feminin (În procesare)'}">♀ F</button>
+            </div>
+            <img class="card-img" src="${photoSrc}" alt="${item.name_ro}" loading="lazy" onerror="this.src='${getSvgPlaceholder(item, activeGender)}'">
           </div>
           <div class="cartellino">
             <div class="cartellino-header">
@@ -1483,17 +1870,67 @@
           </div>
         `;
 
-        card.querySelector('.card-btn-action').addEventListener('click', () => openModal(item));
-        card.querySelector('.frame-916-wrap').addEventListener('click', () => openModal(item));
+        const cardImg = card.querySelector('.card-img');
+        const pillBtns = card.querySelectorAll('.pill-btn');
+
+        pillBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const g = btn.dataset.gender;
+            cardGenderState[item.id] = g;
+            pillBtns.forEach(b => b.classList.toggle('active', b === btn));
+            cardImg.style.opacity = '0.3';
+            setTimeout(() => {
+              cardImg.src = resolvePhoto(item, g);
+              cardImg.style.opacity = '1';
+            }, 120);
+          });
+        });
+
+        card.querySelector('.card-btn-action').addEventListener('click', () => openModal(item, getActiveGenderForCard(item)));
+        card.querySelector('.frame-916-wrap').addEventListener('click', (e) => {
+          if (!e.target.closest('.card-gender-pills')) {
+            openModal(item, getActiveGenderForCard(item));
+          }
+        });
+
         galleryGrid.appendChild(card);
       });
     }
 
-    function openModal(item) {
-      modalImg.src = item.photo;
-      modalImg.onerror = function() {
-        this.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='768' height='1376' viewBox='0 0 768 1376'><rect width='768' height='1376' fill='%2310121a'/><text x='50%' y='50%' fill='%23656d80' font-family='Space Mono, monospace' font-size='24' text-anchor='middle'>PORTRET 9:16 [" + item.code + "]</text></svg>";
-      };
+    function updateModalGender(gender) {
+      if (!currentModalItem) return;
+      currentModalGender = gender;
+      modalBtnMale.classList.toggle('active', gender === 'male');
+      modalBtnFemale.classList.toggle('active', gender === 'female');
+
+      const photoUrl = resolvePhoto(currentModalItem, gender);
+      modalImg.style.opacity = '0.3';
+      modalLoupe.style.display = 'none';
+
+      setTimeout(() => {
+        modalImg.src = photoUrl;
+        modalImg.style.opacity = '1';
+        
+        // Setup loupe background if real photo
+        const hasReal = (gender === 'male' && currentModalItem.has_male) || (gender === 'female' && currentModalItem.has_female);
+        if (hasReal) {
+          modalLoupe.style.backgroundImage = `url('${photoUrl}')`;
+          modalLensHint.textContent = '🔍 Lupă 2.5x activă pe portret';
+        } else {
+          modalLoupe.style.backgroundImage = 'none';
+          modalLensHint.textContent = '⏳ Portret în curs de revelare (9:16 rezervat)';
+        }
+      }, 120);
+    }
+
+    function openModal(item, preferredGender = 'male') {
+      currentModalItem = item;
+      currentModalGender = preferredGender;
+
+      modalBtnMale.classList.toggle('disabled', !item.has_male);
+      modalBtnFemale.classList.toggle('disabled', !item.has_female);
+
       modalCode.textContent = `${item.code} • ${item.region_name}`;
       modalTitle.textContent = item.name_ro;
       modalIntl.textContent = item.name_intl;
@@ -1503,6 +1940,8 @@
       modalGenetics.textContent = item.genetics;
       modalHistory.textContent = item.history;
 
+      updateModalGender(currentModalGender);
+
       detailModal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1510,7 +1949,50 @@
     function closeModal() {
       detailModal.classList.remove('open');
       document.body.style.overflow = 'auto';
+      modalLoupe.style.display = 'none';
+      currentModalItem = null;
     }
+
+    // Modal Loupe Zoom 2.5x Handler
+    modalImgContainer.addEventListener('mousemove', (e) => {
+      if (!currentModalItem) return;
+      const hasReal = (currentModalGender === 'male' && currentModalItem.has_male) || 
+                      (currentModalGender === 'female' && currentModalItem.has_female);
+      if (!hasReal) {
+        modalLoupe.style.display = 'none';
+        return;
+      }
+
+      const rect = modalImgContainer.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        modalLoupe.style.display = 'none';
+        return;
+      }
+
+      modalLoupe.style.display = 'block';
+      const loupeRadius = 90; // half of 180px
+      modalLoupe.style.left = `${x - loupeRadius}px`;
+      modalLoupe.style.top = `${y - loupeRadius}px`;
+
+      const zoom = 2.5;
+      const bgW = rect.width * zoom;
+      const bgH = rect.height * zoom;
+      const bgX = -(x * zoom - loupeRadius);
+      const bgY = -(y * zoom - loupeRadius);
+
+      modalLoupe.style.backgroundSize = `${bgW}px ${bgH}px`;
+      modalLoupe.style.backgroundPosition = `${bgX}px ${bgY}px`;
+    });
+
+    modalImgContainer.addEventListener('mouseleave', () => {
+      modalLoupe.style.display = 'none';
+    });
+
+    modalBtnMale.addEventListener('click', () => updateModalGender('male'));
+    modalBtnFemale.addEventListener('click', () => updateModalGender('female'));
 
     modalCloseBtn.addEventListener('click', closeModal);
     detailModal.addEventListener('click', (e) => {
@@ -1524,6 +2006,16 @@
     searchInput.addEventListener('input', (e) => {
       currentSearch = e.target.value;
       renderGallery();
+    });
+
+    // Filtru gen global
+    genderFilterBar.querySelectorAll('.gender-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        genderFilterBar.querySelectorAll('.gender-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentGender = tab.dataset.gender;
+        renderGallery();
+      });
     });
 
     // Filtru regiuni
@@ -1551,4 +2043,3 @@
   </script>
 </body>
 </html>
-
