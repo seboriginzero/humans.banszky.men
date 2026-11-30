@@ -4,10 +4,14 @@ set -euo pipefail
 TENANT_DIR="/home/antigravity/tenants/oameni"
 SOURCE_DIR="${TENANT_DIR}/source"
 
-echo "⬇️  [GitOps] Preluare ultimul commit din origin/main pentru oameni.prinpreajma.ro..."
+echo "⬇️  [GitOps] Preluare ultimul commit pentru humans.banszky.men (tenant: oameni)..."
 cd "${SOURCE_DIR}"
-git fetch origin main 2>/dev/null || true
-git reset --hard origin/main
+if git fetch origin main 2>/dev/null; then
+  git reset --hard origin/main
+else
+  echo "⚠️  [GitOps] git fetch origin main indisponibil (repo/Deploy Key GitHub neconfigurat); folosesc branch-ul local main."
+  git checkout main 2>/dev/null || git checkout -b main
+fi
 
 cd "${TENANT_DIR}"
 echo "🔨 Building container image oameni:latest..."
